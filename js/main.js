@@ -1,21 +1,54 @@
 /* ==========================================================================
    main.js: the starting point. Boots the app.
-   Order: set up navigation -> load modules -> start the router.
+   Order: navigation -> saved settings -> modules -> apply choices -> router.
    ========================================================================== */
 
 import { APP } from './core/config.js';
 import * as events from './core/events.js';
+import * as db from './core/db.js';
+import * as settings from './core/settings.js';
 import * as registry from './core/registry.js';
 import * as router from './core/router.js';
-import { el } from './core/utils.js';
+import { el, todayISO } from './core/utils.js';
 import { mountNav } from './ui/nav.js';
 
 async function boot() {
-  const ctx = { app: APP, events, registry, router };
+  const ctx = { app: APP, events, db, settings, registry, router };
 
   mountNav(document.getElementById('navList'));
+
+  await settings.load();              // never throws: falls back to defaults
   await registry.loadAll(ctx);
+
+  // Re-apply the modules the user switched off earlier.
+  for (const id of settings.get('modules.disabled')) registry.setEnabled(id, false);
+
+  // From now on, remember every on/off change.
+  events.on('registry:changed', () => {
+    const disabled = registry.getAll().filter((e) => !e.enabled).map((e) => e.meta.id);
+    settings.set('modules.disabled', disabled);
+  });
+
   router.start(document.getElementById('view'), ctx);
+
+  db.requestPersistence();            // asks the browser to protect our data (best effort)
+  recordRun();
+}
+
+/* Remember when the app was first used and which version last ran. */
+async function recordRun() {
+  try {
+    const record = await db.get('meta', 'app');
+    const changed = record && record.lastVersion !== APP.version;
+    await db.put('meta', {
+      key: 'app',
+      firstRun: (record && record.firstRun) || todayISO(),
+      lastVersion: APP.version,
+      previousVersion: changed ? record.lastVersion : (record && record.previousVersion) || null,
+    });
+  } catch (err) {
+    console.warn('[main] could not record app run', err);
+  }
 }
 
 boot().catch((err) => {
@@ -24,5 +57,5 @@ boot().catch((err) => {
     el('div', { class: 'page' },
       el('section', { class: 'card' },
         el('h2', { class: 'card__title', text: 'Daymark could not start' }),
-        el('p', { text: String(err && err.message || err) }))));
+        el('p', { text: String((err && err.message) || err) }))));
 });

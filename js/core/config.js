@@ -3,11 +3,13 @@
    To ADD a module:    create js/modules/<id>/index.js and add one entry below.
    To REMOVE a module: delete its entry below (the folder can stay or go).
    To REORDER:         change the order of the entries below.
+   To add a SETTING:   add it to DEFAULT_SETTINGS (and a rule in settings.js if
+                       only certain values are allowed). Old saved data keeps working.
    ========================================================================== */
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.0.3',
+  version: '0.0.4',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -34,3 +36,18 @@ export const MODULES = [
   { id: 'settings',    name: 'Settings',   icon: '⚙', required: true,
     description: 'Appearance, modules, backup and preferences.' },
 ];
+
+/* Settings a brand-new install starts with. Saved on this device only. */
+export const DEFAULT_SETTINGS = {
+  modules: {
+    disabled: [],            // ids of modules the user switched off
+  },
+  appearance: {              // applied in the customisation stage
+    theme: 'dark',           // 'dark' | 'light'
+    accent: 'blue',          // a preset name or a #rrggbb colour
+    fontScale: 1,            // 0.9 | 1 | 1.15 | 1.3
+    font: 'system',          // 'system' | 'serif' | 'mono'
+    cards: 'raised',         // 'raised' | 'flat' | 'outline'
+    density: 1,              // 1 comfortable | 0.8 compact
+  },
+};
