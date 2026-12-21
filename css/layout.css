@@ -1,0 +1,146 @@
+/* ==========================================================================
+   layout.css: page structure
+   Phone and small tablet (under 900px): bottom tab bar, scrollable.
+   iPad landscape, large iPad portrait and PC (900px and wider): left sidebar.
+   Content grid adapts by itself: 1, 2 or 3 columns depending on width.
+   (Media queries cannot read CSS variables, so 900px is written out.)
+   ========================================================================== */
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* room for the bottom tab bar on small screens */
+  padding-bottom: calc(var(--tabbar-height) + var(--safe-bottom));
+}
+
+/* ---------- Navigation: bottom tab bar (default) ---------- */
+.nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: var(--z-nav);
+  height: calc(var(--tabbar-height) + var(--safe-bottom));
+  padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left);
+  background: var(--surface);
+  border-top: var(--border-width) solid var(--border);
+}
+
+.nav__brand { display: none; }
+
+.nav__list {
+  list-style: none;
+  display: flex;
+  height: 100%;
+  overflow-x: auto;                 /* scrolls sideways if many modules are on */
+  scrollbar-width: none;
+}
+.nav__list::-webkit-scrollbar { display: none; }
+
+.nav__item {
+  flex: 1 0 76px;
+  min-width: var(--tap);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+.nav__item:hover { text-decoration: none; color: var(--text); }
+.nav__item[aria-current="page"] { color: var(--accent-text); font-weight: 600; }
+.nav__icon { font-size: 1.25rem; line-height: 1; }
+
+/* ---------- Main content ---------- */
+.main { min-width: 0; }
+
+.page {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding:
+    calc(var(--space-5) + var(--safe-top))
+    calc(var(--space-4) + var(--safe-right))
+    var(--space-6)
+    calc(var(--space-4) + var(--safe-left));
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.page-header__sub { color: var(--text-muted); margin-top: var(--space-1); }
+
+/* ---------- Responsive card grid ---------- */
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+}
+.grid > .span-2 { grid-column: 1 / -1; }   /* full width on 1 column, see below for wider screens */
+
+@media (min-width: 640px) {
+  .grid > .span-2 { grid-column: span 2; }
+}
+
+/* ---------- Small layout helpers ---------- */
+.stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.row   { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.row--between { justify-content: space-between; }
+
+/* ---------- Wide screens: sidebar ---------- */
+@media (min-width: 900px) {
+  .app {
+    display: grid;
+    grid-template-columns: var(--nav-width) 1fr;
+    padding-bottom: 0;
+  }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    padding: calc(var(--space-5) + var(--safe-top)) var(--space-3) var(--space-4) calc(var(--space-3) + var(--safe-left));
+    border-top: 0;
+    border-right: var(--border-width) solid var(--border);
+    overflow-y: auto;
+  }
+
+  .nav__brand {
+    display: block;
+    padding: 0 var(--space-3) var(--space-5);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: var(--space-1);
+    overflow-x: visible;
+    height: auto;
+  }
+
+  .nav__item {
+    flex: none;
+    height: auto;
+    min-height: var(--tap);
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-md);
+  }
+  .nav__item:hover { background: var(--surface-2); }
+  .nav__item[aria-current="page"] { background: var(--accent-soft); }
+  .nav__icon { width: 1.5rem; text-align: center; }
+}

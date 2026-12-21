@@ -1,21 +1,192 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="dark" data-accent="blue" data-cards="raised">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0f1115">
   <title>Daymark OS</title>
-  <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-           font-family: system-ui, sans-serif; background: #0f1115; color: #e8eaed; text-align: center; }
-    p { color: #9aa0a6; }
-  </style>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
-  <main>
-    <h1>Daymark OS</h1>
-    <p>Foundation, stage 1 (version 0.0.1)</p>
-    <p>If you can read this page, your hosting works.</p>
-  </main>
+  <!-- DESIGN PREVIEW (Stage 2). This page only shows the CSS foundation.
+       The real app shell, navigation and settings arrive in Stage 3 onwards. -->
+  <div class="app">
+
+    <nav class="nav" aria-label="Main">
+      <div class="nav__brand">Daymark OS</div>
+      <ul class="nav__list">
+        <li><a class="nav__item" href="#" aria-current="page"><span class="nav__icon" aria-hidden="true">◆</span>Dashboard</a></li>
+        <li><a class="nav__item" href="#"><span class="nav__icon" aria-hidden="true">◇</span>Assistant</a></li>
+        <li><a class="nav__item" href="#"><span class="nav__icon" aria-hidden="true">◇</span>Career</a></li>
+        <li><a class="nav__item" href="#"><span class="nav__icon" aria-hidden="true">◇</span>Finance</a></li>
+        <li><a class="nav__item" href="#"><span class="nav__icon" aria-hidden="true">◇</span>Projects</a></li>
+        <li><a class="nav__item" href="#"><span class="nav__icon" aria-hidden="true">◇</span>Habits</a></li>
+        <li><a class="nav__item" href="#"><span class="nav__icon" aria-hidden="true">◇</span>Progress</a></li>
+        <li><a class="nav__item" href="#"><span class="nav__icon" aria-hidden="true">◇</span>Settings</a></li>
+      </ul>
+    </nav>
+
+    <main class="main">
+      <div class="page">
+        <header class="page-header">
+          <div>
+            <h1>Design preview</h1>
+            <p class="page-header__sub">Stage 2 (version 0.0.2). Try the controls to test themes and layout.</p>
+          </div>
+          <span class="badge badge--success">CSS foundation</span>
+        </header>
+
+        <div class="grid">
+
+          <section class="card">
+            <h2 class="card__title">Appearance</h2>
+            <div class="stack">
+              <div class="field">
+                <span class="field__label">Theme</span>
+                <div class="row">
+                  <button class="btn btn--sm" data-set="theme" data-value="dark">Dark</button>
+                  <button class="btn btn--sm" data-set="theme" data-value="light">Light</button>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field__label">Accent colour</span>
+                <div class="row" id="swatches"></div>
+              </div>
+              <label class="field">
+                <span class="field__label">Text size</span>
+                <select class="select" id="fontScale">
+                  <option value="0.9">Small</option>
+                  <option value="1" selected>Normal</option>
+                  <option value="1.15">Large</option>
+                  <option value="1.3">Extra large</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Font style</span>
+                <select class="select" id="fontFamily">
+                  <option value="system" selected>System</option>
+                  <option value="serif">Serif</option>
+                  <option value="mono">Monospace</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Card style</span>
+                <select class="select" id="cardStyle">
+                  <option value="raised" selected>Raised</option>
+                  <option value="flat">Flat</option>
+                  <option value="outline">Outline</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Spacing</span>
+                <select class="select" id="density">
+                  <option value="1" selected>Comfortable</option>
+                  <option value="0.8">Compact</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2 class="card__title">Buttons and badges</h2>
+            <div class="stack">
+              <div class="row">
+                <button class="btn btn--primary">Primary</button>
+                <button class="btn">Default</button>
+                <button class="btn btn--ghost">Ghost</button>
+                <button class="btn btn--danger">Danger</button>
+              </div>
+              <div class="row">
+                <span class="badge">Accent</span>
+                <span class="badge badge--success">Success</span>
+                <span class="badge badge--warning">Warning</span>
+                <span class="badge badge--danger">Danger</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2 class="card__title">Progress</h2>
+            <div class="stack">
+              <div class="row row--between"><span>Level 3</span><span class="muted">340 / 500 XP</span></div>
+              <div class="progress"><div class="progress__bar" style="--value: 68"></div></div>
+              <div class="progress"><div class="progress__bar" style="--value: 35"></div></div>
+            </div>
+          </section>
+
+          <section class="card span-2">
+            <h2 class="card__title">Text and fields</h2>
+            <div class="stack">
+              <h3>This is a heading</h3>
+              <p>Body text is easy to read at every size. Muted text is for secondary details.</p>
+              <p class="muted">Muted text example, and a <a href="#">link</a>.</p>
+              <label class="field">
+                <span class="field__label">Example field</span>
+                <input class="input" type="text" placeholder="Type here">
+              </label>
+              <div class="row">
+                <button class="btn btn--sm" id="toastBtn">Show toast</button>
+                <button class="btn btn--sm" id="modalBtn">Show modal</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <dialog class="modal" id="demoModal">
+    <h2 class="modal__title">Example modal</h2>
+    <p>Modals use the browser's built-in dialog element, so they work offline and need no library.</p>
+    <div class="modal__actions">
+      <button class="btn btn--primary" id="modalClose">Close</button>
+    </div>
+  </dialog>
+
+  <!-- TEMPORARY preview script. Replaced by the real theme and settings code in Stage 3+. -->
+  <script>
+    var root = document.documentElement;
+    var accents = { blue: '#5b8def', teal: '#2bb5a0', green: '#3ecf8e', amber: '#f5b94a', rose: '#f0647d', purple: '#9b7bff' };
+
+    var sw = document.getElementById('swatches');
+    Object.keys(accents).forEach(function (name) {
+      var b = document.createElement('button');
+      b.className = 'swatch';
+      b.style.setProperty('--swatch', accents[name]);
+      b.setAttribute('aria-label', name);
+      b.setAttribute('aria-pressed', name === 'blue');
+      b.onclick = function () {
+        root.setAttribute('data-accent', name);
+        sw.querySelectorAll('.swatch').forEach(function (s) { s.setAttribute('aria-pressed', s === b); });
+      };
+      sw.appendChild(b);
+    });
+
+    document.querySelectorAll('[data-set="theme"]').forEach(function (b) {
+      b.onclick = function () { root.setAttribute('data-theme', b.dataset.value); };
+    });
+    document.getElementById('fontScale').onchange = function (e) { root.style.setProperty('--font-scale', e.target.value); };
+    document.getElementById('fontFamily').onchange = function (e) { root.setAttribute('data-font', e.target.value); };
+    document.getElementById('cardStyle').onchange = function (e) { root.setAttribute('data-cards', e.target.value); };
+    document.getElementById('density').onchange = function (e) { root.style.setProperty('--density', e.target.value); };
+
+    document.getElementById('toastBtn').onclick = function () {
+      var t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = 'This is a toast message.';
+      document.getElementById('toastHost').appendChild(t);
+      setTimeout(function () { t.remove(); }, 2500);
+    };
+    var modal = document.getElementById('demoModal');
+    document.getElementById('modalBtn').onclick = function () { modal.showModal(); };
+    document.getElementById('modalClose').onclick = function () { modal.close(); };
+  </script>
 </body>
 </html>
