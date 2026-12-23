@@ -112,6 +112,17 @@
 }
 .swatch[aria-pressed="true"] { border-color: var(--text); }
 
+/* The custom-colour picker is an <input type="color"> dressed as a swatch. */
+input.swatch {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0;
+  cursor: pointer;
+}
+input.swatch::-webkit-color-swatch-wrapper { padding: 0; }
+input.swatch::-webkit-color-swatch { border: 0; border-radius: 50%; background: transparent; }
+input.swatch::-moz-color-swatch { border: 0; border-radius: 50%; background: transparent; }
+
 /* ---------- Banner (update available, offline) ---------- */
 .banner {
   position: sticky;

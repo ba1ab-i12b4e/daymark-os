@@ -1,23 +1,25 @@
 /* ==========================================================================
    main.js: the starting point. Boots the app.
-   Order: navigation -> saved settings -> modules -> apply choices -> router.
+   Order: navigation -> saved settings -> appearance -> modules -> router.
    ========================================================================== */
 
 import { APP } from './core/config.js';
 import * as events from './core/events.js';
 import * as db from './core/db.js';
 import * as settings from './core/settings.js';
+import * as theme from './core/theme.js';
 import * as registry from './core/registry.js';
 import * as router from './core/router.js';
 import { el, todayISO } from './core/utils.js';
 import { mountNav } from './ui/nav.js';
 
 async function boot() {
-  const ctx = { app: APP, events, db, settings, registry, router };
+  const ctx = { app: APP, events, db, settings, theme, registry, router };
 
   mountNav(document.getElementById('navList'));
 
   await settings.load();              // never throws: falls back to defaults
+  theme.init();                       // applies saved appearance, then follows changes
   await registry.loadAll(ctx);
 
   // Re-apply the modules the user switched off earlier.

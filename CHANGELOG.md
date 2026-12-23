@@ -1,12 +1,16 @@
 # Changelog
 
+## 0.0.5 - Foundation, stage 5: appearance settings
+- Added the theme engine (`js/core/theme.js`): theme, accent colour (presets and custom), text size, font style, card style and spacing are applied live and restored at start-up.
+- Settings now has an Appearance card with controls for all of these and a reset button.
+- Custom accent colours automatically get readable text colours.
+- The saved theme is painted instantly on the next visit (no dark flash for light-theme users).
+- The browser bar colour follows the theme.
+- Added `docs/CUSTOMISATION.md`.
+
 ## 0.0.4 - Foundation, stage 4: data storage
-- Added the IndexedDB layer (`js/core/db.js`) and safe upgrade system (`js/core/migrations.js`).
-- Added saved, validated user settings (`js/core/settings.js`) with defaults in `js/core/config.js`.
-- Module on/off choices now survive reloads.
-- Added a Storage card in Settings (database status, space used, protection from clean-up).
-- The app asks the browser to protect its data from automatic clean-up.
-- Added `docs/DATA_AND_MIGRATIONS.md`.
+- Added the IndexedDB layer, safe upgrade system and saved, validated settings.
+- Module on/off choices survive reloads. Added a Storage card in Settings.
 
 ## 0.0.3 - Foundation, stage 3: core JavaScript
 - Added configuration, event bus, module registry, router, navigation and all eight module screens.
