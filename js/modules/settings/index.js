@@ -1,9 +1,10 @@
-/* Settings module. Stage 5: Appearance (live and saved), module switches, storage status. */
+/* Settings module. Appearance (live and saved), backup and restore, module switches, storage status. */
 
 import { el } from '../../core/utils.js';
 import { DEFAULT_SETTINGS } from '../../core/config.js';
 import { ACCENT_PRESETS } from '../../core/theme.js';
 import { pageWrap, pageHeader } from '../../ui/page.js';
+import { backupCard } from './backup-card.js';
 
 function formatBytes(n) {
   if (n === null || n === undefined) return 'unknown';
@@ -160,6 +161,7 @@ export default {
           el('h2', { class: 'card__title', text: 'Appearance' }),
           appearanceBody,
           el('p', { class: 'faint', text: 'Changes apply instantly and are saved on this device.' })),
+        backupCard(ctx),
         el('section', { class: 'card' },
           el('h2', { class: 'card__title', text: 'Modules' }),
           list),

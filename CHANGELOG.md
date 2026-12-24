@@ -1,12 +1,16 @@
 # Changelog
 
+## 0.0.6 - Foundation, stage 6: backup and restore
+- Added JSON backup download and restore (`js/core/backup.js`, Settings → Backup and restore).
+- Backup files are fully validated before anything is changed. Restore is all or nothing.
+- A copy of current data is kept before every restore, with an Undo button.
+- Added backup reminders (banner at the top of the app) with a choice of 3, 7, 14, 30 days or never, and "Remind me tomorrow".
+- Added whole-database functions to `db.js` and a reusable toast message (`js/ui/toast.js`).
+- Added `docs/BACKUP_AND_RESTORE.md`.
+
 ## 0.0.5 - Foundation, stage 5: appearance settings
-- Added the theme engine (`js/core/theme.js`): theme, accent colour (presets and custom), text size, font style, card style and spacing are applied live and restored at start-up.
-- Settings now has an Appearance card with controls for all of these and a reset button.
-- Custom accent colours automatically get readable text colours.
-- The saved theme is painted instantly on the next visit (no dark flash for light-theme users).
-- The browser bar colour follows the theme.
-- Added `docs/CUSTOMISATION.md`.
+- Theme engine: theme, accent colour (presets and custom), text size, font style, card style and spacing, applied live and saved.
+- Settings has an Appearance card. Saved theme paints instantly on the next visit.
 
 ## 0.0.4 - Foundation, stage 4: data storage
 - Added the IndexedDB layer, safe upgrade system and saved, validated settings.

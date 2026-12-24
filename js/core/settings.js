@@ -29,6 +29,7 @@ const RULES = {
   'appearance.cards':     (v) => ['raised', 'flat', 'outline'].includes(v),
   'appearance.density':   (v) => [1, 0.8].includes(v),
   'modules.disabled':     (v) => Array.isArray(v) && v.every((x) => typeof x === 'string'),
+  'backup.reminderDays':  (v) => [0, 3, 7, 14, 30].includes(v),
 };
 
 let data = clone(DEFAULT_SETTINGS);

@@ -1,6 +1,6 @@
 /* ==========================================================================
    main.js: the starting point. Boots the app.
-   Order: navigation -> saved settings -> appearance -> modules -> router.
+   Order: navigation -> saved settings -> appearance -> modules -> router -> backup reminder.
    ========================================================================== */
 
 import { APP } from './core/config.js';
@@ -12,6 +12,7 @@ import * as registry from './core/registry.js';
 import * as router from './core/router.js';
 import { el, todayISO } from './core/utils.js';
 import { mountNav } from './ui/nav.js';
+import { mountBackupReminder } from './ui/backup-reminder.js';
 
 async function boot() {
   const ctx = { app: APP, events, db, settings, theme, registry, router };
@@ -34,7 +35,8 @@ async function boot() {
   router.start(document.getElementById('view'), ctx);
 
   db.requestPersistence();            // asks the browser to protect our data (best effort)
-  recordRun();
+  await recordRun();
+  mountBackupReminder(document.getElementById('bannerHost'));
 }
 
 /* Remember when the app was first used and which version last ran. */

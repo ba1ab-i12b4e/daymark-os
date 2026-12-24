@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.0.5',
+  version: '0.0.6',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -49,5 +49,8 @@ export const DEFAULT_SETTINGS = {
     font: 'system',          // 'system' | 'serif' | 'mono'
     cards: 'raised',         // 'raised' | 'flat' | 'outline'
     density: 1,              // 1 comfortable | 0.8 compact
+  },
+  backup: {
+    reminderDays: 7,         // remind after this many days without a backup; 0 = never
   },
 };

@@ -114,6 +114,65 @@ export const remove = (store, key) => write(store, (s) => s.delete(key));
 /* Empties one store. Reserved for restoring a backup. Never used on updates. */
 export const clear = (store) => write(store, (s) => s.clear());
 
+/* ---------- Whole-database operations (used by backup and restore) ---------- */
+
+/* Which stores exist and what each one's key field is: { settings: 'key', ... } */
+export async function schema(exclude = []) {
+  const database = await open();
+  const names = [...database.objectStoreNames].filter((n) => !exclude.includes(n));
+  const out = {};
+  if (names.length === 0) return out;
+  const tx = database.transaction(names, 'readonly');
+  for (const name of names) out[name] = tx.objectStore(name).keyPath;
+  return out;
+}
+
+/* Reads every record of the chosen stores in ONE transaction, so the copy is consistent. */
+export async function exportAll(exclude = []) {
+  const database = await open();
+  const names = [...database.objectStoreNames].filter((n) => !exclude.includes(n));
+  const result = {};
+  if (names.length === 0) return result;
+  const tx = database.transaction(names, 'readonly');
+  await Promise.all(names.map(async (name) => {
+    result[name] = await asPromise(tx.objectStore(name).getAll());
+  }));
+  return result;
+}
+
+/* Replaces the contents of the given stores with the given records, ALL OR NOTHING.
+   If anything fails, the browser cancels the whole transaction and the old data stays.
+   data looks like { settings: [record, ...], habits: [...] }. Stores not listed are untouched. */
+export async function replaceStores(data) {
+  const database = await open();
+  const names = Object.keys(data);
+  if (names.length === 0) return {};
+  return new Promise((resolve, reject) => {
+    let tx;
+    try {
+      tx = database.transaction(names, 'readwrite');
+    } catch (err) {
+      reject(err);
+      return;
+    }
+    const counts = {};
+    tx.oncomplete = () => resolve(counts);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('The restore was cancelled and nothing was changed'));
+    try {
+      for (const name of names) {
+        const store = tx.objectStore(name);
+        store.clear();
+        for (const record of data[name]) store.put(record);
+        counts[name] = data[name].length;
+      }
+    } catch (err) {
+      try { tx.abort(); } catch (e) { /* already finished */ }
+      reject(err);
+    }
+  });
+}
+
 /* ---------- Information for the Settings screen ---------- */
 
 export async function info() {
