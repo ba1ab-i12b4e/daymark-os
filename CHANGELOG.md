@@ -1,28 +1,27 @@
 # Changelog
 
+## 0.0.7 - Foundation, stage 7: PWA and offline
+- Added the web app manifest and app icons, so Daymark can be installed to the Home Screen or desktop.
+- Added the service worker (`service-worker.js`): saves every app file on the device so the app opens without internet. Installs all or nothing and never touches saved data.
+- Added update handling: a "new version is ready" banner with Update now / Later. Updates never apply without the user's choice.
+- Added an online/offline bar, an offline fallback page (`offline.html`) and a "ready to work offline" message.
+- Added the App and offline card in Settings (offline status, files saved, versions, install help, check for updates, version-mismatch and missing-file warnings).
+- Added `docs/PWA_AND_OFFLINE.md` and updated the README.
+
 ## 0.0.6 - Foundation, stage 6: backup and restore
-- Added JSON backup download and restore (`js/core/backup.js`, Settings → Backup and restore).
-- Backup files are fully validated before anything is changed. Restore is all or nothing.
-- A copy of current data is kept before every restore, with an Undo button.
-- Added backup reminders (banner at the top of the app) with a choice of 3, 7, 14, 30 days or never, and "Remind me tomorrow".
-- Added whole-database functions to `db.js` and a reusable toast message (`js/ui/toast.js`).
-- Added `docs/BACKUP_AND_RESTORE.md`.
+- JSON backup download and validated, all-or-nothing restore with Undo, plus backup reminders.
 
 ## 0.0.5 - Foundation, stage 5: appearance settings
 - Theme engine: theme, accent colour (presets and custom), text size, font style, card style and spacing, applied live and saved.
-- Settings has an Appearance card. Saved theme paints instantly on the next visit.
 
 ## 0.0.4 - Foundation, stage 4: data storage
-- Added the IndexedDB layer, safe upgrade system and saved, validated settings.
-- Module on/off choices survive reloads. Added a Storage card in Settings.
+- IndexedDB layer, safe upgrade system and saved, validated settings.
 
 ## 0.0.3 - Foundation, stage 3: core JavaScript
-- Added configuration, event bus, module registry, router, navigation and all eight module screens.
-- `index.html` became the real app shell. The Stage 2 preview moved to `design-preview.html`.
+- Configuration, event bus, module registry, router, navigation and all eight module screens.
 
 ## 0.0.2 - Foundation, stage 2: CSS foundation
-- Added design tokens, dark and light themes, six accent presets, base styles, responsive layout and reusable components.
+- Design tokens, dark and light themes, six accent presets, base styles, responsive layout and reusable components.
 
 ## 0.0.1 - Foundation, stage 1
-- Created the project skeleton: folders, README, CHANGELOG, .gitignore.
-- Added a minimal index.html to confirm GitHub Pages hosting works.
+- Project skeleton, README, CHANGELOG, .gitignore and a first index.html.

@@ -5,6 +5,7 @@ import { DEFAULT_SETTINGS } from '../../core/config.js';
 import { ACCENT_PRESETS } from '../../core/theme.js';
 import { pageWrap, pageHeader } from '../../ui/page.js';
 import { backupCard } from './backup-card.js';
+import { appCard } from './app-card.js';
 
 function formatBytes(n) {
   if (n === null || n === undefined) return 'unknown';
@@ -162,6 +163,7 @@ export default {
           appearanceBody,
           el('p', { class: 'faint', text: 'Changes apply instantly and are saved on this device.' })),
         backupCard(ctx),
+        appCard(ctx),
         el('section', { class: 'card' },
           el('h2', { class: 'card__title', text: 'Modules' }),
           list),

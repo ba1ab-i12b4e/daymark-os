@@ -1,6 +1,6 @@
 /* ==========================================================================
    main.js: the starting point. Boots the app.
-   Order: navigation -> saved settings -> appearance -> modules -> router -> backup reminder.
+   Order: navigation -> saved settings -> appearance -> modules -> router -> offline/update banners -> backup reminder.
    ========================================================================== */
 
 import { APP } from './core/config.js';
@@ -10,12 +10,14 @@ import * as settings from './core/settings.js';
 import * as theme from './core/theme.js';
 import * as registry from './core/registry.js';
 import * as router from './core/router.js';
+import * as pwa from './core/pwa.js';
 import { el, todayISO } from './core/utils.js';
 import { mountNav } from './ui/nav.js';
 import { mountBackupReminder } from './ui/backup-reminder.js';
+import { mountPwaBanners } from './ui/pwa-banners.js';
 
 async function boot() {
-  const ctx = { app: APP, events, db, settings, theme, registry, router };
+  const ctx = { app: APP, events, db, settings, theme, registry, router, pwa };
 
   mountNav(document.getElementById('navList'));
 
@@ -33,6 +35,10 @@ async function boot() {
   });
 
   router.start(document.getElementById('view'), ctx);
+
+  // Offline copy, install and update handling (never blocks the app if it fails).
+  mountPwaBanners(document.getElementById('statusHost'), document.getElementById('updateHost'));
+  pwa.init().catch((err) => console.error('[main] offline setup failed', err));
 
   db.requestPersistence();            // asks the browser to protect our data (best effort)
   await recordRun();

@@ -6,6 +6,16 @@
   <meta name="theme-color" content="#0f1115">
   <title>Daymark OS</title>
 
+  <!-- Installable app (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Daymark">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
   <!-- Paints the saved theme instantly, before the app loads, so a light-theme
        user never sees a dark flash. The real settings are applied by theme.js. -->
   <script>
@@ -29,6 +39,8 @@
     </nav>
 
     <main class="main">
+      <div id="statusHost"></div>
+      <div id="updateHost"></div>
       <div id="bannerHost"></div>
       <div id="view">
         <div class="page"><p class="muted">Loading…</p></div>
