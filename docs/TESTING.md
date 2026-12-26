@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 56 of 56)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 63 of 63)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,23 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7d. Progress (added in 0.4.0)
+- [ ] Progress opens on Overview: Level 1, rank Amateur, 0 XP, "Your journey starts now"
+- [ ] Tick a habit: a "+10 XP" message appears and Today shows +10. Un-tick it: the XP is removed. Tick again: +10 once only
+- [ ] Complete a Small, a Medium and a Big task: +10, +25, +60. The task form has a Size field
+- [ ] Reach a milestone and achieve a goal: +100 and +300. Reopening the goal takes its XP back
+- [ ] History tab lists each change with its reason
+- [ ] Reaching 140 XP shows "Level up!" and the rank Beginner
+- [ ] Achievements tab: "First steps" unlocks with the first XP
+- [ ] Pledges: make a manual pledge. Cancel works for 10 minutes. "I kept it" adds the stake
+- [ ] A "tasks" pledge counts tasks you finish and offers "Claim the win" when reached
+- [ ] After a deadline: "I missed it" asks to confirm and shows the exact XP lost. "Life happened" cancels with no loss (once a month)
+- [ ] A level can drop after a loss, and a message says you can climb back
+- [ ] Rules tab: change a number, save, see it apply to new XP. Reset to defaults works
+- [ ] Switch pledges off in Rules: new pledges are refused
+- [ ] Switch Progress off in Settings → Modules: ticking a habit gives no XP. Switch on again and it works
+- [ ] Backup then restore brings XP, pledges and achievements back
 
 ## 8. Failure behaviour
 - [ ] A module that crashes shows its own error message and the rest of the app keeps working

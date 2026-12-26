@@ -30,7 +30,20 @@ const RULES = {
   'appearance.density':   (v) => [1, 0.8].includes(v),
   'modules.disabled':     (v) => Array.isArray(v) && v.every((x) => typeof x === 'string'),
   'backup.reminderDays':  (v) => [0, 3, 7, 14, 30].includes(v),
+  'progress.habitXp':        intBetween(0, 500),
+  'progress.taskSmallXp':    intBetween(0, 500),
+  'progress.taskMediumXp':   intBetween(0, 500),
+  'progress.taskBigXp':      intBetween(0, 500),
+  'progress.milestoneXp':    intBetween(0, 2000),
+  'progress.goalXp':         intBetween(0, 5000),
+  'progress.capHabits':      intBetween(10, 5000),
+  'progress.capTasks':       intBetween(10, 5000),
+  'progress.levelBase':      intBetween(20, 2000),
+  'progress.levelStep':      intBetween(0, 500),
+  'progress.weeklyLossCap':  intBetween(0, 5000),
 };
+
+function intBetween(min, max) { return (v) => Number.isInteger(v) && v >= min && v <= max; }
 
 let data = clone(DEFAULT_SETTINGS);
 let saveError = null;        // set when the last load or save failed

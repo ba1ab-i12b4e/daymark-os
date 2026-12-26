@@ -21,6 +21,7 @@ export function taskRow(task, { goals, today }, h, { showGoal = true } = {}) {
       el('div', { class: 'task__meta' },
         task.due ? el('span', { class: task.due < today && !done ? 'task__due task__due--earlier' : 'task__due', text: dueLabel(task.due, today) }) : null,
         task.priority === 'high' ? el('span', { class: 'badge', text: 'High' }) : null,
+        task.size && task.size !== 'medium' ? el('span', { class: 'faint', text: task.size === 'big' ? 'Big task' : 'Small task' }) : null,
         goal ? el('span', { class: 'faint', text: goal.title }) : null)),
     el('button', { type: 'button', class: 'btn btn--ghost btn--sm', 'aria-label': `Edit ${task.title}`, onclick: () => h.onEditTask(task) }, 'Edit'));
 }

@@ -1,8 +1,9 @@
 /* ==========================================================================
    goals/index.js: the Goals & Tasks module (screen controller).
    Announces changes with events (ctx.events):
-     task:completed / task:uncompleted   { taskId, goalId }
-     goal:achieved                       { goalId }
+     task:completed / task:uncompleted        { taskId, goalId, size, title }
+     milestone:reached / milestone:unreached  { milestoneId, goalId, title }
+     goal:achieved / goal:reopened            { goalId, title }
    Other modules (Progress, later) can listen without importing this one.
    ========================================================================== */
 
@@ -10,6 +11,7 @@ import { el, todayISO } from '../../core/utils.js';
 import { pageWrap, pageHeader } from '../../ui/page.js';
 import { toast } from '../../ui/toast.js';
 import * as data from './goals-data.js';
+import { milestoneState } from './goals-logic.js';
 import { renderTasks } from './tasks-view.js';
 import { renderGoals, renderGoalDetail } from './goals-view.js';
 import { openTaskForm, openGoalForm, openMilestoneForm } from './forms.js';
@@ -52,8 +54,19 @@ export default {
       onBack() { nav.goalId = null; draw(); },
 
       async onToggleTask(id, done) {
+        const msDone = (msId) => { const m = state.milestones.find((x) => x.id === msId); return m ? milestoneState(m, state.tasks).done : null; };
+        const msId = state.tasks.find((t) => t.id === id)?.milestoneId || null;
+        const was = msId ? msDone(msId) : null;
         const task = await run(() => data.setTaskDone(ctx.db, id, done));
-        if (task) ctx.events.emit(done ? 'task:completed' : 'task:uncompleted', { taskId: id, goalId: task.goalId });
+        if (!task) return;
+        ctx.events.emit(done ? 'task:completed' : 'task:uncompleted', { taskId: id, goalId: task.goalId, size: task.size || 'medium', title: task.title });
+        if (msId) {
+          const now = msDone(msId);
+          if (was !== null && now !== null && was !== now) {
+            const title = state.milestones.find((x) => x.id === msId).title;
+            ctx.events.emit(now ? 'milestone:reached' : 'milestone:unreached', { milestoneId: msId, goalId: task.goalId, title });
+          }
+        }
       },
       onQuickAdd(title, view) {
         return run(() => data.addTask(ctx.db, { title, due: view === 'today' ? state.today : '', priority: 'normal' }), 'Task added');
@@ -81,7 +94,7 @@ export default {
       },
       async onAchieve(goal, achieved) {
         const g = await run(() => data.setGoalAchieved(ctx.db, goal.id, achieved), achieved ? 'Goal achieved. Well done.' : 'Goal reopened');
-        if (g && achieved) ctx.events.emit('goal:achieved', { goalId: goal.id });
+        if (g) ctx.events.emit(achieved ? 'goal:achieved' : 'goal:reopened', { goalId: goal.id, title: goal.title });
       },
 
       onAddMilestone(goal) {
@@ -92,7 +105,10 @@ export default {
           onSave: async (input) => { await data.updateMilestone(ctx.db, m.id, input); await reload(); toast('Milestone saved'); },
           onDelete: async () => { await data.deleteMilestone(ctx.db, m.id); await reload(); toast('Milestone deleted'); } });
       },
-      onToggleMilestone(id, done) { return run(() => data.setMilestoneDone(ctx.db, id, done)); },
+      async onToggleMilestone(id, done) {
+        const m = await run(() => data.setMilestoneDone(ctx.db, id, done));
+        if (m) ctx.events.emit(done ? 'milestone:reached' : 'milestone:unreached', { milestoneId: id, goalId: m.goalId, title: m.title });
+      },
     };
 
     const tabs = el('div', { class: 'seg', role: 'tablist' },

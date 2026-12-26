@@ -1,0 +1,39 @@
+/* ==========================================================================
+   progress.css: styles for the Progress module only (uses the shared tokens).
+   ========================================================================== */
+
+.level-card { display: flex; flex-direction: column; gap: var(--space-4); }
+.level-card__top { display: flex; align-items: center; gap: var(--space-4); }
+.level-card__badge {
+  flex: none; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--accent); color: var(--accent-contrast); font-size: var(--text-2xl); font-weight: 700;
+}
+.level-card__rank { font-size: var(--text-xl); font-weight: 700; }
+.level-card__bar { height: 14px; }
+.level-card__foot { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--text-sm); flex-wrap: wrap; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+.stat { text-align: center; }
+.stat__value { font-size: var(--text-lg); font-weight: 700; }
+.stat__label { font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.callout { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); border-color: var(--warning); }
+
+.xp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.xp-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--border); }
+.xp-row:last-child { border-bottom: 0; }
+.xp-row__main { min-width: 0; }
+.xp-row__label { overflow-wrap: anywhere; }
+.xp-row__amount { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--success); white-space: nowrap; }
+.xp-row__amount.is-loss { color: var(--warning); }
+
+.achievement { display: flex; gap: var(--space-3); align-items: flex-start; opacity: 0.6; }
+.achievement.is-unlocked { opacity: 1; }
+.achievement__icon { font-size: 28px; line-height: 1; color: var(--text-faint); }
+.achievement.is-unlocked .achievement__icon { color: var(--accent); }
+.achievement__name { font-weight: 700; }
+
+.pledge { display: flex; flex-direction: column; gap: var(--space-3); }
+.pledge__title { font-size: var(--text-md); overflow-wrap: anywhere; }
+.pledge__meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--text-sm); }
+.pledge .btn--sm { min-height: 40px; }

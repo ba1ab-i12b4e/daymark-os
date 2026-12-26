@@ -76,14 +76,16 @@ Naming: `<area>:<what happened>`. A crashing listener never stops the others.
 | `settings:error` | saving failed | the error |
 | `backup:done` | a backup file was created | `{ records }` |
 | `backup:restored` | data was restored or an undo ran | `{ stores }` |
-| `habit:completed` | a habit was ticked | `{ habitId, date }` |
-| `habit:uncompleted` | a tick was removed | `{ habitId, date }` |
-| `task:completed` / `task:uncompleted` | a task was ticked or reopened | `{ taskId, goalId }` |
-| `goal:achieved` | a goal was marked as achieved | `{ goalId }` |
+| `habit:completed` / `habit:uncompleted` | a habit tick was added or removed | `{ habitId, date, name }` |
+| `task:completed` / `task:uncompleted` | a task was ticked or reopened | `{ taskId, goalId, size, title }` |
+| `milestone:reached` / `milestone:unreached` | a milestone changed state | `{ milestoneId, goalId, title }` |
+| `goal:achieved` / `goal:reopened` | a goal was marked achieved or reopened | `{ goalId, title }` |
+| `xp:changed` | XP was gained or lost | `{ delta, total, level, rank }` |
+| `achievement:unlocked` | a new achievement | `{ id }` |
 | `pwa:status` | online, update or install state changed | the state |
 | `pwa:offline-ready` | the offline copy was completed for the first time | none |
 
-Future modules add their own, for example `xp:gained`. Progress will listen to the habit events above.
+Progress listens to the habit, task, milestone and goal events above. Future modules add their own.
 
 ## Data
 - **IndexedDB**, database `daymark`, on the user's device only. See `DATA_AND_MIGRATIONS.md`.

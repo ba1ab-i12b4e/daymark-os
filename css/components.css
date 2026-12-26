@@ -186,3 +186,23 @@ input.swatch::-moz-color-swatch { border: 0; border-radius: 50%; background: tra
 .modal::backdrop { background: var(--overlay); }
 .modal__title { margin-bottom: var(--space-3); }
 .modal__actions { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-5); }
+
+/* ---------- Segmented tabs (used by several modules) ---------- */
+.seg { display: inline-flex; background: var(--surface-2); border-radius: var(--radius-pill); padding: 3px; gap: 2px; max-width: 100%; overflow-x: auto; }
+.seg__btn {
+  min-height: 40px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); white-space: nowrap;
+  background: transparent; color: var(--text-muted); font: inherit; font-weight: 600; cursor: pointer;
+}
+.seg__btn[aria-selected="true"] { background: var(--accent); color: var(--accent-contrast); }
+
+/* ---------- Pop-up form helper (js/ui/form-dialog.js) ---------- */
+.form-dialog__error { color: var(--danger); font-size: var(--text-sm); margin-top: var(--space-3); }
+.form-dialog__error[hidden], .field[hidden] { display: none; }
+.form-dialog__actions { flex-wrap: wrap; }
+.form-dialog__delete { margin-right: auto; }
+.form-dialog__warn { flex-basis: 100%; font-size: var(--text-sm); color: var(--text-muted); }
+
+/* ---------- Shared list-page pieces ---------- */
+.goals-bar { margin-bottom: var(--space-4); }
+.tasks-group > .card__title { margin: var(--space-2) 0; }
+.tasks-empty { text-align: center; display: flex; flex-direction: column; gap: var(--space-3); align-items: center; padding: var(--space-6) var(--space-4); }

@@ -1,23 +1,13 @@
 /* ==========================================================================
    goals.css: styles for Goals & Tasks only (uses the shared tokens).
-   `.seg` (segmented tabs) and `.form-dialog__*` are also used by pop-up forms.
+   (Shared pieces such as `.seg` and `.form-dialog__*` live in components.css.)
    ========================================================================== */
-
-.goals-bar { margin-bottom: var(--space-4); }
-.seg { display: inline-flex; background: var(--surface-2); border-radius: var(--radius-pill); padding: 3px; gap: 2px; max-width: 100%; overflow-x: auto; }
-.seg__btn {
-  min-height: 40px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); white-space: nowrap;
-  background: transparent; color: var(--text-muted); font: inherit; font-weight: 600; cursor: pointer;
-}
-.seg__btn[aria-selected="true"] { background: var(--accent); color: var(--accent-contrast); }
 
 .task-quick { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .task-quick .input { flex: 1 1 200px; }
 
-.tasks-group > .card__title { margin: var(--space-2) 0; }
 .tasks-list { display: flex; flex-direction: column; }
 .card.tasks-list { padding: var(--space-2) var(--space-4); }
-.tasks-empty { text-align: center; display: flex; flex-direction: column; gap: var(--space-3); align-items: center; padding: var(--space-6) var(--space-4); }
 
 .task { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--border); }
 .task:last-child { border-bottom: 0; }
@@ -39,9 +29,3 @@
 .goal__meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--text-sm); }
 .goal__open { align-self: flex-start; }
 .milestone__head { flex-wrap: nowrap; }
-
-.form-dialog__error { color: var(--danger); font-size: var(--text-sm); margin-top: var(--space-3); }
-.form-dialog__error[hidden], .field[hidden] { display: none; }
-.form-dialog__actions { flex-wrap: wrap; }
-.form-dialog__delete { margin-right: auto; }
-.form-dialog__warn { flex-basis: 100%; font-size: var(--text-sm); color: var(--text-muted); }

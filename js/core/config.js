@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.3.0',
+  version: '0.4.0',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -34,7 +34,7 @@ export const MODULES = [
   { id: 'goals',        name: 'Goals',      icon: '◎',
     description: 'Goals, milestones and tasks.' },
   { id: 'progression', name: 'Progress',   icon: '★',
-    description: 'XP, levels, achievements and quests.' },
+    description: 'XP, levels, ranks, achievements and pledges.' },
   { id: 'settings',    name: 'Settings',   icon: '⚙', required: true,
     description: 'Appearance, modules, backup and preferences.' },
 ];
@@ -51,6 +51,20 @@ export const DEFAULT_SETTINGS = {
     font: 'system',          // 'system' | 'serif' | 'mono'
     cards: 'raised',         // 'raised' | 'flat' | 'outline'
     density: 1,              // 1 comfortable | 0.8 compact
+  },
+  progress: {                // XP rules (changed on the Progress > Rules tab)
+    habitXp: 10,             // per habit tick
+    taskSmallXp: 10,         // per task, by size
+    taskMediumXp: 25,
+    taskBigXp: 60,
+    milestoneXp: 100,
+    goalXp: 300,
+    capHabits: 150,          // most habit XP per day
+    capTasks: 200,           // most task XP per day
+    levelBase: 100,          // XP to go from level n to n+1 = levelBase + levelStep * n
+    levelStep: 40,
+    pledgesEnabled: true,    // false = no new pledges, and missed ones cost nothing
+    weeklyLossCap: 300,      // most XP pledges can take in one week
   },
   backup: {
     reminderDays: 7,         // remind after this many days without a backup; 0 = never

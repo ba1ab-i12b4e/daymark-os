@@ -23,6 +23,11 @@ export const AREAS = [
   { id: 'projects',     label: 'Projects' },
   { id: 'longterm',     label: 'Long-term' },
 ];
+export const TASK_SIZES = [
+  { id: 'small',  label: 'Small' },
+  { id: 'medium', label: 'Medium' },
+  { id: 'big',    label: 'Big' },
+];
 export const TITLE_MAX = 100;
 export const NOTE_MAX = 500;
 export const DONE_LIST_LIMIT = 40;
@@ -55,6 +60,7 @@ export function validateTask(input) {
   return { ok: true, value: {
     title: t.title, due: d.date,
     priority: input.priority === 'high' ? 'high' : 'normal',
+    size: TASK_SIZES.some((s) => s.id === input.size) ? input.size : 'medium',
     goalId: input.goalId || null,
     milestoneId: input.milestoneId || null,
   } };

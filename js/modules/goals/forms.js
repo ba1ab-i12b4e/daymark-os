@@ -5,7 +5,7 @@
 
 import { el } from '../../core/utils.js';
 import { openFormDialog, field } from '../../ui/form-dialog.js';
-import { AREAS, TITLE_MAX, NOTE_MAX } from './goals-logic.js';
+import { AREAS, TASK_SIZES, TITLE_MAX, NOTE_MAX } from './goals-logic.js';
 
 const text = (id, value, attrs = {}) => el('input', { class: 'input', id, type: 'text', maxlength: TITLE_MAX, value: value || '', autocomplete: 'off', ...attrs });
 const option = (value, label, selected) => el('option', { value, text: label, selected });
@@ -17,6 +17,8 @@ export function openTaskForm({ task = null, defaults = {}, goals, milestones, on
   const due = el('input', { class: 'input', id: 'taskDue', type: 'date', value: start.due || '' });
   const priority = el('select', { class: 'select', id: 'taskPriority' },
     option('normal', 'Normal', start.priority !== 'high'), option('high', 'High (show on Today)', start.priority === 'high'));
+  const size = el('select', { class: 'select', id: 'taskSize' },
+    TASK_SIZES.map((s) => option(s.id, s.label, (start.size || 'medium') === s.id)));
   const activeGoals = goals.filter((g) => g.status !== 'achieved' || g.id === start.goalId);
   const goal = el('select', { class: 'select', id: 'taskGoal' },
     option('', 'No goal', !start.goalId), activeGoals.map((g) => option(g.id, g.title, g.id === start.goalId)));
@@ -29,7 +31,7 @@ export function openTaskForm({ task = null, defaults = {}, goals, milestones, on
     milestone.closest('.field').hidden = list.length === 0;
   }
   const content = el('div', { class: 'stack' },
-    field('Task', title), field('Due date (optional)', due), field('Priority', priority),
+    field('Task', title), field('Due date (optional)', due), field('Priority', priority), field('Size (bigger tasks earn more XP)', size),
     field('Goal (optional)', goal), field('Milestone (optional)', milestone));
   goal.addEventListener('change', fillMilestones);
   fillMilestones();
@@ -37,7 +39,7 @@ export function openTaskForm({ task = null, defaults = {}, goals, milestones, on
 
   return openFormDialog({
     title: task ? 'Edit task' : 'New task', submitLabel: task ? 'Save' : 'Add task', content,
-    onSave: () => onSave({ title: title.value, due: due.value, priority: priority.value, goalId: goal.value, milestoneId: milestone.value }),
+    onSave: () => onSave({ title: title.value, due: due.value, priority: priority.value, size: size.value, goalId: goal.value, milestoneId: milestone.value }),
     onDelete: task ? onDelete : null,
     deleteWarning: task ? `Delete "${task.title}"? This cannot be undone.` : '',
   });

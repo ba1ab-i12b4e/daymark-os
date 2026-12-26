@@ -1,7 +1,7 @@
 # Roadmap and status
 
 ## Status
-Phase 1 (Foundation, 0.1.0) is finished. Phase 2 has begun: **Habits (0.2.0) and Goals & Tasks (0.3.0) are built**.
+Phase 1 (Foundation, 0.1.0) is finished. Phase 2 has begun: **Habits (0.2.0), Goals & Tasks (0.3.0) and Progress (0.4.0) are built**.
 
 ## Phase 1: Foundation (finished, version 0.1.0)
 Done and tested:
@@ -20,7 +20,7 @@ Each module is built in one or two small stages, tested, then uploaded before th
 |---|---|---|
 | 1 | **Habits** (done, 0.2.0) | Smallest useful module, central to your goals. Needs a first storage migration, so it proves the whole path end to end |
 | 2 | **Goals & Tasks** (done, 0.3.0) | Goals, milestones and tasks; the place where plans become action |
-| 3 | **Progress (XP and levels)** | Listens to events from Habits, which proves modules cooperating without importing each other |
+| 3 | **Progress (XP and levels)** (done, 0.4.0) | Listens to events from Habits, which proves modules cooperating without importing each other |
 | 4 | **Dashboard** | Needs real data from the modules above before its widgets mean anything |
 | 5 | **Finance (ZAR)** | Savings, income, expenses, budgets. Works with irregular income |
 | 6 | **Career** | Job applications, CV and cover-letter notes, interview preparation, contacts and follow-ups |
@@ -29,7 +29,7 @@ Each module is built in one or two small stages, tested, then uploaded before th
 
 Open decisions for Phase 2 (we will settle each before its module):
 - Do you want anything from your old **Daymark OS 2.0** file brought in? If you find it, send it and we will choose what is worth keeping.
-- XP rules: what earns XP, and how fast levels grow (configurable in the app either way).
+- XP rules: settled (see `PROGRESS.md`; all numbers editable in the app).
 - Habit design: settled. Weekly consistency, no daily streaks (see `HABITS.md`).
 
 ## Known limitations (honest list)

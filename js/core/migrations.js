@@ -13,7 +13,7 @@
       and the old data stays exactly as it was.
 
    Example of a future entry (adds a store for transactions):
-     { version: 4, description: 'Add transactions store',
+     { version: 5, description: 'Add transactions store',
        up(db) { createStore(db, 'transactions', { keyPath: 'id' }); } },
    ========================================================================== */
 
@@ -43,6 +43,16 @@ export const migrations = [
       createStore(db, 'goals', { keyPath: 'id' });
       createStore(db, 'milestones', { keyPath: 'id' });
       createStore(db, 'tasks', { keyPath: 'id' });
+    },
+  },
+  {
+    version: 4,
+    description: 'Add the xp, pledges and achievements stores',
+    up(db) {
+      // xp: the history of every XP gain or loss. pledges: promises with a stake.
+      createStore(db, 'xp', { keyPath: 'id' });
+      createStore(db, 'pledges', { keyPath: 'id' });
+      createStore(db, 'achievements', { keyPath: 'id' });
     },
   },
 ];

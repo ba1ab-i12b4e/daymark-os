@@ -25,10 +25,10 @@ Download a backup first if unsure.
 ## Data (database version 3)
 - `goals`: `{ id, title, area, targetDate, note, status, achievedAt, createdAt }`
 - `milestones`: `{ id, goalId, title, doneAt, createdAt }`
-- `tasks`: `{ id, title, due, priority, goalId, milestoneId, doneAt, createdAt }`
+- `tasks`: `{ id, title, due, priority, size, goalId, milestoneId, doneAt, createdAt }` (`size` is small, medium or big and sets the XP; tasks made before 0.4.0 count as medium)
 
 ## Events
-`task:completed` / `task:uncompleted` `{ taskId, goalId }` and `goal:achieved` `{ goalId }`. Progress will listen later.
+`task:completed` / `task:uncompleted` `{ taskId, goalId, size, title }`, `milestone:reached` / `milestone:unreached` `{ milestoneId, goalId, title }` and `goal:achieved` / `goal:reopened` `{ goalId, title }`. Progress listens to these.
 
 ## Changing it later
 - Life areas: edit `AREAS` in `goals-logic.js`. Old goals keep their saved area id.

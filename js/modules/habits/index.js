@@ -2,8 +2,8 @@
    habits/index.js: the Habits module (screen controller).
    Loads data, shows the Today or Week tab, and saves changes.
    Announces ticks to the rest of the app with events (ctx.events):
-     habit:completed   { habitId, date }
-     habit:uncompleted { habitId, date }
+     habit:completed   { habitId, date, name }
+     habit:uncompleted { habitId, date, name }
    Other modules (for example Progress) can listen without importing this one.
    ========================================================================== */
 
@@ -43,7 +43,7 @@ export default {
       draw();
       try {
         await setCheckin(ctx.db, habitId, date, done, state.today);
-        ctx.events.emit(done ? 'habit:completed' : 'habit:uncompleted', { habitId, date });
+        ctx.events.emit(done ? 'habit:completed' : 'habit:uncompleted', { habitId, date, name: state.habits.find((h) => h.id === habitId)?.name || '' });
       } catch (err) {
         if (done) set.delete(date); else set.add(date);   // put it back
         draw();

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 - Progress: XP, levels, pledges
+- New Progress module. Every habit tick, task, milestone and goal earns XP. XP is a history of gains and losses; your level is worked out from the total, so it can rise and fall.
+- Ten ranks: Amateur, Beginner, Apprentice, Intermediate, Skilled, Expert, Veteran, Elite, Master, Legend.
+- Tasks now have a **size** (Small, Medium, Big) that sets their XP. Daily limits stop point farming. Un-ticking takes the XP back, so ticking again cannot earn it twice.
+- **Pledges:** promise something with a stake of 25, 50, 100 or 200 XP. Keep it and win the stake again; miss it and lose it. Penalties apply only when you confirm. Guardrails: 3 active pledges, a weekly loss cap, a "Life happened" token each month, a free 10-minute cancel, and a master switch.
+- 15 achievements, a full XP history, and a Rules tab to change every number.
+- Progress starts from zero: only activity from now on earns XP.
+- Database upgrade (version 4): adds `xp`, `pledges` and `achievements` stores. Existing data is untouched.
+- Goals now announces `milestone:reached`, `milestone:unreached` and `goal:reopened`; event details now include names and task size.
+- Shared tab and form-dialog styles moved to `components.css` so modules do not depend on each other's CSS.
+- New files: `css/progress.css`, six files in `js/modules/progression/`, `docs/PROGRESS.md`.
+
 ## 0.3.0 - Goals & Tasks
 - New Goals module with two tabs. **Tasks:** quick add, Today / Upcoming / All / Done views, due dates, high priority, optional link to a goal and milestone. **Goals:** goals tagged with a life area and optional target date, each with milestones, and tasks inside milestones.
 - Goal progress counts steps (milestones and loose tasks). A milestone with tasks completes when its tasks are done; one without tasks is ticked by hand.
