@@ -1,0 +1,75 @@
+# Testing checklist
+
+Use this after every release. Tick each line on every device you care about: **PC browser**, **iPad Safari tab**, **iPad Home Screen app**, **iPhone**.
+
+Tip: do the quick check (first section) after every upload. Do the full list before calling a version finished.
+
+## 1. Quick check (2 minutes)
+- [ ] Site opens and shows the Dashboard (hard refresh first: Ctrl + F5)
+- [ ] Settings → App and offline shows the new version number and "Ready"
+- [ ] Click through every menu item: each screen opens, none shows an error
+- [ ] Nothing red in Settings → Storage
+
+## 2. Navigation and layout
+- [ ] Wide screen (PC, iPad landscape): sidebar on the left
+- [ ] Narrow screen (phone, iPad portrait under 900px): tab bar at the bottom, scrolls sideways if needed
+- [ ] Browser Back and Forward buttons move between screens
+- [ ] A made-up address (`#/nothing`) returns to the Dashboard
+- [ ] Rotating the iPad keeps everything usable, nothing hidden under the notch or home bar
+- [ ] Buttons are easy to tap with a finger
+
+## 3. Modules
+- [ ] Settings → Modules: switch Habits off, it leaves the menu
+- [ ] Reload the page: it is still off. Switch it on again
+- [ ] Dashboard and Settings show "Always on" and cannot be switched off
+- [ ] While Habits is off, opening `#/habits` goes to the Dashboard
+
+## 4. Appearance
+- [ ] Dark and Light both apply instantly
+- [ ] Each of the six accent colours works, and the custom colour picker works
+- [ ] Text size: all four sizes, text stays readable and nothing overlaps
+- [ ] Font style, card style and spacing each change the look
+- [ ] Reload and close/reopen the browser: all choices are remembered
+- [ ] Reset appearance returns to the defaults
+- [ ] Light theme: the page does not flash dark when loading
+
+## 5. Backup and restore
+- [ ] Download backup creates `daymark-backup-DATE.json`; opening it in Notepad shows readable text
+- [ ] Change a setting, then restore the backup: the earlier value returns
+- [ ] Undo last restore brings the change back
+- [ ] Restoring a wrong file (photo, text file) shows an error and changes nothing
+- [ ] The backup reminder banner appears after the chosen number of days, and "Back up now" makes it disappear
+- [ ] A backup made on one device restores correctly on another
+
+## 6. Offline and installing
+- [ ] First online visit: "Daymark is ready to work offline" appears
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 42 of 42)
+- [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
+- [ ] "You are offline" bar shows while offline and disappears when back online
+- [ ] Data saved before going offline is still there offline
+- [ ] Installed to the Home Screen (iPad: Share → Add to Home Screen) and opens full screen from its icon
+- [ ] Uploading a new version shows "A new version of Daymark is ready"; Update now switches over; data is unchanged
+- [ ] Later hides the banner; Check for updates finds the new version again
+
+## 7. Data safety (do this before releasing anything that changes storage)
+- [ ] Make a backup of real data first
+- [ ] After the update, all existing data is still there
+- [ ] Storage card says "Working", and the database version is what you expect
+- [ ] If a new database version was added: old data opens, and the new feature works
+
+## 8. Failure behaviour
+- [ ] A module that crashes shows its own error message and the rest of the app keeps working
+- [ ] In a private/incognito window the app still opens (saving may be unavailable and says so)
+
+## Automated checks already run on this version
+These were run on the code (not on your devices) before each upload:
+- Core logic: module loading, navigation, enabling/disabling, events, saved settings, validation of bad data
+- Storage: saving and reloading, safe upgrade from version 1 to 2, a failed upgrade rolling back with data untouched
+- Appearance: every setting applied and restored, custom accent colours, instant theme paint
+- Backup: 13 kinds of bad or damaged files refused, all-or-nothing restore, undo, reminder timing
+- Real Chromium browser: installing, saving every file, opening with the server switched off, update flow, removal of old versions, a deliberately broken release, version mismatch warning
+
+They do **not** replace testing on your own iPad.
+
+## Reporting a problem
+Tell me: which device and browser, which screen, what you did, what you expected, what happened. A screenshot helps. For errors, also open Settings → App and offline and Storage and tell me what they say.

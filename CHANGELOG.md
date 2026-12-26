@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0 - Foundation complete (stage 8)
+- Phase 1 finished: architecture, storage, themes, backup and offline are all in place and tested.
+- Rewrote `docs/ARCHITECTURE.md` to match the finished app (folders, start-up sequence, module contract, events, data).
+- Added `docs/TESTING.md` (testing checklist) and `docs/ROADMAP.md` (status, Phase 2 plan, known limitations).
+- Updated the README. Version raised to 0.1.0 in `config.js` and `service-worker.js`.
+
 ## 0.0.7 - Foundation, stage 7: PWA and offline
 - Added the web app manifest and app icons, so Daymark can be installed to the Home Screen or desktop.
 - Added the service worker (`service-worker.js`): saves every app file on the device so the app opens without internet. Installs all or nothing and never touches saved data.

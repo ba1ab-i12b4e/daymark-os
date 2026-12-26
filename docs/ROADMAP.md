@@ -1,0 +1,41 @@
+# Roadmap and status
+
+## Phase 1: Foundation (finished, version 0.1.0)
+Done and tested:
+- Folder structure, modular architecture, central configuration
+- Event bus, module registry (add, remove, disable modules), router
+- Responsive layout for phone, iPad and PC; dark and light themes; accent colours; text size, font, card and spacing choices
+- IndexedDB storage with safe migrations; validated, saved settings
+- JSON backup and restore with validation, undo and reminders
+- Installable offline-first PWA with update handling and online/offline status
+- Documentation and testing checklist
+
+## Phase 2: Feature modules (proposed order)
+Each module is built in one or two small stages, tested, then uploaded before the next begins.
+
+| Order | Module | Why here |
+|---|---|---|
+| 1 | **Habits** | Smallest useful module, central to your goals. Needs a first storage migration, so it proves the whole path end to end |
+| 2 | **Progress (XP and levels)** | Listens to events from Habits, which proves modules cooperating without importing each other |
+| 3 | **Dashboard** | Needs real data from the modules above before its widgets mean anything |
+| 4 | **Finance (ZAR)** | Savings, income, expenses, budgets. Works with irregular income |
+| 5 | **Career** | Job applications, CV and cover-letter notes, interview preparation, contacts and follow-ups |
+| 6 | **Projects** | Projects, tasks, milestones, notes (including Speck) |
+| 7 | **Assistant** | Prompt companion that builds Claude prompts from the data above, so it comes last |
+
+Open decisions for Phase 2 (we will settle each before its module):
+- Do you want anything from your old **Daymark OS 2.0** file brought in? If you find it, send it and we will choose what is worth keeping.
+- XP rules: what earns XP, and how fast levels grow (configurable in the app either way).
+- Habit design: how "missed days" are handled so they never feel like failure.
+
+## Known limitations (honest list)
+- **Data is per device and per browser.** A Safari tab and the Home Screen app have separate storage. Moving data between devices uses backup files.
+- **Safari may clear a website's data after about a week of not being used** unless it is installed to the Home Screen. Regular backups are the real safety net.
+- **No sync between devices.** There is no free, reliable option without a server. Reconsider later.
+- **Releases are manual:** bump the version in two places and update the file list when adding files (see `PWA_AND_OFFLINE.md`). The app warns if this is forgotten.
+- **iPad status bar:** uses the standard style, so a light strip shows above the app in dark theme.
+- **Six module screens say "Not built yet"** by design until Phase 2.
+- The Dashboard currently shows foundation status only.
+
+## Possible later ideas (not planned)
+Calendar integration, richer analytics, automated reminders, file and document storage, a personal knowledge base, Speck integration, optional sync if a suitable free solution appears.
