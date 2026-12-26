@@ -17,7 +17,7 @@
 
 'use strict';
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const CACHE = `daymark-shell-${VERSION}`;
 const CACHE_PREFIX = 'daymark-shell-';
 
@@ -42,6 +42,7 @@ const PRECACHE = [
   'css/base.css',
   'css/layout.css',
   'css/components.css',
+  'css/habits.css',
 
   'js/main.js',
   'js/core/config.js',
@@ -68,6 +69,11 @@ const PRECACHE = [
   'js/modules/finance/index.js',
   'js/modules/projects/index.js',
   'js/modules/habits/index.js',
+  'js/modules/habits/habits-logic.js',
+  'js/modules/habits/habits-data.js',
+  'js/modules/habits/today-view.js',
+  'js/modules/habits/week-view.js',
+  'js/modules/habits/edit-form.js',
   'js/modules/progression/index.js',
   'js/modules/settings/index.js',
   'js/modules/settings/backup-card.js',

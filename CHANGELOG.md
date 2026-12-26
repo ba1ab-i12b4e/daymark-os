@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 - Habits
+- New Habits module: add, edit and delete habits; tick today and the last 7 days; Today view grouped by Morning, Afternoon, Evening and Anytime; Week view with this week and the last 4 weeks.
+- Weekly consistency instead of daily streaks: every habit has a weekly target (every day, chosen weekdays, or a number of times a week). Missing a day never breaks anything.
+- First database upgrade (version 2): adds the `habits` and `checkins` stores. Existing settings and data are untouched.
+- Habits announce `habit:completed` and `habit:uncompleted` events for the future Progress module.
+- New files: `css/habits.css`, five files in `js/modules/habits/`, `docs/HABITS.md`. Added to the offline file list.
+
 ## 0.1.0 - Foundation complete (stage 8)
 - Phase 1 finished: architecture, storage, themes, backup and offline are all in place and tested.
 - Rewrote `docs/ARCHITECTURE.md` to match the finished app (folders, start-up sequence, module contract, events, data).

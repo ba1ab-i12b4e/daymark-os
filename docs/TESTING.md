@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 42 of 42)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 48 of 48)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -56,6 +56,19 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] After the update, all existing data is still there
 - [ ] Storage card says "Working", and the database version is what you expect
 - [ ] If a new database version was added: old data opens, and the new feature works
+
+## 7b. Habits (added in 0.2.0)
+- [ ] Habits screen shows "Start with one small habit" when empty
+- [ ] Add habit: a name, a time of day and "Every day" saves and appears under the right heading
+- [ ] An empty name shows a friendly message and does not save
+- [ ] Tick the big circle: it fills and "Today: 1 of N done" updates. Tap again: it un-ticks
+- [ ] Tick yesterday in the 8-day strip: that day fills; this week's count goes up
+- [ ] Chosen days (for example Mon, Wed, Fri): on other days the habit is under "Not scheduled today" but can still be ticked
+- [ ] "3 times a week": ticking any 3 days makes the bar full
+- [ ] Edit changes the name and keeps all ticks. Delete asks twice and removes the habit and its ticks
+- [ ] Week tab: "This week" and earlier weeks show as bars, with no red or "missed" wording
+- [ ] Close the browser and reopen: habits and ticks are still there. Works in airplane mode
+- [ ] Make a backup, delete a habit, restore: the habit and its ticks return
 
 ## 8. Failure behaviour
 - [ ] A module that crashes shows its own error message and the rest of the app keeps working
