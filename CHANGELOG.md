@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 - Goals & Tasks
+- New Goals module with two tabs. **Tasks:** quick add, Today / Upcoming / All / Done views, due dates, high priority, optional link to a goal and milestone. **Goals:** goals tagged with a life area and optional target date, each with milestones, and tasks inside milestones.
+- Goal progress counts steps (milestones and loose tasks). A milestone with tasks completes when its tasks are done; one without tasks is ticked by hand.
+- Overdue tasks show as "From earlier", not as a failure.
+- Database upgrade (version 3): adds `goals`, `milestones` and `tasks` stores. Existing data is untouched.
+- Events for the future Progress module: `task:completed`, `task:uncompleted`, `goal:achieved`.
+- New shared pop-up form helper `js/ui/form-dialog.js` for later modules.
+- Fixed: the Add habit pop-up showed a stray word "null" beside its buttons (0.2.0 bug).
+- New files: `css/goals.css`, `js/ui/form-dialog.js`, six files in `js/modules/goals/`, `docs/GOALS.md`.
+
 ## 0.2.0 - Habits
 - New Habits module: add, edit and delete habits; tick today and the last 7 days; Today view grouped by Morning, Afternoon, Evening and Anytime; Week view with this week and the last 4 weeks.
 - Weekly consistency instead of daily streaks: every habit has a weekly target (every day, chosen weekdays, or a number of times a week). Missing a day never breaks anything.

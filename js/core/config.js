@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.2.0',
+  version: '0.3.0',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -31,6 +31,8 @@ export const MODULES = [
     description: 'Projects, tasks, milestones and notes.' },
   { id: 'habits',      name: 'Habits',     icon: '●',
     description: 'Small daily habits, counted by the week.' },
+  { id: 'goals',        name: 'Goals',      icon: '◎',
+    description: 'Goals, milestones and tasks.' },
   { id: 'progression', name: 'Progress',   icon: '★',
     description: 'XP, levels, achievements and quests.' },
   { id: 'settings',    name: 'Settings',   icon: '⚙', required: true,

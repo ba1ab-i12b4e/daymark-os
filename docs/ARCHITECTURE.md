@@ -78,6 +78,8 @@ Naming: `<area>:<what happened>`. A crashing listener never stops the others.
 | `backup:restored` | data was restored or an undo ran | `{ stores }` |
 | `habit:completed` | a habit was ticked | `{ habitId, date }` |
 | `habit:uncompleted` | a tick was removed | `{ habitId, date }` |
+| `task:completed` / `task:uncompleted` | a task was ticked or reopened | `{ taskId, goalId }` |
+| `goal:achieved` | a goal was marked as achieved | `{ goalId }` |
 | `pwa:status` | online, update or install state changed | the state |
 | `pwa:offline-ready` | the offline copy was completed for the first time | none |
 

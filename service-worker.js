@@ -17,7 +17,7 @@
 
 'use strict';
 
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const CACHE = `daymark-shell-${VERSION}`;
 const CACHE_PREFIX = 'daymark-shell-';
 
@@ -43,6 +43,7 @@ const PRECACHE = [
   'css/layout.css',
   'css/components.css',
   'css/habits.css',
+  'css/goals.css',
 
   'js/main.js',
   'js/core/config.js',
@@ -60,6 +61,7 @@ const PRECACHE = [
   'js/ui/page.js',
   'js/ui/nav.js',
   'js/ui/toast.js',
+  'js/ui/form-dialog.js',
   'js/ui/backup-reminder.js',
   'js/ui/pwa-banners.js',
 
@@ -74,6 +76,12 @@ const PRECACHE = [
   'js/modules/habits/today-view.js',
   'js/modules/habits/week-view.js',
   'js/modules/habits/edit-form.js',
+  'js/modules/goals/index.js',
+  'js/modules/goals/goals-logic.js',
+  'js/modules/goals/goals-data.js',
+  'js/modules/goals/tasks-view.js',
+  'js/modules/goals/goals-view.js',
+  'js/modules/goals/forms.js',
   'js/modules/progression/index.js',
   'js/modules/settings/index.js',
   'js/modules/settings/backup-card.js',

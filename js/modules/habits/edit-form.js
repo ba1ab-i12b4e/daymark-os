@@ -64,7 +64,7 @@ export function openHabitForm({ habit = null, tickCount = 0, onSave, onDelete })
   const actions = el('div', { class: 'modal__actions habit-form__actions' });
   function showMainActions() {
     actions.replaceChildren(
-      editing ? el('button', { type: 'button', class: 'btn btn--danger habit-form__delete', onclick: showDeleteConfirm }, 'Delete') : null,
+      ...(editing ? [el('button', { type: 'button', class: 'btn btn--danger habit-form__delete', onclick: showDeleteConfirm }, 'Delete')] : []),
       el('button', { type: 'button', class: 'btn', onclick: close }, 'Cancel'),
       el('button', { type: 'submit', class: 'btn btn--primary' }, editing ? 'Save' : 'Add habit'));
   }

@@ -12,9 +12,9 @@
    4. If a migration throws an error, the browser cancels the whole upgrade
       and the old data stays exactly as it was.
 
-   Example of a future entry (adds a store for goals):
-     { version: 3, description: 'Add goals store',
-       up(db) { createStore(db, 'goals', { keyPath: 'id' }); } },
+   Example of a future entry (adds a store for transactions):
+     { version: 4, description: 'Add transactions store',
+       up(db) { createStore(db, 'transactions', { keyPath: 'id' }); } },
    ========================================================================== */
 
 export const migrations = [
@@ -34,6 +34,15 @@ export const migrations = [
       // habits: one record per habit. checkins: one record per habit per ticked day.
       createStore(db, 'habits', { keyPath: 'id' });
       createStore(db, 'checkins', { keyPath: 'id' });
+    },
+  },
+  {
+    version: 3,
+    description: 'Add the goals, milestones and tasks stores',
+    up(db) {
+      createStore(db, 'goals', { keyPath: 'id' });
+      createStore(db, 'milestones', { keyPath: 'id' });
+      createStore(db, 'tasks', { keyPath: 'id' });
     },
   },
 ];

@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 48 of 48)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 56 of 56)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -69,6 +69,21 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Week tab: "This week" and earlier weeks show as bars, with no red or "missed" wording
 - [ ] Close the browser and reopen: habits and ticks are still there. Works in airplane mode
 - [ ] Make a backup, delete a habit, restore: the habit and its ticks return
+
+## 7c. Goals & Tasks (added in 0.3.0)
+- [ ] Goals appears in the menu. Tasks tab, Today view: type a task in the box and press Add. It appears under "Today"
+- [ ] Tap the circle: the task is done and moves to the Done view. Tap again in Done: it comes back
+- [ ] New task with a future date appears under Upcoming, not Today. A high-priority task with no date appears under "Important" on Today
+- [ ] A task dated in the past shows under "From earlier" with no alarming wording
+- [ ] Edit a task (title, date, priority, goal). Delete asks twice
+- [ ] Goals tab: add a goal with an area and target date. It opens its detail screen
+- [ ] Add two milestones. Tick a milestone that has no tasks: progress goes up
+- [ ] Add a task inside a milestone, then complete it: the milestone completes by itself and progress updates
+- [ ] "Other tasks for this goal" holds tasks without a milestone and they count as steps
+- [ ] Mark as achieved moves the goal under "Achieved". Reopen puts it back
+- [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
+- [ ] Close and reopen the browser, and use airplane mode: everything is still there
+- [ ] Backup then restore brings back goals, milestones and tasks
 
 ## 8. Failure behaviour
 - [ ] A module that crashes shows its own error message and the rest of the app keeps working
