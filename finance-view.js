@@ -7,7 +7,7 @@ import { el } from '../../core/utils.js';
 import { formatZar, amountToInput } from '../../core/money.js';
 import { monthTotals, monthSeries, runway, totalSaved, shiftMonth } from '../../core/insights.js';
 import { icon } from '../../ui/icons.js';
-import { budgetStatus, groupByDay, savedPerGoal, typeLabel, HORIZONS, horizonStatus } from './finance-logic.js';
+import { budgetStatus, groupByDay, savedPerGoal, typeLabel, goalLadder } from './finance-logic.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const monthName = (ym) => new Date(ym + '-01T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
@@ -51,26 +51,44 @@ function monthsChart(series) {
   return svg;
 }
 
-/* ---------- Financial goals: 1, 3, 5 and 10 years ---------- */
+/* ---------- Financial goals: 1, 3, 5 and 10 years (joined) ---------- */
 export function horizonsCard(state, h) {
+  if (!state.showGoals) {
+    return el('section', { class: 'card fin-horizons fin-horizons--hidden' },
+      el('div', { class: 'row row--between' },
+        el('span', { class: 'muted', text: 'Financial goals are hidden.' }),
+        el('button', { type: 'button', class: 'btn btn--sm', onclick: () => h.onToggleGoals() }, 'Show goals')));
+  }
   const saved = totalSaved(state.transactions);
+  const lad = goalLadder(saved, state.horizons);
+  const track = el('div', { class: 'fin-track', role: 'img', 'aria-label': `${lad.overallPct}% of the way to your furthest goal` },
+    el('div', { class: 'fin-track__fill', style: `width:${lad.overallPct}%` }),
+    lad.markers.map((m) => el('span', { class: 'fin-track__mark' + (saved >= (state.horizons[m.id] || 0) ? ' is-reached' : ''), style: `left:${m.at}%` })),
+    lad.markers.map((m) => el('span', { class: 'fin-track__label', style: `left:${m.at}%`, text: m.label })));
   return el('section', { class: 'card fin-horizons' },
     el('div', { class: 'row row--between' },
       el('h2', { class: 'card__title', text: 'Financial goals' }),
-      el('button', { type: 'button', class: 'btn btn--sm', onclick: () => h.onEditHorizons() }, 'Edit goals')),
-    el('p', { class: 'muted', text: `Measured by everything you have set aside so far: ${formatZar(saved)}.` }),
-    el('ul', { class: 'fin-list' }, HORIZONS.map((hz) => {
-      const target = state.horizons[hz.id] || 0;
-      const st = horizonStatus(saved, target, hz.years);
-      return el('li', { class: 'fin-hz' },
-        el('div', { class: 'fin-hz__head' },
-          el('strong', { text: hz.label }),
-          el('span', { class: 'fin-hz__target', text: st.decided ? formatZar(target) : 'To be decided' })),
-        st.decided
-          ? [bar(st.pct, st.reached ? 'done' : ''),
-             el('div', { class: 'faint', text: st.reached ? 'Reached. Well done.' : `${st.pct}% there. ${formatZar(st.remaining)} to go, about ${formatZar(st.perMonth)} a month from today.` })]
-          : el('div', { class: 'faint' }, 'Set a target whenever you are ready. ', el('button', { type: 'button', class: 'btn btn--ghost btn--sm', onclick: () => h.onEditHorizons() }, 'Set target')));
-    })));
+      el('div', { class: 'row' },
+        el('button', { type: 'button', class: 'btn btn--sm', onclick: () => h.onEditHorizons() }, 'Edit goals'),
+        el('button', { type: 'button', class: 'btn btn--ghost btn--sm', onclick: () => h.onToggleGoals() }, 'Hide'))),
+    el('p', { class: 'muted', text: `One running total: ${formatZar(saved)} set aside so far. The goals are joined: each one carries on from the one before it.` }),
+    lad.end ? track : null,
+    el('ul', { class: 'fin-list fin-steps' }, lad.stages.map((st) => {
+      const isNow = st.id === lad.currentId;
+      if (!st.decided) {
+        return el('li', { class: 'fin-hz fin-hz--later' },
+          el('div', { class: 'fin-hz__head' }, el('strong', { text: st.label }), el('span', { class: 'fin-hz__target', text: 'To be decided' })),
+          el('div', { class: 'faint' }, st.from ? `It will carry on from ${formatZar(st.from)}. ` : '', el('button', { type: 'button', class: 'btn btn--ghost btn--sm', onclick: () => h.onEditHorizons() }, 'Set target')));
+      }
+      return el('li', { class: 'fin-hz' + (isNow ? ' is-now' : '') + (st.reached ? ' is-done' : '') },
+        el('div', { class: 'fin-hz__head' }, el('strong', { text: st.label }), el('span', { class: 'fin-hz__target', text: formatZar(st.target) })),
+        el('div', { class: 'faint', text: st.from ? `Carries on from ${formatZar(st.from)} to ${formatZar(st.target)}` : `From R 0 to ${formatZar(st.target)}` }),
+        bar(st.pct, st.reached ? 'done' : ''),
+        el('div', { class: 'faint', text: st.reached ? 'Reached. Well done.'
+          : isNow ? `You are here: ${st.pct}% of this step. ${formatZar(st.remaining)} to go, about ${formatZar(st.perMonth)} a month from today.`
+          : `Starts once you reach ${formatZar(st.from)}. ${formatZar(st.remaining)} to go in total.` }));
+    })),
+    lad.allReached ? el('p', { class: 'faint', text: 'Every goal reached. Time to set the next one.' }) : null);
 }
 
 /* ---------- Overview ---------- */

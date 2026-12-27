@@ -34,7 +34,10 @@ export default {
 
     function draw() {
       if (!alive) return;
-      state = { ...state, ym: nav.ym, filter: nav.filter, categories: categories(), horizons: horizons(), today };
+      state = { ...state, ym: nav.ym, filter: nav.filter, categories: categories(), horizons: horizons(), showGoals: ctx.settings.get('finance.showGoals'), today };
+      const hidden = ctx.settings.get('privacy.hideAmounts');
+      privacyBtn.textContent = hidden ? 'Show amounts' : 'Hide amounts';
+      privacyBtn.setAttribute('aria-pressed', String(hidden));
       const view = { overview: renderOverview, transactions: renderTransactions, budget: renderBudget, savings: renderSavings }[nav.tab];
       content.replaceChildren(view(state, h));
       monthHost.replaceChildren(nav.tab === 'savings' ? '' : monthBar(state, h));
@@ -94,6 +97,8 @@ export default {
           } });
       },
 
+      async onTogglePrivacy() { await ctx.settings.set('privacy.hideAmounts', !ctx.settings.get('privacy.hideAmounts')); draw(); },
+      async onToggleGoals() { await ctx.settings.set('finance.showGoals', !ctx.settings.get('finance.showGoals')); draw(); },
       onEditHorizons() {
         openHorizonsForm({ goals: horizons(), onSave: async (g) => {
           for (const k of ['y1', 'y3', 'y5', 'y10']) await ctx.settings.set(`finance.goals.${k}`, g[k]);
@@ -114,11 +119,12 @@ export default {
       [['overview', 'Overview'], ['transactions', 'Entries'], ['budget', 'Budget'], ['savings', 'Savings']].map(([id, label]) => el('button', {
         type: 'button', role: 'tab', class: 'seg__btn', dataset: { tab: id }, onclick: () => h.onTab(id),
       }, label)));
+    const privacyBtn = el('button', { type: 'button', class: 'btn btn--ghost', title: 'Hide every rand amount, for when others can see your screen', onclick: () => h.onTogglePrivacy() }, 'Hide amounts');
     const goalButton = el('button', { type: 'button', class: 'btn', onclick: () => h.onAddGoal() }, 'New savings goal');
 
     container.replaceChildren(pageWrap(
       pageHeader('Finance', 'Rand in, rand out, and what you keep. Stays on this device.'),
-      el('div', { class: 'row row--between goals-bar' }, tabs, el('div', { class: 'row' }, goalButton, addButton)),
+      el('div', { class: 'row row--between goals-bar' }, tabs, el('div', { class: 'row' }, privacyBtn, goalButton, addButton)),
       monthHost, content));
 
     try { await reload(); }

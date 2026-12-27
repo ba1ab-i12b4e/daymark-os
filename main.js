@@ -8,6 +8,7 @@ import * as events from './core/events.js';
 import * as db from './core/db.js';
 import * as settings from './core/settings.js';
 import * as theme from './core/theme.js';
+import * as privacy from './core/privacy.js';
 import * as registry from './core/registry.js';
 import * as router from './core/router.js';
 import * as pwa from './core/pwa.js';
@@ -23,6 +24,7 @@ async function boot() {
 
   await settings.load();              // never throws: falls back to defaults
   theme.init();                       // applies saved appearance, then follows changes
+  privacy.init(settings);             // "Hide amounts" mode
   await registry.loadAll(ctx);
 
   // Re-apply the modules the user switched off earlier.

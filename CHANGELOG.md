@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.2 - Joined goals and Hide amounts
+- **Joined financial goals:** the Finance overview now shows one running track with a mark for 1, 3, 5 and 10 years. Each goal carries on from the one before it: reach R 100 000 and the 3 year goal (R 500 000) continues from there. Every step shows where it starts, where it ends, its own progress and what is still to go.
+- Goals must go up from one year to the next (the form tells you if one is lower than the one before). A goal left empty is "To be decided" and the next one continues from the last decided goal.
+- **Hide amounts:** a button on the Finance page replaces every rand figure with "R ••••" (Finance and the Dashboard money widget), for when others can see your screen. It is remembered until you turn it off. The copy-paste AI prompt still uses the real figures.
+- **Hide goals:** the goals card has a "Hide" button; it collapses to a one-line "Financial goals are hidden" with "Show goals".
+- New settings: `privacy.hideAmounts`, `finance.showGoals`. New file: `js/core/privacy.js` (80 files cached now).
+
 ## 0.7.1 - Long-term financial goals
 - Finance Overview now has a **Financial goals** card: 1 year R100 000, 3 years R500 000, 5 years R1 000 000, and 10 years "To be decided".
 - Each goal shows progress (all money you have set aside so far), the amount still to go and roughly how much per month gets you there. "Edit goals" changes any target; leave one empty for "To be decided".

@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 79 of 79)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 80 of 80)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -85,7 +85,11 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
 
-## 7h. Financial goals (added in 0.7.1)
+## 7h. Financial goals and privacy (0.7.1, joined in 0.7.2)
+- [ ] Overview: a track with marks 1y, 3y, 5y; each goal row says where it carries on from (3 years: "Carries on from R 100 000 to R 500 000")
+- [ ] Editing a goal lower than the one before is refused with a message
+- [ ] Hide on the goals card collapses it; Show goals brings it back
+- [ ] Hide amounts: every rand figure becomes R •••• in Finance and on the Dashboard; Show amounts restores them; still hidden after closing and reopening the app
 - [ ] Finance → Overview shows Financial goals: 1 year R 100 000, 3 years R 500 000, 5 years R 1 000 000, 10 years "To be decided"
 - [ ] Set money aside on the Savings tab: the progress bars on the goals card move
 - [ ] Edit goals: set the 10 year amount, save; it shows. Clear it: back to "To be decided". Typing letters shows a message

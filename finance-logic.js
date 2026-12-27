@@ -77,6 +77,29 @@ export function horizonStatus(saved, target, years) {
   return { decided: true, pct: Math.min(100, Math.floor((saved / target) * 100)), remaining, reached: saved >= target, perMonth: Math.ceil(remaining / (years * 12)) };
 }
 
+/* The goals are JOINED: one running total (everything set aside), and each goal
+   carries on from the one before it. Reach R100 000 and the 3 year goal starts from
+   there. A goal left at 0 is "to be decided" and is skipped over. */
+export function goalLadder(saved, targets) {
+  const stages = [];
+  let from = 0, currentId = null;
+  for (const hz of HORIZONS) {
+    const target = targets[hz.id] || 0;
+    if (!target) { stages.push({ ...hz, decided: false, from }); continue; }
+    const reached = saved >= target;
+    const span = target - from;
+    const pct = reached ? 100 : (saved <= from || span <= 0 ? 0 : Math.floor(((saved - from) / span) * 100));
+    const remaining = Math.max(0, target - saved);
+    if (!reached && !currentId) currentId = hz.id;
+    stages.push({ ...hz, decided: true, from, target, reached, pct, remaining, perMonth: Math.ceil(remaining / (hz.years * 12)) });
+    from = Math.max(from, target);
+  }
+  const decided = stages.filter((s) => s.decided);
+  const end = decided.length ? decided[decided.length - 1].target : 0;
+  const markers = end ? decided.map((s) => ({ id: s.id, label: `${s.years}y`, at: Math.round((s.target / end) * 100) })) : [];
+  return { stages, currentId, end, overallPct: end ? Math.min(100, Math.floor((saved / end) * 100)) : 0, markers, allReached: !!end && saved >= end };
+}
+
 /* ---------- Budgets ---------- */
 
 /* spent vs budget -> { state: 'ok' | 'near' | 'over', pct, remaining } (remaining may be negative) */
