@@ -85,6 +85,12 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
 
+## 7h. Financial goals (added in 0.7.1)
+- [ ] Finance → Overview shows Financial goals: 1 year R 100 000, 3 years R 500 000, 5 years R 1 000 000, 10 years "To be decided"
+- [ ] Set money aside on the Savings tab: the progress bars on the goals card move
+- [ ] Edit goals: set the 10 year amount, save; it shows. Clear it: back to "To be decided". Typing letters shows a message
+- [ ] After a backup and restore the targets are still there
+
 ## 7g. Finance (added in 0.7.0)
 - [ ] Finance opens with "Start with one entry". Add Entry: type 85,50, pick a category: it shows as R 85,50
 - [ ] Money in, Money out and Left this month add up (left = in − out − set aside)

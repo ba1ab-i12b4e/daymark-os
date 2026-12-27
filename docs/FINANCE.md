@@ -1,6 +1,6 @@
 # Finance (rand, ZAR)
 
-Version 0.7.0. Everything is saved on your device only (and in your backup file).
+Version 0.7.1. Everything is saved on your device only (and in your backup file).
 
 ## Tabs
 - **Overview:** money in, money out and what is left this month; where it went (by category); the last six months; savings and how long they would last.
@@ -19,6 +19,9 @@ Version 0.7.0. Everything is saved on your device only (and in your backup file)
 
 ## How amounts work
 Amounts are stored as whole cents (`12345` = R 123,45) so totals never drift. You can type `250`, `1 234,50`, `1234.50` or `R1,234.50`.
+
+## Financial goals (1, 3, 5 and 10 years)
+The Overview shows four long-term targets (defaults R100 000, R500 000, R1 000 000 and "to be decided" for 10 years). Progress is your total set aside across all savings goals. "Edit goals" changes them; an empty box means "to be decided". Stored in settings as `finance.goals.y1`, `y3`, `y5`, `y10` (cents, 0 = undecided).
 
 ## Breathing room
 "Savings cover about X months" = total set aside ÷ your average monthly spending (the last up to 3 months that have spending, this month included). With no spending logged it asks you to log some first.

@@ -48,3 +48,10 @@
 .fin-goal { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
 .fin-goal .btn { margin-top: var(--space-2); }
 .fin-goal .progress { width: 100%; }
+
+/* Long-term goals */
+.fin-hz { display: flex; flex-direction: column; gap: var(--space-1); }
+.fin-hz__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+.fin-hz__target { font: 700 1.15rem ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.fin-bar--done .progress__bar { background: var(--success); }
+.fin-horizons .card__title { margin-bottom: 0; }
