@@ -2,7 +2,7 @@
 
 A personal productivity and life-management app. An offline-first, installable Progressive Web App built with plain HTML, CSS and JavaScript. Free to build, host and use.
 
-**Status:** Version 0.4.0. Phase 1 (foundation) is finished and three feature modules are built: **Habits** (`docs/HABITS.md`), **Goals & Tasks** (`docs/GOALS.md`) and **Progress** (`docs/PROGRESS.md`). The other feature modules ( Dashboard widgets, Finance and so on) follow in Phase 2. See `docs/ROADMAP.md`.
+**Status:** Version 0.5.0. Phase 1 (foundation) is finished, the **Dashboard** (`docs/DASHBOARD.md`) is built with a new Glass look, and three feature modules are built: **Habits** (`docs/HABITS.md`), **Goals & Tasks** (`docs/GOALS.md`) and **Progress** (`docs/PROGRESS.md`). The other feature modules (Finance, Career and so on) follow in Phase 2. See `docs/ROADMAP.md`.
 
 ## Privacy
 All personal data is stored only on your own device (IndexedDB). Nothing is sent anywhere. **Never put personal data or backup files in this repository.**

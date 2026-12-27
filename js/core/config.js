@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.4.0',
+  version: '0.5.0',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -45,12 +45,17 @@ export const DEFAULT_SETTINGS = {
     disabled: [],            // ids of modules the user switched off
   },
   appearance: {              // applied in the customisation stage
+    style: 'glass',          // 'glass' (frosted, default) | 'classic' (flat panels)
     theme: 'dark',           // 'dark' | 'light'
     accent: 'blue',          // a preset name or a #rrggbb colour
     fontScale: 1,            // 0.9 | 1 | 1.15 | 1.3
     font: 'system',          // 'system' | 'serif' | 'mono'
     cards: 'raised',         // 'raised' | 'flat' | 'outline'
     density: 1,              // 1 comfortable | 0.8 compact
+  },
+  dashboard: {               // Dashboard widgets: ids hidden, and the order (empty = default)
+    hidden: [],
+    order: [],
   },
   progress: {                // XP rules (changed on the Progress > Rules tab)
     habitXp: 10,             // per habit tick

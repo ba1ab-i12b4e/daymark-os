@@ -13,6 +13,7 @@
    ========================================================================== */
 
 import { todayISO } from '../../core/utils.js';
+import { milestoneState, goalProgress } from '../../core/insights.js';
 
 export const AREAS = [
   { id: 'career',       label: 'Career' },
@@ -121,20 +122,5 @@ export function taskViews(tasks, today) {
 }
 
 /* ---------- Goal progress ---------- */
-
-export function milestoneState(milestone, tasks) {
-  const mine = tasks.filter((t) => t.milestoneId === milestone.id);
-  if (mine.length) {
-    const done = mine.filter((t) => t.doneAt).length;
-    return { hasTasks: true, done: done === mine.length, tasksDone: done, tasksTotal: mine.length };
-  }
-  return { hasTasks: false, done: !!milestone.doneAt, tasksDone: 0, tasksTotal: 0 };
-}
-
-export function goalProgress(goal, milestones, tasks) {
-  const ms = milestones.filter((m) => m.goalId === goal.id);
-  const loose = tasks.filter((t) => t.goalId === goal.id && !t.milestoneId);
-  const total = ms.length + loose.length;
-  const done = ms.filter((m) => milestoneState(m, tasks).done).length + loose.filter((t) => t.doneAt).length;
-  return { done, total, pct: total ? Math.round((done / total) * 100) : 0, complete: total > 0 && done === total };
-}
+/* Shared with the Dashboard, so it lives in core/insights.js. */
+export { milestoneState, goalProgress };

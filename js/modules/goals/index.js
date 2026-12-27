@@ -11,7 +11,7 @@ import { el, todayISO } from '../../core/utils.js';
 import { pageWrap, pageHeader } from '../../ui/page.js';
 import { toast } from '../../ui/toast.js';
 import * as data from './goals-data.js';
-import { milestoneState } from './goals-logic.js';
+import { toggleTask, listenForRequests } from './task-actions.js';
 import { renderTasks } from './tasks-view.js';
 import { renderGoals, renderGoalDetail } from './goals-view.js';
 import { openTaskForm, openGoalForm, openMilestoneForm } from './forms.js';
@@ -20,6 +20,8 @@ import { openTaskForm, openGoalForm, openMilestoneForm } from './forms.js';
 const nav = { tab: 'tasks', view: 'today', goalId: null };
 
 export default {
+  init(ctx) { listenForRequests(ctx); },
+
   async render(container, ctx) {
     let state = { goals: [], milestones: [], tasks: [], today: todayISO() };
     let alive = true;
@@ -53,21 +55,7 @@ export default {
       onOpenGoal(id) { nav.goalId = id; draw(); },
       onBack() { nav.goalId = null; draw(); },
 
-      async onToggleTask(id, done) {
-        const msDone = (msId) => { const m = state.milestones.find((x) => x.id === msId); return m ? milestoneState(m, state.tasks).done : null; };
-        const msId = state.tasks.find((t) => t.id === id)?.milestoneId || null;
-        const was = msId ? msDone(msId) : null;
-        const task = await run(() => data.setTaskDone(ctx.db, id, done));
-        if (!task) return;
-        ctx.events.emit(done ? 'task:completed' : 'task:uncompleted', { taskId: id, goalId: task.goalId, size: task.size || 'medium', title: task.title });
-        if (msId) {
-          const now = msDone(msId);
-          if (was !== null && now !== null && was !== now) {
-            const title = state.milestones.find((x) => x.id === msId).title;
-            ctx.events.emit(now ? 'milestone:reached' : 'milestone:unreached', { milestoneId: msId, goalId: task.goalId, title });
-          }
-        }
-      },
+      onToggleTask(id, done) { return run(() => toggleTask(ctx, id, done)); },
       onQuickAdd(title, view) {
         return run(() => data.addTask(ctx.db, { title, due: view === 'today' ? state.today : '', priority: 'normal' }), 'Task added');
       },

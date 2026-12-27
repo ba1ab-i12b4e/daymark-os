@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 63 of 63)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 70 of 70)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,20 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7e. Dashboard and Glass style (added in 0.5.0)
+- [ ] Dashboard shows a greeting, today's date, a "start with" line and a short daily line
+- [ ] Level dial shows your level, rank, XP today, XP this week and XP to the next level
+- [ ] Tick a task and a habit in "Today": each earns XP just as in its own screen. Tapping a ticked habit undoes it
+- [ ] Quick add: type a task, press Add task, it appears in Today
+- [ ] Goals shows a ring for each active goal; Pledges shows active pledges and a "Needs you" note when one is due
+- [ ] XP this week draws seven bars, today's brightest
+- [ ] Customise: hide a widget, move one up or down, reload: the layout stays. Reset layout restores it
+- [ ] Switch Progress off in Settings: the Level, Pledges and XP widgets disappear. Switch it on: they return
+- [ ] Settings → Appearance → Style: Classic gives flat panels, Glass gives frosted ones; it stays after closing the app
+- [ ] Glass looks right in dark and light and with a custom accent colour
+- [ ] Offline (airplane mode): the Dashboard opens and shows "Offline"
+- [ ] On the iPad and on a phone nothing scrolls sideways
 
 ## 7d. Progress (added in 0.4.0)
 - [ ] Progress opens on Overview: Level 1, rank Amateur, 0 XP, "Your journey starts now"

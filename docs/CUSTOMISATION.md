@@ -3,12 +3,15 @@
 ## What the user can change (Settings → Appearance)
 | Setting | Choices | Saved as |
 |---|---|---|
+| Style | Glass, Classic | `appearance.style` |
 | Theme | Dark, Light | `appearance.theme` |
 | Accent colour | Six presets or any custom colour | `appearance.accent` |
 | Text size | Small, Normal, Large, Extra large | `appearance.fontScale` |
 | Font style | System, Serif, Monospace | `appearance.font` |
 | Card style | Raised, Flat, Outline | `appearance.cards` |
 | Spacing | Comfortable, Compact | `appearance.density` |
+
+**Glass** (default) is frosted panels over a tinted backdrop; **Classic** is the flat look. Card style only affects Classic. To retune Glass, edit the variables at the top of `css/glass.css` (blur strength, panel brightness, corner radius, backdrop colours). Glass falls back to solid panels where blur is unsupported or the device asks for reduced transparency.
 
 Everything applies instantly, is saved on the device and is restored at the next start.
 

@@ -82,6 +82,10 @@ Naming: `<area>:<what happened>`. A crashing listener never stops the others.
 | `goal:achieved` / `goal:reopened` | a goal was marked achieved or reopened | `{ goalId, title }` |
 | `xp:changed` | XP was gained or lost | `{ delta, total, level, rank }` |
 | `achievement:unlocked` | a new achievement | `{ id }` |
+| `habit:toggle-request` | a screen (the Dashboard) asks Habits to tick or untick | `{ habitId, date, done }` |
+| `task:toggle-request` | a screen asks Goals to tick or untick a task | `{ taskId, done }` |
+| `task:add-request` | a screen asks Goals to add a task | `{ title, due }` |
+| `task:added` | a task was added from a request | `{ taskId }` |
 | `pwa:status` | online, update or install state changed | the state |
 | `pwa:offline-ready` | the offline copy was completed for the first time | none |
 

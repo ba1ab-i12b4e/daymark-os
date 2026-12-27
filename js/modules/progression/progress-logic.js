@@ -9,9 +9,13 @@
    "task:abc"), so ticking, un-ticking and ticking again cannot farm points.
    ========================================================================== */
 
-import { todayISO } from '../../core/utils.js';
+import {
+  RANKS, xpToReach, rankFor, totalXp, levelInfo, pledgeCount, pledgePhase, addDays, weekStart, localDate,
+} from '../../core/insights.js';
 
-export const RANKS = ['Amateur', 'Beginner', 'Apprentice', 'Intermediate', 'Skilled', 'Expert', 'Veteran', 'Elite', 'Master', 'Legend'];
+/* The shared calculations live in core/insights.js (the Dashboard uses them too). Re-exported here. */
+export { RANKS, xpToReach, rankFor, totalXp, levelInfo, pledgeCount, pledgePhase, addDays, weekStart, localDate };
+
 export const STAKES = [25, 50, 100, 200];
 export const MAX_ACTIVE_PLEDGES = 3;
 export const CANCEL_WINDOW_MS = 10 * 60 * 1000;   // a new pledge can be cancelled, free, for 10 minutes
@@ -33,12 +37,9 @@ export const RULE_FIELDS = [
   { key: 'weeklyLossCap', label: 'Most XP pledges can take per week', min: 0, max: 5000, group: 'Pledges' },
 ];
 
-/* ---------- Dates (small copies; modules never import each other) ---------- */
+/* ---------- Dates ---------- */
 function parse(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d, 12); }
-export function addDays(iso, n) { const d = parse(iso); d.setDate(d.getDate() + n); return todayISO(d); }
-export function weekStart(iso) { return addDays(iso, -((parse(iso).getDay() + 6) % 7)); }
-export function monthOf(iso) { return String(iso).slice(0, 7); }
-export const localDate = (isoDateTime) => todayISO(new Date(isoDateTime));
+export const monthOf = (iso) => String(iso).slice(0, 7);
 
 /* ---------- Rules ---------- */
 
@@ -57,28 +58,6 @@ export function baseXp(rules, source, size) {
   return 0;
 }
 export const capFor = (rules, source) => (source === 'habit' ? rules.capHabits : source === 'task' ? rules.capTasks : Infinity);
-
-/* ---------- Levels ---------- */
-
-/* Total XP needed to REACH a level. Level 1 starts at 0. */
-export function xpToReach(level, rules) {
-  const n = level - 1;
-  return rules.levelBase * n + (rules.levelStep * n * (n + 1)) / 2;
-}
-
-export function rankFor(level) { return RANKS[Math.min(Math.max(level, 1), RANKS.length) - 1]; }
-
-export function totalXp(ledger) {
-  return Math.max(0, ledger.reduce((sum, e) => sum + e.amount, 0));
-}
-
-export function levelInfo(total, rules) {
-  let level = 1;
-  while (xpToReach(level + 1, rules) <= total) level++;
-  const start = xpToReach(level, rules);
-  const next = xpToReach(level + 1, rules);
-  return { level, rank: rankFor(level), total, start, next, into: total - start, needed: next - start, pct: Math.round(((total - start) / (next - start)) * 100) };
-}
 
 /* ---------- Reading the history ---------- */
 
@@ -118,27 +97,6 @@ export function validatePledge(input, { today, rules, activeCount }) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(deadline) || Number.isNaN(parse(deadline).getTime())) return { ok: false, error: 'Choose a deadline.' };
   if (deadline < today) return { ok: false, error: 'The deadline cannot be in the past.' };
   return { ok: true, value: { title, type, target, stake, deadline } };
-}
-
-/* Tasks completed for a "tasks" pledge: counted from the XP history, between
-   the day the pledge was made and its deadline. */
-export function pledgeCount(pledge, ledger) {
-  if (pledge.type !== 'tasks') return 0;
-  const from = localDate(pledge.createdAt);
-  return ledger.filter((e) => e.source === 'task' && e.date >= from && e.date <= pledge.deadline).length;
-}
-
-/* What can be done with an active pledge right now.
-     phase: 'open'    still running
-            'met'     tasks pledge already reached its target: can be claimed
-            'due'     deadline has passed and it was not met: waiting for your decision */
-export function pledgePhase(pledge, ledger, today) {
-  if (pledge.type === 'tasks') {
-    const count = pledgeCount(pledge, ledger);
-    if (count >= pledge.target) return { phase: 'met', count };
-    return { phase: today > pledge.deadline ? 'due' : 'open', count };
-  }
-  return { phase: today > pledge.deadline ? 'due' : 'open', count: 0 };
 }
 
 export const canCancel = (pledge, nowMs) => nowMs - new Date(pledge.createdAt).getTime() <= CANCEL_WINDOW_MS;

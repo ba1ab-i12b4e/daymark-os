@@ -1,0 +1,95 @@
+/* ==========================================================================
+   glass.css: the "Glass" style (default). Frosted translucent panels floating
+   over a deep-water backdrop that is tinted by your accent colour.
+   Everything is under [data-style="glass"], so Settings -> Style -> Classic
+   removes it completely. To retune the look, change the variables below.
+   ========================================================================== */
+
+[data-style="glass"] {
+  --glass-blur: 22px;
+  --radius-sm: 12px;
+  --radius-md: 22px;
+  --radius-lg: 28px;
+  --glass-fill: rgba(255, 255, 255, 0.07);
+  --glass-edge: rgba(255, 255, 255, 0.14);
+  --glass-shine: rgba(255, 255, 255, 0.28);
+  --card-bg: var(--glass-fill);
+  --card-border: var(--glass-edge);
+  --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--glass-shine);
+  --backdrop-a: #06121c;
+  --backdrop-b: #0d2638;
+}
+[data-style="glass"][data-theme="dark"] {
+  --bg: #06121c;
+  --surface: #0d2231;
+  --surface-2: rgba(255, 255, 255, 0.08);
+  --surface-3: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.16);
+}
+[data-style="glass"][data-theme="light"] {
+  --glass-fill: rgba(255, 255, 255, 0.55);
+  --glass-edge: rgba(255, 255, 255, 0.7);
+  --glass-shine: rgba(255, 255, 255, 0.95);
+  --card-shadow: 0 10px 34px rgba(30, 70, 95, 0.14), inset 0 1px 0 var(--glass-shine);
+  --backdrop-a: #e8f4f6;
+  --backdrop-b: #d6e8f2;
+  --bg: #e8f4f6;
+  --surface: #f4fafb;
+  --surface-2: rgba(255, 255, 255, 0.55);
+  --surface-3: rgba(255, 255, 255, 0.75);
+  --border: rgba(40, 80, 105, 0.18);
+}
+
+/* The backdrop: deep colour with soft blooms of the accent colour. */
+[data-style="glass"] body {
+  background: linear-gradient(160deg, var(--backdrop-a), var(--backdrop-b)) fixed;
+}
+[data-style="glass"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 45% at 85% 8%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 5% 95%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%);
+}
+[data-style="glass"][data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse 60% 45% at 85% 8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 5% 95%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+}
+
+/* Frosted surfaces */
+[data-style="glass"] .card,
+[data-style="glass"] .nav,
+[data-style="glass"] .modal,
+[data-style="glass"] .banner,
+[data-style="glass"] .toast {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+}
+[data-style="glass"] .nav { background: var(--glass-fill); border-color: var(--glass-edge); }
+[data-style="glass"] .modal { background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1px solid var(--glass-edge); box-shadow: var(--card-shadow); }
+[data-style="glass"] .toast { background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid var(--glass-edge); }
+[data-style="glass"] .card__title { text-transform: none; letter-spacing: 0; font-size: var(--text-md, 1rem); color: var(--text); }
+
+/* Controls */
+[data-style="glass"] .btn { background: var(--surface-2); border-color: var(--glass-edge); transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+[data-style="glass"] .btn:active { transform: scale(0.98); }
+[data-style="glass"] .btn--primary { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent); }
+[data-style="glass"] .btn--ghost { background: transparent; border-color: transparent; }
+[data-style="glass"] .input, [data-style="glass"] .select, [data-style="glass"] .textarea { background: var(--surface-2); border-color: var(--glass-edge); }
+[data-style="glass"] .progress { background: var(--surface-3); }
+[data-style="glass"] .progress__bar { box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent); }
+[data-style="glass"] .nav__item[aria-current="page"], [data-style="glass"] .nav__item.is-active { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+/* Fallbacks: no blur support, or the person prefers less transparency */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-style="glass"] { --card-bg: var(--surface); --glass-fill: var(--surface); }
+  [data-style="glass"] .modal, [data-style="glass"] .toast { background: var(--surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-style="glass"] { --card-bg: var(--surface); --glass-fill: var(--surface); }
+  [data-style="glass"] .card, [data-style="glass"] .nav, [data-style="glass"] .modal, [data-style="glass"] .banner, [data-style="glass"] .toast { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  [data-style="glass"] .modal, [data-style="glass"] .toast { background: var(--surface); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-style="glass"] .btn { transition: none; }
+}

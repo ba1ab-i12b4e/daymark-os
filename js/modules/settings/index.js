@@ -65,6 +65,8 @@ export default {
 
     function drawAppearance() {
       appearanceBody.replaceChildren(
+        choice('Style', 'appearance.style', [
+          { value: 'glass', label: 'Glass' }, { value: 'classic', label: 'Classic' }]),
         choice('Theme', 'appearance.theme', [
           { value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }]),
         accentField(),
@@ -74,7 +76,7 @@ export default {
         choice('Font style', 'appearance.font', [
           { value: 'system', label: 'System' }, { value: 'serif', label: 'Serif' },
           { value: 'mono', label: 'Monospace' }]),
-        choice('Card style', 'appearance.cards', [
+        choice('Card style (Classic only)', 'appearance.cards', [
           { value: 'raised', label: 'Raised' }, { value: 'flat', label: 'Flat' },
           { value: 'outline', label: 'Outline' }]),
         choice('Spacing', 'appearance.density', [

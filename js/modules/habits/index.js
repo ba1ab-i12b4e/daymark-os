@@ -18,6 +18,18 @@ import { openHabitForm } from './edit-form.js';
 let tab = 'today';   // remembered while the app is open
 
 export default {
+  /* Other screens (the Dashboard) can ask for a tick with an event. */
+  init(ctx) {
+    ctx.events.on('habit:toggle-request', async ({ habitId, date, done }) => {
+      if (ctx.registry.get('habits')?.enabled === false) return;
+      try {
+        await setCheckin(ctx.db, habitId, date, done, todayISO());
+        const habit = await ctx.db.get('habits', habitId);
+        ctx.events.emit(done ? 'habit:completed' : 'habit:uncompleted', { habitId, date, name: habit?.name || '' });
+      } catch (err) { toast(err.message || 'Could not save that tick.'); }
+    });
+  },
+
   async render(container, ctx) {
     let state = { habits: [], ticks: new Map(), today: todayISO() };
     let alive = true;

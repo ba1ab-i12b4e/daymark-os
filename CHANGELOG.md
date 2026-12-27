@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 - Dashboard and the Glass style
+- **New Dashboard.** Greeting, date, a "start with" line that follows what needs you most (pledge decision, top task, next habit), and seven widgets: **Level and XP** (a compass dial that lights up as you progress), **Today** (tasks and habits you can tick), **Goals** (progress rings), **Pledges**, **XP this week** (7-day chart), **Quick add and shortcuts**, **Status** (online, last backup, version).
+- **Customise:** hide, show and reorder widgets. Saved on the device. A widget disappears by itself when its module is switched off.
+- **Glass style (new default):** frosted, translucent panels over a deep-water backdrop tinted by your accent colour, with a soft glow on buttons and progress bars. Works in dark and light. **Settings → Appearance → Style** switches back to **Classic** (the flat look from earlier versions) at any time.
+- Ticking on the Dashboard behaves exactly like ticking in Habits or Tasks (same XP, same toasts) because the Dashboard sends requests and the owning module does the saving.
+- Shared level, pledge and goal-progress calculations moved to `js/core/insights.js`; Progress and Goals use it unchanged.
+- No database change; your data is untouched. New settings: `appearance.style`, `dashboard.hidden`, `dashboard.order`.
+- New files: `css/dashboard.css`, `css/glass.css`, `js/core/insights.js`, `js/modules/goals/task-actions.js`, three Dashboard files, `docs/DASHBOARD.md`.
+
 ## 0.4.0 - Progress: XP, levels, pledges
 - New Progress module. Every habit tick, task, milestone and goal earns XP. XP is a history of gains and losses; your level is worked out from the total, so it can rise and fall.
 - Ten ranks: Amateur, Beginner, Apprentice, Intermediate, Skilled, Expert, Veteran, Elite, Master, Legend.

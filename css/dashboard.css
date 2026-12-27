@@ -1,0 +1,90 @@
+/* ==========================================================================
+   dashboard.css: Dashboard layout and widgets. Uses tokens only, so it works
+   in both Glass and Classic styles.
+   ========================================================================== */
+
+.dash-head { margin-bottom: var(--space-5); }
+.dash-head__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.dash-greeting { font-size: var(--text-2xl); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
+.dash-date { color: var(--text-muted); margin-top: var(--space-1); }
+.dash-focus { font-size: var(--text-lg); margin-top: var(--space-3); max-width: 60ch; }
+.dash-line { margin-top: var(--space-1); max-width: 60ch; font-style: italic; }
+.dash-customise { margin-bottom: var(--space-4); }
+
+.dash-grid {
+  display: grid; gap: var(--space-4); align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+@media (min-width: 700px) {
+  .dash-card--hero, .dash-card--today { grid-column: span 2; }
+}
+.dash-card { min-width: 0; }
+.dash-card__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-3); }
+.dash-card__title { font-size: var(--text-md, 1rem); font-weight: 600; }
+.dash-card__link { font-size: var(--text-sm); color: var(--accent-text, var(--accent)); text-decoration: none; }
+.dash-card__link:hover { text-decoration: underline; }
+.dash-split { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.dash-sub { font-size: var(--text-sm); font-weight: 600; color: var(--text-muted); margin-bottom: var(--space-2); }
+.dash-empty { padding: var(--space-2) 0; }
+.dash-alert { margin-bottom: var(--space-3); }
+
+.dash-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.dash-list--plain { gap: var(--space-3); }
+.dash-row { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); }
+.dash-row__body { min-width: 0; flex: 1; }
+.dash-row__label { overflow-wrap: anywhere; }
+.dash-row.is-done .dash-row__label { color: var(--text-muted); text-decoration: line-through; }
+.goal-link { display: flex; align-items: center; gap: var(--space-3); color: inherit; text-decoration: none; width: 100%; min-height: var(--tap); }
+
+/* Tick button */
+.tick {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid var(--border); background: transparent; color: transparent;
+  font-size: 1rem; font-weight: 700; cursor: pointer; padding: 0;
+  display: inline-grid; place-items: center;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.tick:hover { border-color: var(--accent); }
+.tick:active { transform: scale(0.9); }
+.tick.is-done { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+
+/* Quick add */
+.task-quick { display: flex; gap: var(--space-2); margin-bottom: var(--space-3); }
+.task-quick .input { flex: 1; min-width: 0; }
+.dash-links { gap: var(--space-2); }
+.dash-links .btn { text-decoration: none; }
+
+/* ---------- Hero: level bezel ---------- */
+.hero { display: flex; align-items: center; gap: var(--space-6, 32px); flex-wrap: wrap; }
+.hero__dial { position: relative; width: 220px; max-width: 100%; aspect-ratio: 1; flex: none; margin: 0 auto; }
+.bezel { width: 100%; height: 100%; display: block; }
+.bezel__disc { fill: none; stroke: var(--border); stroke-width: 1; }
+.bezel__tick { stroke: var(--text-faint); stroke-width: 1.6; stroke-linecap: round; opacity: 0.45; }
+.bezel__tick.is-major { stroke-width: 2.6; opacity: 0.7; }
+.bezel__tick.is-lit { stroke: var(--accent); opacity: 1; filter: drop-shadow(0 0 3px var(--accent)); }
+.bezel--animate .bezel__tick.is-lit { animation: tick-on 520ms var(--ease) both; animation-delay: calc(var(--i) * 9ms); }
+@keyframes tick-on { from { opacity: 0.15; stroke: var(--text-faint); filter: none; } }
+.hero__core { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.hero__level-label { font-size: var(--text-sm); color: var(--text-muted); }
+.hero__level { font: 700 4rem/1 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.hero__rank { font-size: var(--text-md, 1rem); font-weight: 600; color: var(--accent-text, var(--accent)); margin-top: var(--space-1); }
+.hero__facts { flex: 1; min-width: 200px; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--space-4); align-items: end; }
+.hero__num { font: 650 1.75rem/1.1 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.hero__link { text-decoration: none; justify-self: start; white-space: nowrap; }
+
+/* ---------- Rings and chart ---------- */
+.ring { width: 44px; height: 44px; flex: none; }
+.ring__track { fill: none; stroke: var(--border); stroke-width: 5; }
+.ring__fill { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; transition: stroke-dasharray var(--dur) var(--ease); }
+.chart { width: 100%; height: auto; max-width: 420px; display: block; }
+.chart__slot { fill: var(--surface-2); }
+.chart__bar { fill: var(--accent); opacity: 0.75; }
+.is-today .chart__bar { opacity: 1; }
+.chart__label { fill: var(--text-muted); font-size: 10px; }
+.chart__value { fill: var(--text-muted); font-size: 9px; font-variant-numeric: tabular-nums; }
+.is-today .chart__label { fill: var(--text); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bezel--animate .bezel__tick.is-lit { animation: none; }
+  .tick, .ring__fill { transition: none; }
+}

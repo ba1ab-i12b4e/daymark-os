@@ -1,7 +1,7 @@
 # Roadmap and status
 
 ## Status
-Phase 1 (Foundation, 0.1.0) is finished. Phase 2 has begun: **Habits (0.2.0), Goals & Tasks (0.3.0) and Progress (0.4.0) are built**.
+Phase 1 (Foundation, 0.1.0) is finished. Phase 2 has begun: **Habits (0.2.0), Goals & Tasks (0.3.0), Progress (0.4.0) and the Dashboard (0.5.0) are built**.
 
 ## Phase 1: Foundation (finished, version 0.1.0)
 Done and tested:
@@ -21,7 +21,7 @@ Each module is built in one or two small stages, tested, then uploaded before th
 | 1 | **Habits** (done, 0.2.0) | Smallest useful module, central to your goals. Needs a first storage migration, so it proves the whole path end to end |
 | 2 | **Goals & Tasks** (done, 0.3.0) | Goals, milestones and tasks; the place where plans become action |
 | 3 | **Progress (XP and levels)** (done, 0.4.0) | Listens to events from Habits, which proves modules cooperating without importing each other |
-| 4 | **Dashboard** | Needs real data from the modules above before its widgets mean anything |
+| 4 | **Dashboard** (done, 0.5.0) | Needs real data from the modules above before its widgets mean anything |
 | 5 | **Finance (ZAR)** | Savings, income, expenses, budgets. Works with irregular income |
 | 6 | **Career** | Job applications, CV and cover-letter notes, interview preparation, contacts and follow-ups |
 | 7 | **Projects** | Projects, tasks, milestones, notes (including Speck) |
@@ -39,7 +39,7 @@ Open decisions for Phase 2 (we will settle each before its module):
 - **Releases are manual:** bump the version in two places and update the file list when adding files (see `PWA_AND_OFFLINE.md`). The app warns if this is forgotten.
 - **iPad status bar:** uses the standard style, so a light strip shows above the app in dark theme.
 - **Six module screens say "Not built yet"** by design until Phase 2.
-- The Dashboard currently shows foundation status only.
+- Dashboard widgets for Finance, Career and Projects arrive with those modules.
 
 ## Possible later ideas (not planned)
 Calendar integration, richer analytics, automated reminders, file and document storage, a personal knowledge base, Speck integration, optional sync if a suitable free solution appears.

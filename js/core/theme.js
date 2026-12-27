@@ -3,6 +3,7 @@
    Reads settings.get('appearance.*') and writes them onto <html>, where the
    CSS (themes.css, base.css, components.css) picks them up:
 
+     appearance.style      -> <html data-style="glass|classic">
      appearance.theme      -> <html data-theme="dark|light">
      appearance.accent     -> <html data-accent="blue|teal|...">  or, for a custom
                               #rrggbb colour, inline --accent variables
@@ -21,7 +22,8 @@ import { on } from './events.js';
 
 const root = document.documentElement;
 const MIRROR_KEY = 'daymark-theme';
-const THEME_COLOURS = { dark: '#0f1115', light: '#f4f5f8' };   // browser bar colour
+const THEME_COLOURS = { dark: '#0f1115', light: '#f4f5f8' };
+const GLASS_COLOURS = { dark: '#06121c', light: '#e3f0f4' };   // browser bar colour
 
 /* ---- Colour helpers for custom accent colours ---- */
 
@@ -62,6 +64,8 @@ function applyAccent(accent) {
 export function apply() {
   const theme = settings.get('appearance.theme');
   root.setAttribute('data-theme', theme);
+  const style = settings.get('appearance.style');
+  root.setAttribute('data-style', style);
   applyAccent(settings.get('appearance.accent'));
   root.style.setProperty('--font-scale', String(settings.get('appearance.fontScale')));
   root.setAttribute('data-font', settings.get('appearance.font'));
@@ -70,10 +74,10 @@ export function apply() {
 
   // Colour of the browser bar on phones and iPad.
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', THEME_COLOURS[theme] || THEME_COLOURS.dark);
+  if (meta) meta.setAttribute('content', (style === 'glass' ? GLASS_COLOURS : THEME_COLOURS)[theme] || THEME_COLOURS.dark);
 
   // Tiny copy used by index.html to avoid a flash of the wrong theme.
-  try { localStorage.setItem(MIRROR_KEY, theme); } catch (err) { /* optional */ }
+  try { localStorage.setItem(MIRROR_KEY, theme); localStorage.setItem('daymark-style', style); } catch (err) { /* optional */ }
 }
 
 export function init() {

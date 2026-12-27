@@ -22,6 +22,8 @@
     try {
       var t = localStorage.getItem('daymark-theme');
       if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      var s = localStorage.getItem('daymark-style');
+      document.documentElement.setAttribute('data-style', s === 'classic' ? 'classic' : 'glass');
     } catch (e) {}
   </script>
 
@@ -33,6 +35,8 @@
   <link rel="stylesheet" href="css/habits.css">
   <link rel="stylesheet" href="css/goals.css">
   <link rel="stylesheet" href="css/progress.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/glass.css">
 </head>
 <body>
   <div class="app">
