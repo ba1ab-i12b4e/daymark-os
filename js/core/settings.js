@@ -29,7 +29,7 @@ const RULES = {
   'finance.goals.y3':     intBetween(0, 10000000000),
   'finance.goals.y5':     intBetween(0, 10000000000),
   'finance.goals.y10':    intBetween(0, 10000000000),
-  'layout.orders':        (v) => v.length <= 300 && v.every((e) => e && typeof e.host === 'string' && Array.isArray(e.keys) && e.keys.every((k) => typeof k === 'string')),
+  'layout.orders':        (v) => v.length <= 300 && v.every((e) => e && typeof e.host === 'string' && Array.isArray(e.keys) && e.keys.every((k) => typeof k === 'string') && (e.tiles === undefined || (e.tiles && typeof e.tiles === 'object' && Object.values(e.tiles).every((t) => t && typeof t === 'object' && (t.s === undefined || (t.s >= 1 && t.s <= 12)) && (t.h === undefined || (t.h >= 40 && t.h <= 3000)) && (t.x === undefined || typeof t.x === 'boolean'))))),
   'progress.financeWeekXp': intBetween(0, 500),
   'profile.name':         (v) => typeof v === 'string' && v.length <= 30,
   'dashboard.hidden':     (v) => Array.isArray(v) && v.every((x) => typeof x === 'string'),

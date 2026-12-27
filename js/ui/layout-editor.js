@@ -43,7 +43,7 @@ export function mountLayoutEditor({ view, router, settings, events }) {
     return t.trim().replace(/\s+/g, ' ').slice(0, 40);
   }
 
-  const EDIT_CLASSES = ['layout-host', 'is-sorting'];
+  const EDIT_CLASSES = ['layout-host', 'is-sorting', 'layout-grid'];
   const signature = (h) => h.dataset.layoutHost
     || (h.className.toString().trim().split(/\s+/).filter((c) => c && !EDIT_CLASSES.includes(c)).slice(0, 2).join('.') || h.tagName.toLowerCase());
 
@@ -69,24 +69,82 @@ export function mountLayoutEditor({ view, router, settings, events }) {
   const entries = () => settings.get('layout.orders') || [];
   const savedFor = (id) => (entries().find((e) => e.host === id) || {}).keys || [];
 
-  async function saveOrder(host) {
+  const entryFor = (id) => entries().find((e) => e.host === id) || null;
+  const sizeOf = (id, key) => ((entryFor(id) || {}).tiles || {})[key] || {};
+
+  /* Write one host's entry: the keys (order) and the per-card sizes / hidden flags. */
+  async function writeEntry(host, change) {
+    const id = describe(host);
+    const old = entryFor(id) || { host: id, keys: [], tiles: {} };
     const keys = tilesOf(host).map((t) => t.dataset.lk);
+    const entry = { host: id, keys: [...keys, ...old.keys.filter((k) => !keys.includes(k))].slice(0, 60), tiles: { ...(old.tiles || {}) } };
+    if (change) change(entry);
+    for (const k of Object.keys(entry.tiles)) if (!Object.keys(entry.tiles[k]).length) delete entry.tiles[k];
+    const rest = entries().filter((e) => e.host !== id);
+    await settings.set('layout.orders', [entry, ...rest].slice(0, MAX_SAVED));
+  }
+
+  async function saveOrder(host) {
     if (isDashboardHost(host)) {
+      const keys = tilesOf(host).map((t) => t.dataset.lk);
       const old = settings.get('dashboard.order') || [];
       await settings.set('dashboard.order', [...keys, ...old.filter((k) => !keys.includes(k))]);
       return;
     }
-    const id = describe(host);
-    const old = savedFor(id);
-    const merged = [...keys, ...old.filter((k) => !keys.includes(k))].slice(0, 60);
-    const next = [{ host: id, keys: merged }, ...entries().filter((e) => e.host !== id)].slice(0, MAX_SAVED);
-    await settings.set('layout.orders', next);
+    await writeEntry(host);
+  }
+
+  async function patchTile(host, key, patch) {
+    await writeEntry(host, (entry) => {
+      const t = { ...(entry.tiles[key] || {}), ...patch };
+      for (const f of Object.keys(t)) if (t[f] === undefined || t[f] === false || t[f] === null) delete t[f];
+      entry.tiles[key] = t;
+    });
+  }
+
+  /* Sizes and hiding. A host is turned into a 12-column grid only while it has
+     custom sizes or hidden cards (or while you are editing), so untouched screens look exactly as before. */
+  const nativeSpans = new Map();   // host id -> { key: span } measured before we took over the layout
+  const FULL = 12;
+
+  function adopt(host, id, entry) {
+    const tiles = tilesOf(host);
+    if (!host.classList.contains('layout-grid')) {
+      const hw = host.clientWidth || 1;
+      const mem = nativeSpans.get(id) || {};
+      for (const t of tiles) if (!(t.dataset.lk in mem)) mem[t.dataset.lk] = Math.min(FULL, Math.max(1, Math.round((t.getBoundingClientRect().width / hw) * FULL)));
+      nativeSpans.set(id, mem);
+      const cs = getComputedStyle(host);
+      const gap = (v) => (v && v !== 'normal' ? v : '0px');
+      host.style.setProperty('--lg-col', gap(cs.columnGap));
+      host.style.setProperty('--lg-row', gap(cs.rowGap));
+      host.classList.add('layout-grid');
+    }
+    const mem = nativeSpans.get(id) || {};
+    for (const t of tiles) {
+      const k = t.dataset.lk; const c = ((entry && entry.tiles) || {})[k] || {};
+      t.classList.add('is-tile');
+      t.style.setProperty('--ls', String(c.s || mem[k] || FULL));
+      if (c.h) t.style.minHeight = `${c.h}px`; else t.style.removeProperty('min-height');
+      t.classList.toggle('is-layout-hidden', !!c.x);
+    }
+  }
+
+  function release(host) {
+    if (!host.classList.contains('layout-grid')) return;
+    host.classList.remove('layout-grid');
+    host.style.removeProperty('--lg-col'); host.style.removeProperty('--lg-row');
+    for (const t of tilesOf(host)) { t.classList.remove('is-tile', 'is-layout-hidden'); t.style.removeProperty('--ls'); t.style.removeProperty('min-height'); }
   }
 
   function applyTo(host) {
     stamp(host);
+    const id = describe(host);
+    const entry = entryFor(id);
+    const custom = entry && Object.keys(entry.tiles || {}).length > 0;
+    if (custom || editing) adopt(host, id, entry); else release(host);
     if (isDashboardHost(host)) return;
-    const saved = savedFor(describe(host));
+    const saved = savedFor(id);
     if (!saved.length) return;
     const tiles = tilesOf(host);
     const rank = (t) => saved.indexOf(t.dataset.lk);
@@ -112,16 +170,20 @@ export function mountLayoutEditor({ view, router, settings, events }) {
     for (const host of hostsIn(view)) {
       host.classList.add('layout-host');
       stamp(host);
+      const hostId = describe(host);
       tilesOf(host).forEach((tile, i) => {
         tile.classList.add('is-movable');
         tile.style.setProperty('--wiggle-delay', `${(i % 5) * -0.07}s`);
-        if (!tile.querySelector(':scope > .layout-handle')) tile.append(makeHandle(tile, host));
+        if (!tile.querySelector(':scope > .layout-handle')) tile.append(makeHandle(tile, host), makeEye(tile, host), makeReset(tile, host), makeResize(tile, host));
+        const c = sizeOf(hostId, tile.dataset.lk);
+        tile.classList.toggle('has-custom-size', !!(c.s || c.h));
       });
     }
   }
 
   function undecorate() {
-    view.querySelectorAll('.layout-handle').forEach((n) => n.remove());
+    view.querySelectorAll('.layout-handle, .layout-eye, .layout-reset, .layout-resize').forEach((n) => n.remove());
+    view.querySelectorAll('.has-custom-size').forEach((n) => n.classList.remove('has-custom-size'));
     view.querySelectorAll('.is-movable').forEach((n) => { n.classList.remove('is-movable', 'is-dragging'); n.style.removeProperty('--wiggle-delay'); });
     view.querySelectorAll('.layout-host').forEach((n) => n.classList.remove('layout-host', 'is-sorting'));
   }
@@ -142,6 +204,60 @@ export function mountLayoutEditor({ view, router, settings, events }) {
       handle.focus();
     });
     return handle;
+  }
+
+  function makeEye(tile, host) {
+    const b = el('button', { type: 'button', class: 'layout-eye', title: 'Hide or show this card' }, icon('eye', 18));
+    const sync = () => { const hidden = tile.classList.contains('is-layout-hidden'); b.setAttribute('aria-label', `${hidden ? 'Show' : 'Hide'} ${tile.dataset.lk || 'card'}`); b.setAttribute('aria-pressed', String(hidden)); b.replaceChildren(icon(hidden ? 'eyeoff' : 'eye', 18)); };
+    sync();
+    b.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const hide = !tile.classList.contains('is-layout-hidden');
+      tile.classList.toggle('is-layout-hidden', hide); sync();
+      await patchTile(host, tile.dataset.lk, { x: hide });
+    });
+    return b;
+  }
+
+  function makeReset(tile, host) {
+    const b = el('button', { type: 'button', class: 'layout-reset', title: 'Back to the normal size', 'aria-label': 'Reset size' }, icon('undo', 18));
+    b.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      tile.classList.remove('has-custom-size');
+      await patchTile(host, tile.dataset.lk, { s: null, h: null });
+      applyTo(host); decorate();
+    });
+    return b;
+  }
+
+  /* Drag the corner: width snaps to the 12-column grid (3 to 12), height is free in steps of 10px. */
+  function makeResize(tile, host) {
+    const b = el('button', { type: 'button', class: 'layout-resize', title: 'Drag to resize', 'aria-label': `Resize ${tile.dataset.lk || 'card'}. Drag the corner.` }, icon('resize', 18));
+    b.addEventListener('pointerdown', (e) => {
+      if (e.button && e.button !== 0) return;
+      e.preventDefault(); e.stopPropagation();
+      dragging = true;
+      const hr = host.getBoundingClientRect(); const tr = tile.getBoundingClientRect();
+      const col = hr.width / FULL;
+      const startCol = Math.max(0, Math.round((tr.left - hr.left) / col));
+      const maxSpan = Math.max(3, FULL - startCol);
+      const start = { x: e.clientX, y: e.clientY, w: tr.width, h: tr.height };
+      let span = Number(tile.style.getPropertyValue('--ls')) || FULL; let height = null;
+      tile.classList.add('is-resizing');
+      const move = (ev) => {
+        span = Math.min(maxSpan, Math.max(3, Math.round((start.w + ev.clientX - start.x) / col)));
+        height = Math.max(80, Math.round((start.h + ev.clientY - start.y) / 10) * 10);
+        tile.style.setProperty('--ls', String(span)); tile.style.minHeight = `${height}px`;
+      };
+      const end = async () => {
+        window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end);
+        tile.classList.remove('is-resizing'); dragging = false;
+        tile.classList.add('has-custom-size');
+        await patchTile(host, tile.dataset.lk, { s: span, h: height });
+      };
+      window.addEventListener('pointermove', move); window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+    });
+    return b;
   }
 
   /* ---------- Moving with animation (FLIP) ---------- */
@@ -225,14 +341,14 @@ export function mountLayoutEditor({ view, router, settings, events }) {
   const resetBtn = el('button', { type: 'button', class: 'btn btn--sm', onclick: () => resetPage() }, 'Reset page');
   const doneBtn = el('button', { type: 'button', class: 'btn btn--primary btn--sm', onclick: () => setEditing(false) }, 'Done');
   const bar = el('div', { class: 'layout-bar', role: 'region', 'aria-label': 'Layout editing', hidden: true },
-    el('span', { class: 'layout-bar__text', text: 'Drag the grips to move cards' }), resetBtn, doneBtn);
+    el('span', { class: 'layout-bar__text', text: 'Grip: move. Eye: hide. Corner: resize.' }), resetBtn, doneBtn);
   document.body.append(startBtn, bar);
 
   function setEditing(on) {
     editing = on;
     document.body.classList.toggle('layout-editing', on);
     startBtn.hidden = on; bar.hidden = !on;
-    if (on) decorate(); else undecorate();
+    if (on) { sweep(); decorate(); } else { undecorate(); sweep(); }
     events.emit('layout:editing', { on });
   }
 

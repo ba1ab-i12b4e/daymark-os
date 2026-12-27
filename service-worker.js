@@ -17,7 +17,7 @@
 
 'use strict';
 
-const VERSION = '0.8.0';
+const VERSION = '0.9.0';
 const CACHE = `daymark-shell-${VERSION}`;
 const CACHE_PREFIX = 'daymark-shell-';
 

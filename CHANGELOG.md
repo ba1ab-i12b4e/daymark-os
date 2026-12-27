@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 - Hide and resize cards
+- In **Edit layout** every card now has three more controls: an **eye** (hide or show the card), a **corner** you drag to resize it, and an **undo arrow** (appears once a card has a custom size) that puts it back to normal.
+- **Resizing:** drag the corner. Width snaps to a 12-column grid (from a quarter of the row to full width) and height is free, so cards can be wide, tall, narrow or short.
+- **Hiding:** a hidden card disappears from the screen as soon as you tap Done, for a clearer view or when others can see your screen. While editing it shows as a faded ghost so you can bring it back with the eye. **Reset page** brings everything back.
+- Screens you have not customised look exactly as before; the grid is only used on screens where you changed a size or hid a card. On a phone-width screen cards stack full width.
+- Sizes and hidden cards are saved with the order (`layout.orders`), so they are kept across reloads and updates and included in backups. The Dashboard's own Customise panel still works too.
+- No new files (82 cached).
+
 ## 0.8.0 - Edit layout (move cards like apps on a phone)
 - New **Edit layout** button (bottom right, on every screen). Tap it and every card gets a round grip and a gentle wiggle. Drag a grip to move that card; the others slide out of the way. Tap **Done** when finished.
 - Works with a finger, a mouse or the keyboard (focus a grip and press the arrow keys). The screen scrolls by itself when you drag near the top or bottom edge.
