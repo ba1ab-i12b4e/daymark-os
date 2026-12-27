@@ -50,3 +50,26 @@
 .layout-handle svg { stroke-width: 3; stroke-linecap: round; pointer-events: none; }
 .layout-handle:active, .is-dragging .layout-handle { cursor: grabbing; }
 .layout-handle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* ---- Sizes and hiding (0.9.0) ---- */
+.layout-grid { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; column-gap: var(--lg-col, 0px); row-gap: var(--lg-row, 0px); align-items: stretch; }
+.layout-grid > * { grid-column: 1 / -1; min-width: 0; }
+.layout-grid > .is-tile { grid-column: span var(--ls, 12) !important; }
+@media (max-width: 699px) { .layout-grid > .is-tile { grid-column: 1 / -1 !important; } }
+.is-layout-hidden { display: none !important; }
+.layout-editing .is-layout-hidden { display: block !important; opacity: .38; filter: grayscale(.8); }
+.layout-editing .is-layout-hidden::after { content: "Hidden"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 4px 14px; border-radius: 999px; background: var(--card-bg); border: 1px solid var(--border); font-weight: 600; pointer-events: none; }
+
+.layout-eye, .layout-reset, .layout-resize {
+  position: absolute; z-index: 5; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none;
+  background: var(--card-bg); color: var(--text); border: 2px solid var(--accent); box-shadow: 0 3px 12px rgba(0, 0, 0, .35);
+}
+.layout-eye { top: var(--space-2); right: calc(var(--space-2) + 52px); }
+.layout-reset { top: var(--space-2); right: calc(var(--space-2) + 104px); display: none; }
+.has-custom-size > .layout-reset { display: grid; }
+.layout-resize { right: var(--space-2); bottom: var(--space-2); cursor: nwse-resize; background: var(--accent); color: #fff; }
+.layout-eye svg, .layout-reset svg, .layout-resize svg { pointer-events: none; }
+.layout-eye:focus-visible, .layout-reset:focus-visible, .layout-resize:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.layout-editing .is-movable > .layout-eye, .layout-editing .is-movable > .layout-reset, .layout-editing .is-movable > .layout-resize { pointer-events: auto; }
+.is-resizing { outline-style: solid !important; animation: none !important; }

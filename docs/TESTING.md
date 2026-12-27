@@ -85,6 +85,14 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
 
+## 7j. Hide and resize (added in 0.9.0)
+- [ ] Edit layout: each card shows an eye (top), a grip (top right) and a corner arrow (bottom right)
+- [ ] Tap the eye: the card fades to a ghost labelled Hidden. Tap Done: it disappears. Reopen the app: still hidden
+- [ ] Edit layout again: tap the eye on the ghost to bring it back
+- [ ] Drag a card's corner: it gets narrower or wider and taller or shorter. The undo arrow appears; tapping it restores the normal size
+- [ ] Reset page brings back every hidden card and normal sizes
+- [ ] A screen you never edited looks the same as before
+
 ## 7i. Edit layout (added in 0.8.0)
 - [ ] Every screen has an Edit layout button (bottom right; above the tab bar on a phone)
 - [ ] Tap it: cards wiggle and show a round grip; the bar says "Drag the grips to move cards"
