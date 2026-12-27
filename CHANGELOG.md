@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.1 - Long-term financial goals
+- Finance Overview now has a **Financial goals** card: 1 year R100 000, 3 years R500 000, 5 years R1 000 000, and 10 years "To be decided".
+- Each goal shows progress (all money you have set aside so far), the amount still to go and roughly how much per month gets you there. "Edit goals" changes any target; leave one empty for "To be decided".
+- Targets are stored in settings (`finance.goals.y1/y3/y5/y10`, in cents), so they are included in your backup. No database change.
+- Small wording fix: if you only set money aside and spent nothing, the card says "Set aside more than came in" instead of "Spent more than came in".
+- No new files.
+
 ## 0.7.0 - Finance (rand)
 - New **Finance** module with four tabs: Overview (money in, out, left; where it went; six-month chart; how long savings would last), Entries (by day, edit and delete), Budget (monthly amount per category, calm over-budget messages, add or remove categories) and Savings (goals with optional targets and progress).
 - Works in South African rand (ZAR). Amounts are kept as whole cents so totals are exact. Type `250`, `1 234,50` or `R1,234.50`.

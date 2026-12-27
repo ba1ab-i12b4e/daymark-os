@@ -1,0 +1,164 @@
+# Testing checklist
+
+Use this after every release. Tick each line on every device you care about: **PC browser**, **iPad Safari tab**, **iPad Home Screen app**, **iPhone**.
+
+Tip: do the quick check (first section) after every upload. Do the full list before calling a version finished.
+
+## 1. Quick check (2 minutes)
+- [ ] Site opens and shows the Dashboard (hard refresh first: Ctrl + F5)
+- [ ] Settings → App and offline shows the new version number and "Ready"
+- [ ] Click through every menu item: each screen opens, none shows an error
+- [ ] Nothing red in Settings → Storage
+
+## 2. Navigation and layout
+- [ ] Wide screen (PC, iPad landscape): sidebar on the left
+- [ ] Narrow screen (phone, iPad portrait under 900px): tab bar at the bottom, scrolls sideways if needed
+- [ ] Browser Back and Forward buttons move between screens
+- [ ] A made-up address (`#/nothing`) returns to the Dashboard
+- [ ] Rotating the iPad keeps everything usable, nothing hidden under the notch or home bar
+- [ ] Buttons are easy to tap with a finger
+
+## 3. Modules
+- [ ] Settings → Modules: switch Habits off, it leaves the menu
+- [ ] Reload the page: it is still off. Switch it on again
+- [ ] Dashboard and Settings show "Always on" and cannot be switched off
+- [ ] While Habits is off, opening `#/habits` goes to the Dashboard
+
+## 4. Appearance
+- [ ] Dark and Light both apply instantly
+- [ ] Each of the six accent colours works, and the custom colour picker works
+- [ ] Text size: all four sizes, text stays readable and nothing overlaps
+- [ ] Font style, card style and spacing each change the look
+- [ ] Reload and close/reopen the browser: all choices are remembered
+- [ ] Reset appearance returns to the defaults
+- [ ] Light theme: the page does not flash dark when loading
+
+## 5. Backup and restore
+- [ ] Download backup creates `daymark-backup-DATE.json`; opening it in Notepad shows readable text
+- [ ] Change a setting, then restore the backup: the earlier value returns
+- [ ] Undo last restore brings the change back
+- [ ] Restoring a wrong file (photo, text file) shows an error and changes nothing
+- [ ] The backup reminder banner appears after the chosen number of days, and "Back up now" makes it disappear
+- [ ] A backup made on one device restores correctly on another
+
+## 6. Offline and installing
+- [ ] First online visit: "Daymark is ready to work offline" appears
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 79 of 79)
+- [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
+- [ ] "You are offline" bar shows while offline and disappears when back online
+- [ ] Data saved before going offline is still there offline
+- [ ] Installed to the Home Screen (iPad: Share → Add to Home Screen) and opens full screen from its icon
+- [ ] Uploading a new version shows "A new version of Daymark is ready"; Update now switches over; data is unchanged
+- [ ] Later hides the banner; Check for updates finds the new version again
+
+## 7. Data safety (do this before releasing anything that changes storage)
+- [ ] Make a backup of real data first
+- [ ] After the update, all existing data is still there
+- [ ] Storage card says "Working", and the database version is what you expect
+- [ ] If a new database version was added: old data opens, and the new feature works
+
+## 7b. Habits (added in 0.2.0)
+- [ ] Habits screen shows "Start with one small habit" when empty
+- [ ] Add habit: a name, a time of day and "Every day" saves and appears under the right heading
+- [ ] An empty name shows a friendly message and does not save
+- [ ] Tick the big circle: it fills and "Today: 1 of N done" updates. Tap again: it un-ticks
+- [ ] Tick yesterday in the 8-day strip: that day fills; this week's count goes up
+- [ ] Chosen days (for example Mon, Wed, Fri): on other days the habit is under "Not scheduled today" but can still be ticked
+- [ ] "3 times a week": ticking any 3 days makes the bar full
+- [ ] Edit changes the name and keeps all ticks. Delete asks twice and removes the habit and its ticks
+- [ ] Week tab: "This week" and earlier weeks show as bars, with no red or "missed" wording
+- [ ] Close the browser and reopen: habits and ticks are still there. Works in airplane mode
+- [ ] Make a backup, delete a habit, restore: the habit and its ticks return
+
+## 7c. Goals & Tasks (added in 0.3.0)
+- [ ] Goals appears in the menu. Tasks tab, Today view: type a task in the box and press Add. It appears under "Today"
+- [ ] Tap the circle: the task is done and moves to the Done view. Tap again in Done: it comes back
+- [ ] New task with a future date appears under Upcoming, not Today. A high-priority task with no date appears under "Important" on Today
+- [ ] A task dated in the past shows under "From earlier" with no alarming wording
+- [ ] Edit a task (title, date, priority, goal). Delete asks twice
+- [ ] Goals tab: add a goal with an area and target date. It opens its detail screen
+- [ ] Add two milestones. Tick a milestone that has no tasks: progress goes up
+- [ ] Add a task inside a milestone, then complete it: the milestone completes by itself and progress updates
+- [ ] "Other tasks for this goal" holds tasks without a milestone and they count as steps
+- [ ] Mark as achieved moves the goal under "Achieved". Reopen puts it back
+- [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
+- [ ] Close and reopen the browser, and use airplane mode: everything is still there
+- [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7h. Financial goals (added in 0.7.1)
+- [ ] Finance → Overview shows Financial goals: 1 year R 100 000, 3 years R 500 000, 5 years R 1 000 000, 10 years "To be decided"
+- [ ] Set money aside on the Savings tab: the progress bars on the goals card move
+- [ ] Edit goals: set the 10 year amount, save; it shows. Clear it: back to "To be decided". Typing letters shows a message
+- [ ] After a backup and restore the targets are still there
+
+## 7g. Finance (added in 0.7.0)
+- [ ] Finance opens with "Start with one entry". Add Entry: type 85,50, pick a category: it shows as R 85,50
+- [ ] Money in, Money out and Left this month add up (left = in − out − set aside)
+- [ ] Entries tab: tap an entry to edit it; Delete asks you to confirm
+- [ ] Savings tab: New savings goal with a target; "Set money aside" moves progress (percentage and amount to go)
+- [ ] Budget tab: type an amount for Food; spend more than it: the message says "over" calmly (no red alarms)
+- [ ] Add a category and remove it: past entries keep their name
+- [ ] Use ‹ › to move between months; "This month" jumps back
+- [ ] Log entries on three different days in the same week: a "+20 XP" message appears once
+- [ ] Dashboard shows "Money this month"; switching Finance off in Settings hides it
+- [ ] Airplane mode: you can still add entries; a backup file contains them
+
+## 7f. Console interface (added in 0.6.0)
+- [ ] Sidebar shows the logo, line icons, your level card and a daily line (wide screens)
+- [ ] Settings → About you: type your name; the Dashboard greets you by name
+- [ ] Header shows date, a clock and Online (turn on airplane mode: it says Offline)
+- [ ] AI assistant: tap "Plan my day". A box appears with a prompt that lists your tasks, habits and goals, and "Prompt copied" shows. Paste it into Claude to check it
+- [ ] Habit tracker: tap a habit circle to tick it, tap again to undo
+- [ ] Upcoming tasks: tick one; add one with the field underneath
+- [ ] System controls: Theme, Style and Layout buttons work; Backup downloads a file
+- [ ] Life progress fills in after you add a goal with a life area
+- [ ] Try all three styles; HUD with the Cyan accent is closest to the mockup
+
+## 7e. Dashboard and Glass style (added in 0.5.0)
+- [ ] Dashboard shows a greeting, today's date, a "start with" line and a short daily line
+- [ ] Level dial shows your level, rank, XP today, XP this week and XP to the next level
+- [ ] Tick a task and a habit in "Today": each earns XP just as in its own screen. Tapping a ticked habit undoes it
+- [ ] Quick add: type a task, press Add task, it appears in Today
+- [ ] Goals shows a ring for each active goal; Pledges shows active pledges and a "Needs you" note when one is due
+- [ ] XP this week draws seven bars, today's brightest
+- [ ] Customise: hide a widget, move one up or down, reload: the layout stays. Reset layout restores it
+- [ ] Switch Progress off in Settings: the Level, Pledges and XP widgets disappear. Switch it on: they return
+- [ ] Settings → Appearance → Style: Classic gives flat panels, Glass gives frosted ones; it stays after closing the app
+- [ ] Style → HUD with the Cyan accent: grid backdrop, corner brackets, mono labels, glowing buttons; every screen stays readable
+- [ ] Glass looks right in dark and light and with a custom accent colour
+- [ ] Offline (airplane mode): the Dashboard opens and shows "Offline"
+- [ ] On the iPad and on a phone nothing scrolls sideways
+
+## 7d. Progress (added in 0.4.0)
+- [ ] Progress opens on Overview: Level 1, rank Amateur, 0 XP, "Your journey starts now"
+- [ ] Tick a habit: a "+10 XP" message appears and Today shows +10. Un-tick it: the XP is removed. Tick again: +10 once only
+- [ ] Complete a Small, a Medium and a Big task: +10, +25, +60. The task form has a Size field
+- [ ] Reach a milestone and achieve a goal: +100 and +300. Reopening the goal takes its XP back
+- [ ] History tab lists each change with its reason
+- [ ] Reaching 140 XP shows "Level up!" and the rank Beginner
+- [ ] Achievements tab: "First steps" unlocks with the first XP
+- [ ] Pledges: make a manual pledge. Cancel works for 10 minutes. "I kept it" adds the stake
+- [ ] A "tasks" pledge counts tasks you finish and offers "Claim the win" when reached
+- [ ] After a deadline: "I missed it" asks to confirm and shows the exact XP lost. "Life happened" cancels with no loss (once a month)
+- [ ] A level can drop after a loss, and a message says you can climb back
+- [ ] Rules tab: change a number, save, see it apply to new XP. Reset to defaults works
+- [ ] Switch pledges off in Rules: new pledges are refused
+- [ ] Switch Progress off in Settings → Modules: ticking a habit gives no XP. Switch on again and it works
+- [ ] Backup then restore brings XP, pledges and achievements back
+
+## 8. Failure behaviour
+- [ ] A module that crashes shows its own error message and the rest of the app keeps working
+- [ ] In a private/incognito window the app still opens (saving may be unavailable and says so)
+
+## Automated checks already run on this version
+These were run on the code (not on your devices) before each upload:
+- Core logic: module loading, navigation, enabling/disabling, events, saved settings, validation of bad data
+- Storage: saving and reloading, safe upgrade from version 1 to 2, a failed upgrade rolling back with data untouched
+- Appearance: every setting applied and restored, custom accent colours, instant theme paint
+- Backup: 13 kinds of bad or damaged files refused, all-or-nothing restore, undo, reminder timing
+- Real Chromium browser: installing, saving every file, opening with the server switched off, update flow, removal of old versions, a deliberately broken release, version mismatch warning
+
+They do **not** replace testing on your own iPad.
+
+## Reporting a problem
+Tell me: which device and browser, which screen, what you did, what you expected, what happened. A screenshot helps. For errors, also open Settings → App and offline and Storage and tell me what they say.
