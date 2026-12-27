@@ -73,12 +73,14 @@
 
 /* ---------- Progress bar (set width with style="--value: 60") ---------- */
 .progress {
+  display: block;
   height: 10px;
   background: var(--surface-3);
   border-radius: var(--radius-pill);
   overflow: hidden;
 }
 .progress__bar {
+  display: block;
   height: 100%;
   width: calc(var(--value, 0) * 1%);
   background: var(--accent);

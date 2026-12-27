@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 73 of 73)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 79 of 79)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,18 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7g. Finance (added in 0.7.0)
+- [ ] Finance opens with "Start with one entry". Add Entry: type 85,50, pick a category: it shows as R 85,50
+- [ ] Money in, Money out and Left this month add up (left = in − out − set aside)
+- [ ] Entries tab: tap an entry to edit it; Delete asks you to confirm
+- [ ] Savings tab: New savings goal with a target; "Set money aside" moves progress (percentage and amount to go)
+- [ ] Budget tab: type an amount for Food; spend more than it: the message says "over" calmly (no red alarms)
+- [ ] Add a category and remove it: past entries keep their name
+- [ ] Use ‹ › to move between months; "This month" jumps back
+- [ ] Log entries on three different days in the same week: a "+20 XP" message appears once
+- [ ] Dashboard shows "Money this month"; switching Finance off in Settings hides it
+- [ ] Airplane mode: you can still add entries; a backup file contains them
 
 ## 7f. Console interface (added in 0.6.0)
 - [ ] Sidebar shows the logo, line icons, your level card and a daily line (wide screens)

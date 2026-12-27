@@ -1,0 +1,52 @@
+/* ==========================================================================
+   forms.js: the add / edit pop-ups for Finance entries and savings goals.
+   ========================================================================== */
+
+import { el } from '../../core/utils.js';
+import { openFormDialog, field } from '../../ui/form-dialog.js';
+import { amountToInput } from '../../core/money.js';
+import { TYPES, NOTE_MAX } from './finance-logic.js';
+
+const option = (value, label, selected) => el('option', { value, text: label, selected });
+
+/* openTransactionForm({ tx?, defaults?, categories, goals, today, onSave(input), onDelete? }) */
+export function openTransactionForm({ tx = null, defaults = {}, categories, goals, today, onSave, onDelete }) {
+  const start = tx || defaults;
+  const type = el('select', { class: 'select', id: 'txType' }, TYPES.map((t) => option(t.id, t.label, (start.type || 'expense') === t.id)));
+  const amount = el('input', { class: 'input', id: 'txAmount', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'For example 250 or 1 234,50', value: start.amount ? amountToInput(start.amount) : '' });
+  const date = el('input', { class: 'input', id: 'txDate', type: 'date', value: start.date || today });
+  const cats = [...categories];
+  if (start.type === 'expense' && start.category && !cats.includes(start.category)) cats.push(start.category);
+  const category = el('select', { class: 'select', id: 'txCategory' }, cats.map((c) => option(c, c, c === (start.category || cats[0]))));
+  const goal = el('select', { class: 'select', id: 'txGoal' }, goals.length
+    ? goals.map((g) => option(g.id, g.title, g.id === start.goalId))
+    : [option('', 'Create a savings goal first', true)]);
+  const note = el('input', { class: 'input', id: 'txNote', type: 'text', maxlength: NOTE_MAX, autocomplete: 'off', placeholder: 'Optional, for example "Pick n Pay"', value: start.note || '' });
+
+  const catField = field('Category', category);
+  const goalField = field('Savings goal', goal);
+  function sync() { catField.hidden = type.value !== 'expense'; goalField.hidden = type.value !== 'saving'; }
+  type.addEventListener('change', sync);
+  sync();
+
+  return openFormDialog({
+    title: tx ? 'Edit entry' : 'New entry', submitLabel: tx ? 'Save' : 'Add entry',
+    content: el('div', { class: 'stack' }, field('Type', type), field('Amount (rand)', amount), field('Date', date), catField, goalField, field('Note', note)),
+    onSave: () => onSave({ type: type.value, amount: amount.value, date: date.value, category: category.value, goalId: goal.value, note: note.value }),
+    onDelete: tx ? onDelete : null,
+    deleteWarning: 'Delete this entry? This cannot be undone.',
+  });
+}
+
+/* openSavingsGoalForm({ goal?, onSave(input), onDelete? }) */
+export function openSavingsGoalForm({ goal = null, onSave, onDelete }) {
+  const title = el('input', { class: 'input', id: 'sgTitle', type: 'text', maxlength: 60, autocomplete: 'off', placeholder: 'For example: Deckhand courses', value: goal?.title || '' });
+  const target = el('input', { class: 'input', id: 'sgTarget', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Optional, for example 12 000', value: goal?.target ? amountToInput(goal.target) : '' });
+  return openFormDialog({
+    title: goal ? 'Edit savings goal' : 'New savings goal', submitLabel: goal ? 'Save' : 'Add goal',
+    content: el('div', { class: 'stack' }, field('What are you saving for?', title), field('Target amount (rand)', target)),
+    onSave: () => onSave({ title: title.value, target: target.value }),
+    onDelete: goal ? onDelete : null,
+    deleteWarning: goal ? `Delete "${goal.title}"? Money already set aside stays in your history and totals.` : '',
+  });
+}

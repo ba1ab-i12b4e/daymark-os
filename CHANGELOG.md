@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0 - Finance (rand)
+- New **Finance** module with four tabs: Overview (money in, out, left; where it went; six-month chart; how long savings would last), Entries (by day, edit and delete), Budget (monthly amount per category, calm over-budget messages, add or remove categories) and Savings (goals with optional targets and progress).
+- Works in South African rand (ZAR). Amounts are kept as whole cents so totals are exact. Type `250`, `1 234,50` or `R1,234.50`.
+- Made for irregular income: nothing assumes a salary, and the breathing-room line shows how many months your savings would cover at your recent spending.
+- **XP for the habit, not the spending:** logging money on 3 or more days in a week earns 20 XP once (editable in Progress → Rules). Removing entries so fewer than 3 days remain takes it back.
+- Dashboard: new **Money this month** widget; the AI assistant prompt now includes your month's money summary.
+- Database upgrade (version 5): adds `transactions`, `budgets` and `savingsgoals` stores. Existing data is untouched.
+- Fixed: progress bars drawn on inline elements did not show their fill (affected the sidebar level bar and Dashboard life bars).
+- New files: `css/finance.css`, `js/core/money.js`, five files in `js/modules/finance/`, `docs/FINANCE.md`.
+
 ## 0.6.0 - Console interface
 - **New layout for the whole app, inspired by your mockup.** Sidebar with logo, line icons, a level card (level, rank, XP bar) and a daily line. A header with greeting, date, live clock, Online/Offline pill and Customise.
 - **Dashboard widgets (12):** Your life progress (overall ring plus your busiest life areas), Today's focus, **AI assistant**, Upcoming tasks (with quick add), Quick stats, Level and XP, Daily line, Habit tracker (tap a circle to tick), System controls (Theme, Style, Layout, Backup, Settings), Goals, Pledges, XP this week. All can be hidden or reordered in Customise.
