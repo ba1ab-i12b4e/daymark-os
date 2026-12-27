@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 - Clearer glass
+- Glass panels are now much more transparent, with brighter edges and a glossy inner highlight.
+- Richer backdrop (coloured glows and a faint grid) so the glass has something to blur and bend.
+- On Chrome and Edge the glass also **bends** what is behind it (an SVG refraction effect). Safari cannot do this yet, so on iPad you get the blur and shine without the bending.
+- Only `css/glass.css`, `index.html`, `js/core/theme.js` and the version numbers changed.
+
 ## 0.5.0 - Dashboard and the Glass style
 - **New Dashboard.** Greeting, date, a "start with" line that follows what needs you most (pledge decision, top task, next habit), and seven widgets: **Level and XP** (a compass dial that lights up as you progress), **Today** (tasks and habits you can tick), **Goals** (progress rings), **Pledges**, **XP this week** (7-day chart), **Quick add and shortcuts**, **Status** (online, last backup, version).
 - **Customise:** hide, show and reorder widgets. Saved on the device. A widget disappears by itself when its module is switched off.

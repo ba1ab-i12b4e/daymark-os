@@ -65,6 +65,9 @@ export function apply() {
   const theme = settings.get('appearance.theme');
   root.setAttribute('data-theme', theme);
   const style = settings.get('appearance.style');
+  // Only Chromium can bend the backdrop with an SVG filter; Safari gets blur and shine only.
+  const chromium = !!(navigator.userAgentData?.brands || []).some((b) => /Chromium/.test(b.brand));
+  root.setAttribute('data-refract', chromium ? 'on' : 'off');
   root.setAttribute('data-style', style);
   applyAccent(settings.get('appearance.accent'));
   root.style.setProperty('--font-scale', String(settings.get('appearance.fontScale')));
