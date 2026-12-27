@@ -87,7 +87,7 @@
 [data-style="hud"] .dash-focus::before { content: "\25B8  "; color: var(--accent); }
 [data-style="hud"] .dash-line { font-family: var(--hud-mono); font-style: normal; font-size: var(--text-sm); }
 [data-style="hud"] .page-header h1 { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
-[data-style="hud"] .nav__brand { font-family: var(--hud-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+[data-style="hud"] .nav__name { letter-spacing: 0.12em; text-transform: uppercase; text-shadow: 0 0 12px var(--hud-glow); }
 [data-style="hud"] .hero__num, [data-style="hud"] .hero__level { text-shadow: 0 0 16px var(--hud-glow); font-family: var(--hud-mono); }
 [data-style="hud"] .hero__rank { font-family: var(--hud-mono); letter-spacing: 0.16em; text-transform: uppercase; font-size: var(--text-sm); }
 [data-style="hud"] .badge { font-family: var(--hud-mono); text-transform: uppercase; letter-spacing: 0.08em; border-radius: 2px; }
@@ -143,3 +143,63 @@
 @media (prefers-reduced-transparency: reduce) {
   [data-style="hud"] .card, [data-style="hud"] .nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
 }
+
+
+/* ==========================================================================
+   0.6.0: the full console look (horizon, framed sidebar, glowing widgets)
+   ========================================================================== */
+
+/* A planet horizon glowing along the top of the screen */
+[data-style="hud"] body::before {
+  background:
+    radial-gradient(circle 1100px at 56% 1260px, #03203f 0 1088px, color-mix(in srgb, var(--accent) 85%, #fff) 1096px, color-mix(in srgb, var(--accent) 35%, transparent) 1108px, transparent 1190px),
+    radial-gradient(ellipse 60% 22% at 56% 0%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
+    radial-gradient(circle at 12% 90%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 50%),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 6%, transparent) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 6%, transparent) 0 1px, transparent 1px 48px);
+}
+[data-style="hud"][data-theme="light"] body::before {
+  background:
+    radial-gradient(circle 1100px at 56% 1260px, #bcd9ea 0 1088px, color-mix(in srgb, var(--accent) 70%, #fff) 1096px, transparent 1190px),
+    repeating-linear-gradient(0deg, rgba(20,90,120,0.06) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, rgba(20,90,120,0.06) 0 1px, transparent 1px 48px);
+}
+
+/* Framed sidebar */
+[data-style="hud"] .nav { background: linear-gradient(180deg, rgba(3, 20, 34, 0.86), rgba(2, 12, 22, 0.9)); border-right: 1px solid var(--hud-line); box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 12%, transparent); }
+[data-style="hud"][data-theme="light"] .nav { background: rgba(240, 248, 252, 0.85); }
+[data-style="hud"] .nav__item { border: 1px solid transparent; }
+[data-style="hud"] .nav__item[aria-current="page"] { border-color: var(--hud-line); box-shadow: inset 2px 0 0 var(--accent), 0 0 14px var(--accent-soft); }
+[data-style="hud"] .nav__item[aria-current="page"] .nav__icon { color: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+[data-style="hud"] .nav__level { border-color: var(--hud-line); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+[data-style="hud"] .nav__level-badge { border-radius: 4px; }
+[data-style="hud"] .nav__quote { font-style: normal; font-family: var(--hud-mono); font-size: var(--text-xs); }
+
+/* Header: accent bar beside the greeting, glowing chips */
+[data-style="hud"] .dash-greeting { text-transform: none; letter-spacing: 0.01em; font-weight: 500; border-left: 3px solid var(--accent); padding-left: var(--space-3); box-shadow: -6px 0 14px -6px var(--hud-glow); }
+[data-style="hud"] .dash-line { font-family: inherit; padding-left: calc(var(--space-3) + 3px); }
+[data-style="hud"] .dash-date::before { content: none; }
+[data-style="hud"] .dash-chip { border-color: var(--hud-line-soft); background: rgba(4, 22, 36, 0.5); border-radius: 6px; font-family: var(--hud-mono); }
+[data-style="hud"] .dash-chip--ok { border-color: var(--success); box-shadow: 0 0 10px color-mix(in srgb, var(--success) 35%, transparent); }
+[data-style="hud"] .dash-focus { font-family: var(--hud-mono); font-size: var(--text-sm); padding-left: calc(var(--space-3) + 3px); }
+
+/* Widgets */
+[data-style="hud"] .dash-card__title { font-family: inherit; text-transform: none; letter-spacing: 0.01em; font-size: var(--text-md, 1rem); font-weight: 600; color: var(--text); }
+[data-style="hud"] .dash-card__title::before { content: none; }
+[data-style="hud"] .dash-card__title .icon { color: var(--accent); filter: drop-shadow(0 0 4px var(--hud-glow)); }
+[data-style="hud"] .dash-card__link { font-size: var(--text-sm); }
+[data-style="hud"] .lifering__fill { filter: drop-shadow(0 0 8px var(--accent)); }
+[data-style="hud"] .lifering__label { text-shadow: 0 0 14px var(--hud-glow); }
+[data-style="hud"] .stat, [data-style="hud"] .ctl, [data-style="hud"] .assist__bubble { border-color: var(--hud-line-soft); border-radius: 4px; background: rgba(25, 211, 255, 0.05); }
+[data-style="hud"] .stat__value { font-family: var(--hud-mono); text-shadow: 0 0 10px var(--hud-glow); }
+[data-style="hud"] .stat__icon .icon, [data-style="hud"] .ctl__icon .icon { filter: drop-shadow(0 0 4px var(--hud-glow)); }
+[data-style="hud"] .ctl:hover, [data-style="hud"] .chip:hover { box-shadow: 0 0 14px var(--hud-glow); }
+[data-style="hud"] .chip { border-color: var(--hud-line); font-size: var(--text-xs); }
+[data-style="hud"] .assist__orb { box-shadow: 0 0 22px var(--hud-glow), inset 0 0 14px var(--accent-soft); }
+[data-style="hud"] .emblem { animation: hud-pulse 5s ease-in-out infinite; }
+[data-style="hud"] .emblem__ring--outer { transform-origin: 60px 60px; animation: hud-turn 50s linear infinite; }
+[data-style="hud"] .hab__ring { border-radius: 50%; border-color: var(--hud-line); }
+[data-style="hud"] .hab.is-done .hab__ring { box-shadow: 0 0 18px var(--hud-glow); }
+[data-style="hud"] .dash-row .tick { border-radius: 50%; }
+@keyframes hud-pulse { 50% { opacity: 0.78; } }
+@media (prefers-reduced-motion: reduce) { [data-style="hud"] .emblem, [data-style="hud"] .emblem__ring--outer { animation: none; } }

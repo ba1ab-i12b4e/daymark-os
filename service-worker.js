@@ -17,7 +17,7 @@
 
 'use strict';
 
-const VERSION = '0.5.2';
+const VERSION = '0.6.0';
 const CACHE = `daymark-shell-${VERSION}`;
 const CACHE_PREFIX = 'daymark-shell-';
 
@@ -62,6 +62,8 @@ const PRECACHE = [
   'js/core/backup.js',
   'js/core/pwa.js',
   'js/core/insights.js',
+  'js/ui/icons.js',
+  'js/modules/dashboard/prompts.js',
 
   'js/ui/page.js',
   'js/ui/nav.js',

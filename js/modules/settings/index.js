@@ -160,6 +160,13 @@ export default {
     container.replaceChildren(pageWrap(
       pageHeader('Settings', 'Make Daymark look and behave the way you like.'),
       el('div', { class: 'grid' },
+        el('section', { class: 'card' },
+          el('h2', { class: 'card__title', text: 'About you' }),
+          el('label', { class: 'field' },
+            el('span', { class: 'field__label', text: 'Your name' }),
+            el('input', { class: 'input', type: 'text', maxlength: 30, autocomplete: 'given-name', value: settings.get('profile.name'), placeholder: 'Used in the greeting',
+              onchange: (e) => settings.set('profile.name', e.target.value.trim()) })),
+          el('p', { class: 'faint', text: 'Stays on this device. Also added to AI prompts you copy, so remove it there if you prefer.' })),
         el('section', { class: 'card span-2' },
           el('h2', { class: 'card__title', text: 'Appearance' }),
           appearanceBody,

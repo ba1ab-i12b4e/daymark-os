@@ -11,9 +11,11 @@ import { el, todayISO } from '../../core/utils.js';
 import { pageWrap } from '../../ui/page.js';
 import * as backup from '../../core/backup.js';
 import * as pwa from '../../core/pwa.js';
-import { levelInfo, totalXp } from '../../core/insights.js';
+import { levelInfo, totalXp, localDate } from '../../core/insights.js';
+import { toast } from '../../ui/toast.js';
+import { icon } from '../../ui/icons.js';
 import {
-  WIDGETS, arrangeWidgets, greeting, dailyLine, habitsForToday, tasksForToday, activeGoals, xpPerDay, todayXp, weekXp, focusLine,
+  WIDGETS, arrangeWidgets, greetingFor, clockText, dailyLine, habitsForToday, tasksForToday, upcomingTasks, lifeProgress, activeGoals, xpPerDay, todayXp, weekXp, focusLine,
 } from './dashboard-logic.js';
 import { WIDGET_BUILDERS } from './widgets.js';
 import { pledgePhase } from '../../core/insights.js';
@@ -27,6 +29,7 @@ let lastBezelPct = null;   // the dial animates only when the level progress cha
 export default {
   async render(container, ctx) {
     let alive = true;
+    let clock = null;
     let editing = false;
     let timer = null;
     const grid = el('div', { class: 'dash-grid' });
@@ -52,6 +55,17 @@ export default {
         todayXp: todayXp(ledger, today), weekXp: weekXp(ledger, today), days: xpPerDay(ledger, today),
         habits: todaysHabits, tasks: todaysTasks, hasHabits: habits.length > 0, hasTasks: tasks.length > 0,
         goals: activeGoals(goals, milestones, tasks, 4),
+        life: lifeProgress(goals, milestones, tasks), upcoming: upcomingTasks(tasks, today, 5),
+        tasksDoneToday: tasks.filter((t) => t.doneAt && localDate(t.doneAt) === today).length,
+        name: ctx.settings.get('profile.name'), style: ctx.settings.get('appearance.style'), theme: ctx.settings.get('appearance.theme'),
+        promptData: {
+          name: ctx.settings.get('profile.name'),
+          dateText: new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+          level: lvl.level, rank: lvl.rank, xp: lvl.total,
+          tasks: upcomingTasks(tasks, today, 8).list.map((t) => ({ title: t.title, due: t.due })),
+          habits: todaysHabits.map((x) => ({ name: x.name, done: x.done })),
+          goals: activeGoals(goals, milestones, tasks, 5).map(({ goal, progress }) => ({ title: goal.title, pct: progress.pct, area: goal.area })),
+        },
         lastBackupAt, backupDays: lastBackupAt ? Math.floor((Date.now() - new Date(lastBackupAt).getTime()) / 86400000) : null,
         online: pwa.getState().online !== false, version: ctx.app.version, waiting,
         enabled: { habits: enabledModule('habits'), goals: enabledModule('goals'), progression: enabledModule('progression') },
@@ -63,6 +77,13 @@ export default {
       onHabit: (habitId, done) => ctx.events.emit('habit:toggle-request', { habitId, date: todayISO(), done }),
       onTask: (taskId, done) => ctx.events.emit('task:toggle-request', { taskId, done }),
       onQuickAdd: (title) => ctx.events.emit('task:add-request', { title, due: todayISO() }),
+      onTheme: () => ctx.settings.set('appearance.theme', ctx.settings.get('appearance.theme') === 'dark' ? 'light' : 'dark'),
+      onStyle: () => { const o = ['glass', 'hud', 'classic']; ctx.settings.set('appearance.style', o[(o.indexOf(ctx.settings.get('appearance.style')) + 1) % o.length]); },
+      onLayout: () => { editing = !editing; drawPanel(); },
+      onBackup: async () => {
+        try { const done = await backup.download(); toast(`Backup saved (${done.records} records).`); soon(); }
+        catch (err) { toast('The backup could not be created: ' + (err.message || err)); }
+      },
     };
 
     function visibleWidgets(d) {
@@ -74,12 +95,15 @@ export default {
       const now = new Date();
       head.replaceChildren(
         el('div', { class: 'dash-head__top' },
-          el('div', {},
-            el('h1', { class: 'dash-greeting', text: greeting(now.getHours()) }),
-            el('p', { class: 'dash-date', text: now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) })),
-          el('button', { type: 'button', class: 'btn btn--sm', 'aria-pressed': String(editing), onclick: () => { editing = !editing; drawPanel(); } }, editing ? 'Done' : 'Customise')),
-        el('p', { class: 'dash-focus', text: focusLine({ pledgesWaiting: d.enabled.progression ? d.waiting : 0, tasks: d.enabled.goals ? d.tasks : { list: [] }, habits: d.enabled.habits ? d.habits : [], hasHabits: d.hasHabits, hasTasks: d.hasTasks }) }),
-        el('p', { class: 'faint dash-line', text: dailyLine(d.today) }));
+          el('div', { class: 'dash-head__main' },
+            el('h1', { class: 'dash-greeting', text: greetingFor(now.getHours(), d.name) }),
+            el('p', { class: 'dash-line', text: dailyLine(d.today) })),
+          el('div', { class: 'dash-head__meta' },
+            el('span', { class: 'dash-chip' }, icon('calendar', 16), el('span', { text: now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) })),
+            el('span', { class: 'dash-chip' }, icon('clock', 16), el('span', { class: 'dash-clock', text: clockText(now) })),
+            el('span', { class: `dash-chip dash-chip--${d.online ? 'ok' : 'warn'}` }, el('span', { class: 'dot dot--live', 'aria-hidden': 'true' }), el('span', { text: d.online ? 'Online' : 'Offline' })),
+            el('button', { type: 'button', class: 'btn btn--sm', 'aria-pressed': String(editing), onclick: handlers.onLayout }, editing ? 'Done' : 'Customise'))),
+        el('p', { class: 'dash-focus', text: focusLine({ pledgesWaiting: d.enabled.progression ? d.waiting : 0, tasks: d.enabled.goals ? d.tasks : { list: [] }, habits: d.enabled.habits ? d.habits : [], hasHabits: d.hasHabits, hasTasks: d.hasTasks }) }));
     }
 
     async function saveLayout(order, hidden) {
@@ -121,7 +145,11 @@ export default {
     let data = null;
     function drawGrid() {
       if (!alive || !data) return;
-      const nodes = visibleWidgets(data).map((id) => WIDGET_BUILDERS[id](data, handlers)).filter(Boolean);
+      const nodes = visibleWidgets(data).map((id) => {
+        const node = WIDGET_BUILDERS[id](data, handlers);
+        if (node) node.style.setProperty('--span', String(WIDGETS.find((w) => w.id === id).span));
+        return node;
+      }).filter(Boolean);
       grid.replaceChildren(...(nodes.length ? nodes : [el('section', { class: 'card tasks-empty' }, el('p', { class: 'muted', text: 'Every widget is hidden. Tap Customise to bring some back.' }))]));
       lastBezelPct = data.info.pct;
     }
@@ -131,6 +159,8 @@ export default {
       if (!alive) return;
       drawHead(data); drawGrid();
     }
+    const tickClock = () => { const c = head.querySelector('.dash-clock'); if (c) c.textContent = clockText(new Date()); };
+    clock = setInterval(tickClock, 20000);
     const soon = () => { clearTimeout(timer); timer = setTimeout(refresh, 200); };
 
     panel.hidden = true;
@@ -138,8 +168,8 @@ export default {
     await refresh();
 
     const watch = (name) => ctx.events.on(name, soon);
-    const stops = [...REFRESH_EVENTS.map(watch), ctx.events.on('settings:changed', ({ path }) => { if (/^(dashboard|progress)\./.test(path)) soon(); })];
-    this._stop = () => { alive = false; clearTimeout(timer); stops.forEach((s) => typeof s === 'function' && s()); };
+    const stops = [...REFRESH_EVENTS.map(watch), ctx.events.on('settings:changed', ({ path }) => { if (/^(dashboard|progress|profile|appearance)\./.test(path)) soon(); })];
+    this._stop = () => { alive = false; clearTimeout(timer); clearInterval(clock); stops.forEach((s) => typeof s === 'function' && s()); };
   },
 
   destroy() { this._stop?.(); },

@@ -144,3 +144,23 @@
   .nav__item[aria-current="page"] { background: var(--accent-soft); }
   .nav__icon { width: 1.5rem; text-align: center; }
 }
+
+/* ---------- Sidebar brand and footer (wide screens) ---------- */
+.nav__footer { display: none; }
+.nav__icon { display: inline-flex; align-items: center; justify-content: center; }
+@media (min-width: 900px) {
+  .nav { display: flex; flex-direction: column; }
+  .nav__brand { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding-bottom: var(--space-5); }
+  .nav__logo { width: 52px; height: 52px; color: var(--accent); filter: drop-shadow(0 0 8px var(--accent-soft)); margin-bottom: var(--space-2); }
+  .nav__name { font-size: var(--text-lg); font-weight: 700; letter-spacing: 0.03em; }
+  .nav__tag { font-size: var(--text-xs); color: var(--text-faint); }
+  .nav__list { flex: 1; }
+  .nav__footer { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); }
+  .nav__level { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); color: inherit; text-decoration: none; background: var(--surface-2); }
+  .nav__level-badge { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 2px solid var(--accent); color: var(--accent-text, var(--accent)); font: 700 1.25rem ui-rounded, system-ui, sans-serif; box-shadow: 0 0 12px var(--accent-soft); }
+  .nav__level-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; font-size: var(--text-sm); }
+  .nav__level-title { font-weight: 700; }
+  .nav__level-rank, .nav__level-xp { color: var(--text-muted); font-size: var(--text-xs); }
+  .nav__level-bar { height: 6px; margin-top: 4px; }
+  .nav__quote { text-align: center; font-style: italic; font-size: var(--text-sm); color: var(--text-muted); padding: 0 var(--space-2); }
+}

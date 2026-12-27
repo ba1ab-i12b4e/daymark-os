@@ -6,15 +6,21 @@
 
 import { addDays, weekStart, goalProgress } from '../../core/insights.js';
 
-/* The widgets, in their default order. `needs` = modules that must be switched on. */
+/* The widgets, in their default order. `needs` = modules that must be switched on.
+   `span` = how many of 12 columns it takes on a wide screen. */
 export const WIDGETS = [
-  { id: 'hero',    name: 'Level and XP',               needs: ['progression'] },
-  { id: 'today',   name: 'Today: tasks and habits',    needs: [] },
-  { id: 'goals',   name: 'Goals',                      needs: ['goals'] },
-  { id: 'pledges', name: 'Pledges',                    needs: ['progression'] },
-  { id: 'week',    name: 'XP this week',               needs: ['progression'] },
-  { id: 'quick',   name: 'Quick add and shortcuts',    needs: [] },
-  { id: 'status',  name: 'Status',                     needs: [] },
+  { id: 'life',      name: 'Life progress',            needs: ['goals'],       span: 5 },
+  { id: 'today',     name: "Today's focus",            needs: ['goals'],       span: 4 },
+  { id: 'assistant', name: 'AI assistant',             needs: [],              span: 3 },
+  { id: 'upcoming',  name: 'Upcoming tasks',           needs: ['goals'],       span: 5 },
+  { id: 'stats',     name: 'Quick stats',              needs: ['progression'], span: 3 },
+  { id: 'hero',      name: 'Level and XP',             needs: ['progression'], span: 4 },
+  { id: 'quote',     name: 'Daily line',               needs: [],              span: 3 },
+  { id: 'habits',    name: 'Habit tracker',            needs: ['habits'],      span: 5 },
+  { id: 'controls',  name: 'System controls',          needs: [],              span: 4 },
+  { id: 'goals',     name: 'Goals',                    needs: ['goals'],       span: 4 },
+  { id: 'pledges',   name: 'Pledges',                  needs: ['progression'], span: 4 },
+  { id: 'week',      name: 'XP this week',             needs: ['progression'], span: 4 },
 ];
 
 /* Saved order first (ignoring unknown ids), then any widget not mentioned, minus hidden ones. */
@@ -25,6 +31,8 @@ export function arrangeWidgets(order, hidden) {
 }
 
 export const greeting = (hour) => (hour < 5 ? 'Still up' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening');
+export const greetingFor = (hour, name) => (name && name.trim() ? `${greeting(hour)}, ${name.trim()}` : greeting(hour));
+export const clockText = (d) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 
 const LINES = [
   'Small steps, taken daily, move a ship across an ocean.',
@@ -119,4 +127,57 @@ export function ago(iso, now = Date.now()) {
   if (!iso) return 'Never';
   const days = Math.floor((now - new Date(iso).getTime()) / 86400000);
   return days <= 0 ? 'Today' : days === 1 ? 'Yesterday' : `${days} days ago`;
+}
+
+
+/* ---------- Upcoming tasks ---------- */
+
+/* "Today", "Tomorrow", "Overdue", or a short date. */
+export function dueLabel(due, today) {
+  if (!due) return 'No date';
+  if (due < today) return 'From earlier';
+  if (due === today) return 'Today';
+  if (due === addDays(today, 1)) return 'Tomorrow';
+  return new Date(due + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}
+/* Dot colour for a task: soon / important / later. */
+export function dueTone(task, today) {
+  if (task.priority === 'high' || (task.due && task.due <= today)) return 'hot';
+  if (task.due && task.due <= addDays(today, 2)) return 'warm';
+  return 'cool';
+}
+/* Open tasks, soonest first, undated last. */
+export function upcomingTasks(tasks, today, limit = 5) {
+  const list = tasks.filter((t) => !t.doneAt)
+    .sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || (b.priority === 'high') - (a.priority === 'high') || String(a.createdAt).localeCompare(String(b.createdAt)));
+  return { list: list.slice(0, limit), more: Math.max(0, list.length - limit) };
+}
+
+/* ---------- Life progress ---------- */
+const AREA_LABELS = { career: 'Career', money: 'Money', growth: 'Growth', health: 'Health', productivity: 'Productivity', projects: 'Projects', longterm: 'Long-term' };
+export const AREA_ICONS = { career: 'career', money: 'finance', growth: 'star', health: 'leaf', productivity: 'bolt', projects: 'projects', longterm: 'goals' };
+
+/* Overall percentage across all goals, and the five busiest life areas. */
+export function lifeProgress(goals, milestones, tasks) {
+  const rows = goals.map((g) => ({ area: g.area || '', pct: g.status === 'achieved' ? 100 : goalProgress(g, milestones, tasks).pct }));
+  const overall = rows.length ? Math.round(rows.reduce((s, r) => s + r.pct, 0) / rows.length) : 0;
+  const by = new Map();
+  for (const r of rows) {
+    const key = r.area || 'other';
+    const e = by.get(key) || { id: key, label: AREA_LABELS[key] || 'Other', total: 0, count: 0 };
+    e.total += r.pct; e.count++; by.set(key, e);
+  }
+  const areas = [...by.values()].map((e) => ({ id: e.id, label: e.label, count: e.count, pct: Math.round(e.total / e.count) }))
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)).slice(0, 5);
+  return { overall, areas, hasGoals: rows.length > 0 };
+}
+
+/* ---------- Habit tracker icon ---------- */
+export function habitIcon(name) {
+  const n = name.toLowerCase();
+  if (/sleep|bed|wake|rest/.test(n)) return 'bed';
+  if (/gym|exercis|run|walk|workout|train|swim|stretch|fit/.test(n)) return 'dumbbell';
+  if (/read|study|learn|book|course/.test(n)) return 'book';
+  if (/meditat|pray|journal|breath|calm|nutrition|eat|water|diet|food/.test(n)) return 'leaf';
+  return 'target';
 }

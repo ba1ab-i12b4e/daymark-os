@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.5.2',
+  version: '0.6.0',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -52,6 +52,9 @@ export const DEFAULT_SETTINGS = {
     font: 'system',          // 'system' | 'serif' | 'mono'
     cards: 'raised',         // 'raised' | 'flat' | 'outline'
     density: 1,              // 1 comfortable | 0.8 compact
+  },
+  profile: {                 // about you (shown in the greeting and in AI prompts)
+    name: '',
   },
   dashboard: {               // Dashboard widgets: ids hidden, and the order (empty = default)
     hidden: [],

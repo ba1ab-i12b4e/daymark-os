@@ -2,7 +2,12 @@
 
 Your command centre. It reads what Habits, Goals and Progress have saved and shows it on one screen.
 
-## Widgets
+## Widgets (0.6.0)
+Twelve widgets: `life`, `today`, `assistant`, `upcoming`, `stats`, `hero`, `quote`, `habits`, `controls`, `goals`, `pledges`, `week`. Each has a column span on wide screens (see `WIDGETS` in `dashboard-logic.js`). The AI assistant builds prompts in `prompts.js` and copies them; no network is used.
+
+(The older table below shows the first seven widgets of 0.5.0.)
+
+## Widgets (0.5.0)
 | Id | Shows | Needs module |
 |---|---|---|
 | `hero` | Level dial, rank, XP today and this week, XP to next level | Progress |

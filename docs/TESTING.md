@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 71 of 71)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 73 of 73)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,17 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7f. Console interface (added in 0.6.0)
+- [ ] Sidebar shows the logo, line icons, your level card and a daily line (wide screens)
+- [ ] Settings → About you: type your name; the Dashboard greets you by name
+- [ ] Header shows date, a clock and Online (turn on airplane mode: it says Offline)
+- [ ] AI assistant: tap "Plan my day". A box appears with a prompt that lists your tasks, habits and goals, and "Prompt copied" shows. Paste it into Claude to check it
+- [ ] Habit tracker: tap a habit circle to tick it, tap again to undo
+- [ ] Upcoming tasks: tick one; add one with the field underneath
+- [ ] System controls: Theme, Style and Layout buttons work; Backup downloads a file
+- [ ] Life progress fills in after you add a goal with a life area
+- [ ] Try all three styles; HUD with the Cyan accent is closest to the mockup
 
 ## 7e. Dashboard and Glass style (added in 0.5.0)
 - [ ] Dashboard shows a greeting, today's date, a "start with" line and a short daily line

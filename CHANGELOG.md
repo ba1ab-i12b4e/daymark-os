@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 - Console interface
+- **New layout for the whole app, inspired by your mockup.** Sidebar with logo, line icons, a level card (level, rank, XP bar) and a daily line. A header with greeting, date, live clock, Online/Offline pill and Customise.
+- **Dashboard widgets (12):** Your life progress (overall ring plus your busiest life areas), Today's focus, **AI assistant**, Upcoming tasks (with quick add), Quick stats, Level and XP, Daily line, Habit tracker (tap a circle to tick), System controls (Theme, Style, Layout, Backup, Settings), Goals, Pledges, XP this week. All can be hidden or reordered in Customise.
+- **AI assistant card:** pick Plan my day, Review progress, Break down a goal or Get advice (or type a question). It builds a prompt from your tasks, habits, goals and level, copies it, and you paste it into Claude. Nothing is sent anywhere by the app.
+- **HUD style upgraded:** glowing planet horizon, framed sidebar, mono readouts, glowing rings and icons. Glass and Classic still work and use the same layout.
+- New setting: **Your name** (Settings → About you), used in the greeting and in AI prompts.
+- No streak counter (by design: Habits uses weekly consistency). Quick stats shows habits and tasks done today instead.
+- Removed the old Quick add and Status widgets (their jobs moved to Upcoming tasks and System controls / the header).
+- New files: `js/ui/icons.js`, `js/modules/dashboard/prompts.js`. Changed: `index.html`, `js/ui/nav.js`, `js/main.js`, the Dashboard module, Settings, `css/dashboard.css`, `css/layout.css`, `css/hud.css`.
+
 ## 0.5.2 - HUD style
 - New third look, **HUD**: a Jarvis-style heads-up display with a near-black backdrop, grid and rings, thin glowing outlines, corner brackets, technical labels, angular buttons and a slowly turning ring around the level dial. Choose it in Settings → Appearance → Style (Glass and Classic remain).
 - New **Cyan** accent colour, which suits HUD best.

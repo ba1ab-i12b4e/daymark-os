@@ -62,3 +62,33 @@ export function weekChart(days) {
   });
   return svg('svg', { viewBox: '0 0 280 108', class: 'chart', role: 'img', 'aria-label': `XP earned each day for the last 7 days: ${days.map((d) => d.earned).join(', ')}` }, ...bars);
 }
+
+/* Big ring with the percentage in the middle (Life progress). */
+export function lifeRing(pct) {
+  const r = 54, c = 2 * Math.PI * r;
+  const wrap = document.createElement('div');
+  wrap.className = 'lifering';
+  wrap.append(svg('svg', { viewBox: '0 0 130 130', class: 'lifering__svg', role: 'img', 'aria-label': `Overall progress ${pct}%` },
+    svg('circle', { cx: 65, cy: 65, r, class: 'lifering__track' }),
+    svg('circle', { cx: 65, cy: 65, r, class: 'lifering__fill', 'stroke-dasharray': `${(c * pct) / 100} ${c}`, transform: 'rotate(-90 65 65)' })));
+  const label = document.createElement('div');
+  label.className = 'lifering__label';
+  label.textContent = `${pct}%`;
+  wrap.append(label);
+  return wrap;
+}
+
+/* Focus emblem for Today's focus: rings and an arrowhead. */
+export function emblem() {
+  return svg('svg', { viewBox: '0 0 120 120', class: 'emblem', 'aria-hidden': 'true', focusable: 'false' },
+    svg('circle', { cx: 60, cy: 60, r: 54, class: 'emblem__ring emblem__ring--outer' }),
+    svg('circle', { cx: 60, cy: 60, r: 42, class: 'emblem__ring' }),
+    svg('path', { d: 'M60 30 L84 82 L60 70 L36 82 Z', class: 'emblem__arrow' }));
+}
+
+/* Compass star for the daily line card. */
+export function compass() {
+  return svg('svg', { viewBox: '0 0 100 100', class: 'compass', 'aria-hidden': 'true', focusable: 'false' },
+    svg('path', { d: 'M50 4 L58 42 L96 50 L58 58 L50 96 L42 58 L4 50 L42 42 Z', class: 'compass__star' }),
+    svg('path', { d: 'M50 22 L54 46 L78 50 L54 54 L50 78 L46 54 L22 50 L46 46 Z', class: 'compass__inner' }));
+}

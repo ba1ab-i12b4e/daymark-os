@@ -19,7 +19,7 @@ import { mountPwaBanners } from './ui/pwa-banners.js';
 async function boot() {
   const ctx = { app: APP, events, db, settings, theme, registry, router, pwa };
 
-  mountNav(document.getElementById('navList'));
+  mountNav(document.getElementById('navList'), document.getElementById('navFooter'));
 
   await settings.load();              // never throws: falls back to defaults
   theme.init();                       // applies saved appearance, then follows changes
