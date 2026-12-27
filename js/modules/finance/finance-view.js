@@ -7,7 +7,7 @@ import { el } from '../../core/utils.js';
 import { formatZar, amountToInput } from '../../core/money.js';
 import { monthTotals, monthSeries, runway, totalSaved, shiftMonth } from '../../core/insights.js';
 import { icon } from '../../ui/icons.js';
-import { budgetStatus, groupByDay, savedPerGoal, typeLabel } from './finance-logic.js';
+import { budgetStatus, groupByDay, savedPerGoal, typeLabel, HORIZONS, horizonStatus } from './finance-logic.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const monthName = (ym) => new Date(ym + '-01T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
@@ -51,13 +51,35 @@ function monthsChart(series) {
   return svg;
 }
 
+/* ---------- Financial goals: 1, 3, 5 and 10 years ---------- */
+export function horizonsCard(state, h) {
+  const saved = totalSaved(state.transactions);
+  return el('section', { class: 'card fin-horizons' },
+    el('div', { class: 'row row--between' },
+      el('h2', { class: 'card__title', text: 'Financial goals' }),
+      el('button', { type: 'button', class: 'btn btn--sm', onclick: () => h.onEditHorizons() }, 'Edit goals')),
+    el('p', { class: 'muted', text: `Measured by everything you have set aside so far: ${formatZar(saved)}.` }),
+    el('ul', { class: 'fin-list' }, HORIZONS.map((hz) => {
+      const target = state.horizons[hz.id] || 0;
+      const st = horizonStatus(saved, target, hz.years);
+      return el('li', { class: 'fin-hz' },
+        el('div', { class: 'fin-hz__head' },
+          el('strong', { text: hz.label }),
+          el('span', { class: 'fin-hz__target', text: st.decided ? formatZar(target) : 'To be decided' })),
+        st.decided
+          ? [bar(st.pct, st.reached ? 'done' : ''),
+             el('div', { class: 'faint', text: st.reached ? 'Reached. Well done.' : `${st.pct}% there. ${formatZar(st.remaining)} to go, about ${formatZar(st.perMonth)} a month from today.` })]
+          : el('div', { class: 'faint' }, 'Set a target whenever you are ready. ', el('button', { type: 'button', class: 'btn btn--ghost btn--sm', onclick: () => h.onEditHorizons() }, 'Set target')));
+    })));
+}
+
 /* ---------- Overview ---------- */
 export function renderOverview(state, h) {
   const t = monthTotals(state.transactions, state.ym);
   const run = runway(state.transactions, state.today);
   if (!state.transactions.length) {
     return el('div', { class: 'stack' }, emptyCard('Start with one entry', 'Add what came in and what went out. A few minutes a week is plenty: logging money on three days in a week even earns a little XP. Everything stays on this device.',
-      el('div', { class: 'row' }, el('button', { type: 'button', class: 'btn btn--primary', onclick: () => h.onAdd() }, 'Add your first entry'))));
+      el('div', { class: 'row' }, el('button', { type: 'button', class: 'btn btn--primary', onclick: () => h.onAdd() }, 'Add your first entry'))), horizonsCard(state, h));
   }
   const leftTone = t.left < 0 ? 'warn' : '';
   const sum = (label, value, tone, sub) => el('div', { class: `fin-sum${tone ? ' fin-sum--' + tone : ''}` }, el('div', { class: 'muted', text: label }), el('div', { class: 'fin-sum__value', text: value }), sub ? el('div', { class: 'faint', text: sub }) : null);
@@ -69,7 +91,7 @@ export function renderOverview(state, h) {
     el('div', { class: 'fin-sums' },
       sum('Money in', formatZar(t.income), ''),
       sum('Money out', formatZar(t.spent), ''),
-      sum(t.left < 0 ? 'Spent more than came in' : 'Left this month', formatZar(Math.abs(t.left)), leftTone, t.saved ? `after ${formatZar(t.saved)} set aside` : null)),
+      sum(t.left < 0 ? (t.spent > 0 ? 'Spent more than came in' : 'Set aside more than came in') : 'Left this month', formatZar(Math.abs(t.left)), leftTone, t.saved ? `after ${formatZar(t.saved)} set aside` : null)),
     el('div', { class: 'fin-grid' },
       el('section', { class: 'card' },
         el('h2', { class: 'card__title', text: 'Where it went' }),
@@ -81,6 +103,7 @@ export function renderOverview(state, h) {
         el('h2', { class: 'card__title', text: 'The last six months' }),
         monthsChart(monthSeries(state.transactions, state.ym, 6)),
         el('p', { class: 'faint fin-legend' }, el('span', { class: 'fin-key fin-key--in' }), ' Money in  ', el('span', { class: 'fin-key fin-key--out' }), ' Money out'))),
+    horizonsCard(state, h),
     el('section', { class: 'card' },
       el('h2', { class: 'card__title', text: 'Savings and breathing room' }),
       el('div', { class: 'fin-runway' },

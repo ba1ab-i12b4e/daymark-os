@@ -61,6 +61,22 @@ export function validateCategory(label, existing) {
   return { ok: true, value: t };
 }
 
+/* ---------- Long-term goals ---------- */
+export const HORIZONS = [
+  { id: 'y1',  years: 1,  label: '1 year' },
+  { id: 'y3',  years: 3,  label: '3 years' },
+  { id: 'y5',  years: 5,  label: '5 years' },
+  { id: 'y10', years: 10, label: '10 years' },
+];
+
+/* How far total savings have come toward a target. target 0 = not decided yet.
+   perMonth = what it would take, from today, to get there on time. */
+export function horizonStatus(saved, target, years) {
+  if (!target) return { decided: false };
+  const remaining = Math.max(0, target - saved);
+  return { decided: true, pct: Math.min(100, Math.floor((saved / target) * 100)), remaining, reached: saved >= target, perMonth: Math.ceil(remaining / (years * 12)) };
+}
+
 /* ---------- Budgets ---------- */
 
 /* spent vs budget -> { state: 'ok' | 'near' | 'over', pct, remaining } (remaining may be negative) */

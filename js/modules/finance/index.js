@@ -13,7 +13,7 @@ import { parseAmount } from '../../core/money.js';
 import { loggedDays, weekStart } from '../../core/insights.js';
 import * as data from './finance-data.js';
 import { validateCategory } from './finance-logic.js';
-import { openTransactionForm, openSavingsGoalForm } from './forms.js';
+import { openTransactionForm, openSavingsGoalForm, openHorizonsForm } from './forms.js';
 import { monthBar, renderOverview, renderTransactions, renderBudget, renderSavings } from './finance-view.js';
 
 export const LOG_DAYS_NEEDED = 3;
@@ -30,10 +30,11 @@ export default {
     const addButton = el('button', { type: 'button', class: 'btn btn--primary', onclick: () => h.onAdd() }, 'Add entry');
 
     const categories = () => ctx.settings.get('finance.categories');
+    const horizons = () => ({ y1: ctx.settings.get('finance.goals.y1'), y3: ctx.settings.get('finance.goals.y3'), y5: ctx.settings.get('finance.goals.y5'), y10: ctx.settings.get('finance.goals.y10') });
 
     function draw() {
       if (!alive) return;
-      state = { ...state, ym: nav.ym, filter: nav.filter, categories: categories(), today };
+      state = { ...state, ym: nav.ym, filter: nav.filter, categories: categories(), horizons: horizons(), today };
       const view = { overview: renderOverview, transactions: renderTransactions, budget: renderBudget, savings: renderSavings }[nav.tab];
       content.replaceChildren(view(state, h));
       monthHost.replaceChildren(nav.tab === 'savings' ? '' : monthBar(state, h));
@@ -93,6 +94,12 @@ export default {
           } });
       },
 
+      onEditHorizons() {
+        openHorizonsForm({ goals: horizons(), onSave: async (g) => {
+          for (const k of ['y1', 'y3', 'y5', 'y10']) await ctx.settings.set(`finance.goals.${k}`, g[k]);
+          draw(); toast('Financial goals saved');
+        } });
+      },
       onAddGoal() {
         openSavingsGoalForm({ onSave: async (input) => { await data.addSavingsGoal(ctx.db, input); nav.tab = 'savings'; await reload(); toast('Savings goal added'); } });
       },

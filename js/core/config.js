@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.7.0',
+  version: '0.7.1',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -53,7 +53,8 @@ export const DEFAULT_SETTINGS = {
     cards: 'raised',         // 'raised' | 'flat' | 'outline'
     density: 1,              // 1 comfortable | 0.8 compact
   },
-  finance: {                 // Finance: your spending categories (budgets are saved in the database)
+  finance: {                 // Finance: spending categories and long-term goals (budgets are in the database)
+    goals: { y1: 10000000, y3: 50000000, y5: 100000000, y10: 0 },   // in cents: R100 000, R500 000, R1 000 000, 10 years still to be decided (0)
     categories: ['Food', 'Transport', 'Data and airtime', 'Rent', 'Bills', 'Health', 'Fun', 'Other'],
   },
   profile: {                 // about you (shown in the greeting and in AI prompts)
