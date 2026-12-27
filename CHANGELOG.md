@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 - Edit layout (move cards like apps on a phone)
+- New **Edit layout** button (bottom right, on every screen). Tap it and every card gets a round grip and a gentle wiggle. Drag a grip to move that card; the others slide out of the way. Tap **Done** when finished.
+- Works with a finger, a mouse or the keyboard (focus a grip and press the arrow keys). The screen scrolls by itself when you drag near the top or bottom edge.
+- While editing, the cards are locked so you cannot press their buttons by accident.
+- **Reset page** puts the current screen back in its default order.
+- Your order is remembered per screen (setting `layout.orders`) and survives redraws, reloads and updates. It is included in backups. The Dashboard keeps using its own `dashboard.order`, so the old Customise panel and this tool agree.
+- Works on any screen with two or more cards side by side, including future modules, with no extra code.
+- New files: `js/ui/layout-editor.js`, `css/layout-editor.css` (82 files cached now). New `router.refresh()`, new icon `grip`.
+
 ## 0.7.2 - Joined goals and Hide amounts
 - **Joined financial goals:** the Finance overview now shows one running track with a mark for 1, 3, 5 and 10 years. Each goal carries on from the one before it: reach R 100 000 and the 3 year goal (R 500 000) continues from there. Every step shows where it starts, where it ends, its own progress and what is still to go.
 - Goals must go up from one year to the next (the form tells you if one is lower than the one before). A goal left empty is "To be decided" and the next one continues from the last decided goal.

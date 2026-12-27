@@ -29,6 +29,9 @@ export function navigate(id) {
   window.location.hash = `#/${id}`;
 }
 
+/* Draw the current screen again (used after resetting its layout). */
+export function refresh() { resolve(); }
+
 export function currentId() {
   return current ? current.meta.id : null;
 }

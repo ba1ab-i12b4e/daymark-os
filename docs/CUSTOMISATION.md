@@ -1,5 +1,8 @@
 # Customisation guide
 
+## Moving cards (Edit layout)
+Tap **Edit layout** (bottom right) on any screen, drag the round grips to rearrange cards, then tap **Done**. **Reset page** restores the default order. Saved in the setting `layout.orders` (Dashboard: `dashboard.order`). For developers: a "tile" is any `.card`, `[data-widget]` or `.fin-sum`; two or more tiles inside one element make it movable. Give a card `data-layout-key` if its heading changes, and a container `data-layout-host` to name it. See `js/ui/layout-editor.js`.
+
 ## What the user can change (Settings → Appearance)
 | Setting | Choices | Saved as |
 |---|---|---|

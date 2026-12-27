@@ -15,6 +15,7 @@ import * as pwa from './core/pwa.js';
 import { el, todayISO } from './core/utils.js';
 import { mountNav } from './ui/nav.js';
 import { mountBackupReminder } from './ui/backup-reminder.js';
+import { mountLayoutEditor } from './ui/layout-editor.js';
 import { mountPwaBanners } from './ui/pwa-banners.js';
 
 async function boot() {
@@ -37,6 +38,7 @@ async function boot() {
   });
 
   router.start(document.getElementById('view'), ctx);
+  mountLayoutEditor({ view: document.getElementById('view'), router, settings, events });   // "Edit layout" button
 
   // Offline copy, install and update handling (never blocks the app if it fails).
   mountPwaBanners(document.getElementById('statusHost'), document.getElementById('updateHost'));

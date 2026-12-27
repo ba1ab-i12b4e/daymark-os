@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.7.2',
+  version: '0.8.0',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -52,6 +52,9 @@ export const DEFAULT_SETTINGS = {
     font: 'system',          // 'system' | 'serif' | 'mono'
     cards: 'raised',         // 'raised' | 'flat' | 'outline'
     density: 1,              // 1 comfortable | 0.8 compact
+  },
+  layout: {                  // saved card order per screen (see ui/layout-editor.js): [{ host, keys }]
+    orders: [],
   },
   privacy: {                 // hide every rand amount (for when others can see your screen)
     hideAmounts: false,

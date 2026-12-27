@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 80 of 80)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 82 of 82)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,15 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7i. Edit layout (added in 0.8.0)
+- [ ] Every screen has an Edit layout button (bottom right; above the tab bar on a phone)
+- [ ] Tap it: cards wiggle and show a round grip; the bar says "Drag the grips to move cards"
+- [ ] Drag a grip with your finger: the card follows you and the others slide aside. Near the screen edge it scrolls
+- [ ] Press Done, close the app, reopen it: the new order is still there
+- [ ] Edit layout again on the same screen, Reset page: default order returns
+- [ ] Dashboard: moving a card also changes the order in Customise
+- [ ] Buttons inside cards do nothing while editing; they work again after Done
 
 ## 7h. Financial goals and privacy (0.7.1, joined in 0.7.2)
 - [ ] Overview: a track with marks 1y, 3y, 5y; each goal row says where it carries on from (3 years: "Carries on from R 100 000 to R 500 000")
