@@ -78,3 +78,46 @@ export function goalProgress(goal, milestones, tasks) {
   const done = ms.filter((m) => milestoneState(m, tasks).done).length + loose.filter((t) => t.doneAt).length;
   return { done, total, pct: total ? Math.round((done / total) * 100) : 0, complete: total > 0 && done === total };
 }
+
+/* ---------- Money (amounts are whole cents) ---------- */
+
+export const monthOf = (iso) => String(iso).slice(0, 7);
+export function shiftMonth(ym, n) {
+  const [y, m] = ym.split('-').map(Number);
+  const d = new Date(y, m - 1 + n, 1, 12);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+
+/* Totals for one month 'YYYY-MM'. Left = income - spent - set aside for savings. */
+export function monthTotals(transactions, ym) {
+  const mine = transactions.filter((t) => monthOf(t.date) === ym);
+  const sum = (type) => mine.filter((t) => t.type === type).reduce((s, t) => s + t.amount, 0);
+  const income = sum('income'), spent = sum('expense'), saved = sum('saving');
+  const by = new Map();
+  for (const t of mine) if (t.type === 'expense') by.set(t.category, (by.get(t.category) || 0) + t.amount);
+  const byCategory = [...by].map(([category, amount]) => ({ category, amount })).sort((a, b) => b.amount - a.amount || a.category.localeCompare(b.category));
+  return { income, spent, saved, left: income - spent - saved, byCategory, count: mine.length };
+}
+
+/* The last `n` months ending at `ym`, oldest first. */
+export const monthSeries = (transactions, ym, n = 6) =>
+  Array.from({ length: n }, (_, i) => shiftMonth(ym, i - (n - 1))).map((m) => { const t = monthTotals(transactions, m); return { ym: m, income: t.income, spent: t.spent }; });
+
+export const totalSaved = (transactions) => transactions.filter((t) => t.type === 'saving').reduce((s, t) => s + t.amount, 0);
+
+/* How many months your savings would last at your recent spending.
+   Uses the average of up to the last 3 months that have spending in them (this month included).
+   Returns { saved, avgSpend, months } where months is null if there is no spending data. */
+export function runway(transactions, today) {
+  const ym = monthOf(today);
+  const spends = [0, 1, 2, 3].map((i) => monthTotals(transactions, shiftMonth(ym, -i)).spent).filter((s) => s > 0).slice(0, 3);
+  const saved = totalSaved(transactions);
+  const avgSpend = spends.length ? Math.round(spends.reduce((a, b) => a + b, 0) / spends.length) : 0;
+  return { saved, avgSpend, months: avgSpend > 0 ? saved / avgSpend : null };
+}
+
+/* Days in a week (Monday-start) that have at least one income or expense entry. */
+export function loggedDays(transactions, weekStartIso) {
+  const end = addDays(weekStartIso, 6);
+  return new Set(transactions.filter((t) => (t.type === 'income' || t.type === 'expense') && t.date >= weekStartIso && t.date <= end).map((t) => t.date)).size;
+}

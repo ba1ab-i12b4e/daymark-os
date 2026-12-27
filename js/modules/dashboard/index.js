@@ -11,8 +11,9 @@ import { el, todayISO } from '../../core/utils.js';
 import { pageWrap } from '../../ui/page.js';
 import * as backup from '../../core/backup.js';
 import * as pwa from '../../core/pwa.js';
-import { levelInfo, totalXp, localDate } from '../../core/insights.js';
+import { levelInfo, totalXp, localDate, monthTotals, runway } from '../../core/insights.js';
 import { toast } from '../../ui/toast.js';
+import { formatZar } from '../../core/money.js';
 import { icon } from '../../ui/icons.js';
 import {
   WIDGETS, arrangeWidgets, greetingFor, clockText, dailyLine, habitsForToday, tasksForToday, upcomingTasks, lifeProgress, activeGoals, xpPerDay, todayXp, weekXp, focusLine,
@@ -41,8 +42,8 @@ export default {
 
     async function gather() {
       const read = (store) => ctx.db.getAll(store).catch(() => []);
-      const [habits, checkins, tasks, goals, milestones, ledger, pledges, info] = await Promise.all(
-        ['habits', 'checkins', 'tasks', 'goals', 'milestones', 'xp', 'pledges'].map(read).concat(backup.getInfo().catch(() => ({}))));
+      const [habits, checkins, tasks, goals, milestones, ledger, pledges, transactions, info] = await Promise.all(
+        ['habits', 'checkins', 'tasks', 'goals', 'milestones', 'xp', 'pledges', 'transactions'].map(read).concat(backup.getInfo().catch(() => ({}))));
       const today = todayISO();
       const r = rules();
       const lvl = levelInfo(totalXp(ledger), r);
@@ -55,6 +56,7 @@ export default {
         todayXp: todayXp(ledger, today), weekXp: weekXp(ledger, today), days: xpPerDay(ledger, today),
         habits: todaysHabits, tasks: todaysTasks, hasHabits: habits.length > 0, hasTasks: tasks.length > 0,
         goals: activeGoals(goals, milestones, tasks, 4),
+        money: { ...monthTotals(transactions, today.slice(0, 7)), run: runway(transactions, today), any: transactions.length > 0 },
         life: lifeProgress(goals, milestones, tasks), upcoming: upcomingTasks(tasks, today, 5),
         tasksDoneToday: tasks.filter((t) => t.doneAt && localDate(t.doneAt) === today).length,
         name: ctx.settings.get('profile.name'), style: ctx.settings.get('appearance.style'), theme: ctx.settings.get('appearance.theme'),
@@ -65,10 +67,11 @@ export default {
           tasks: upcomingTasks(tasks, today, 8).list.map((t) => ({ title: t.title, due: t.due })),
           habits: todaysHabits.map((x) => ({ name: x.name, done: x.done })),
           goals: activeGoals(goals, milestones, tasks, 5).map(({ goal, progress }) => ({ title: goal.title, pct: progress.pct, area: goal.area })),
+          money: enabledModule('finance') && transactions.length ? { income: formatZar(monthTotals(transactions, today.slice(0, 7)).income), spent: formatZar(monthTotals(transactions, today.slice(0, 7)).spent), saved: formatZar(runway(transactions, today).saved) } : null,
         },
         lastBackupAt, backupDays: lastBackupAt ? Math.floor((Date.now() - new Date(lastBackupAt).getTime()) / 86400000) : null,
         online: pwa.getState().online !== false, version: ctx.app.version, waiting,
-        enabled: { habits: enabledModule('habits'), goals: enabledModule('goals'), progression: enabledModule('progression') },
+        enabled: { habits: enabledModule('habits'), goals: enabledModule('goals'), progression: enabledModule('progression'), finance: enabledModule('finance') },
         animateBezel: lastBezelPct !== lvl.pct,
       };
     }

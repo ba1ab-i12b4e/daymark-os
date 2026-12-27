@@ -55,6 +55,16 @@ export const migrations = [
       createStore(db, 'achievements', { keyPath: 'id' });
     },
   },
+  {
+    version: 5,
+    description: 'Add the transactions, budgets and savings goals stores',
+    up(db) {
+      // transactions: money in, money out, money set aside. budgets: a monthly amount per category.
+      createStore(db, 'transactions', { keyPath: 'id' });
+      createStore(db, 'budgets', { keyPath: 'category' });
+      createStore(db, 'savingsgoals', { keyPath: 'id' });
+    },
+  },
 ];
 
 export const LATEST_VERSION = migrations[migrations.length - 1].version;

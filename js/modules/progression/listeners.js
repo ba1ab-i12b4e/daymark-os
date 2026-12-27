@@ -60,6 +60,8 @@ export function attachListeners(ctx) {
   on('milestone:unreached', (d) => undo(`milestone:${d.milestoneId}`));
   on('goal:achieved',     (d) => earn(`goal:${d.goalId}`, 'goal', d.goalId, `Goal achieved: ${d.title || ''}`.trim(), null));
   on('goal:reopened',     (d) => undo(`goal:${d.goalId}`));
+  on('finance:week-logged',   (d) => earn(`finance:${d.weekStart}`, 'finance', d.weekStart, 'Money logged this week', null));
+  on('finance:week-unlogged', (d) => undo(`finance:${d.weekStart}`));
 
   return { flush: () => queue, change };
 }

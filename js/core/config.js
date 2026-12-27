@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.6.0',
+  version: '0.7.0',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -53,6 +53,9 @@ export const DEFAULT_SETTINGS = {
     cards: 'raised',         // 'raised' | 'flat' | 'outline'
     density: 1,              // 1 comfortable | 0.8 compact
   },
+  finance: {                 // Finance: your spending categories (budgets are saved in the database)
+    categories: ['Food', 'Transport', 'Data and airtime', 'Rent', 'Bills', 'Health', 'Fun', 'Other'],
+  },
   profile: {                 // about you (shown in the greeting and in AI prompts)
     name: '',
   },
@@ -67,6 +70,7 @@ export const DEFAULT_SETTINGS = {
     taskBigXp: 60,
     milestoneXp: 100,
     goalXp: 300,
+    financeWeekXp: 20,       // for logging money on 3 or more days in a week
     capHabits: 150,          // most habit XP per day
     capTasks: 200,           // most task XP per day
     levelBase: 100,          // XP to go from level n to n+1 = levelBase + levelStep * n

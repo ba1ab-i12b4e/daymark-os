@@ -18,6 +18,7 @@ export const WIDGETS = [
   { id: 'quote',     name: 'Daily line',               needs: [],              span: 3 },
   { id: 'habits',    name: 'Habit tracker',            needs: ['habits'],      span: 5 },
   { id: 'controls',  name: 'System controls',          needs: [],              span: 4 },
+  { id: 'money',     name: 'Money this month',         needs: ['finance'],     span: 4 },
   { id: 'goals',     name: 'Goals',                    needs: ['goals'],       span: 4 },
   { id: 'pledges',   name: 'Pledges',                  needs: ['progression'], span: 4 },
   { id: 'week',      name: 'XP this week',             needs: ['progression'], span: 4 },

@@ -11,6 +11,7 @@ import { icon } from '../../ui/icons.js';
 import { bezel, ring, weekChart, lifeRing, emblem, compass } from './graphics.js';
 import { ago, dueLabel, dueTone, habitIcon, AREA_ICONS, dailyLine } from './dashboard-logic.js';
 import { PROMPT_KINDS, buildPrompt } from './prompts.js';
+import { formatZar } from '../../core/money.js';
 
 const signed = (n) => (n > 0 ? `+${n}` : String(n));
 const fmtDay = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -177,6 +178,20 @@ export function controlsWidget(d, h) {
       el('a', { class: 'ctl', href: '#/settings' }, el('span', { class: 'ctl__icon' }, icon('settings', 24)), el('span', { class: 'ctl__label', text: 'Settings' }), el('span', { class: 'ctl__sub faint', text: d.version }))));
 }
 
+/* ---------- Money this month ---------- */
+export function moneyWidget(d) {
+  const m = d.money;
+  const months = m.run.months;
+  return card('money', 'Money this month', 'finance', { href: '#/finance', text: 'Finance' },
+    m.any
+      ? el('div', { class: 'money' },
+          el('div', { class: 'money__row' }, el('span', { class: 'muted', text: 'Money in' }), el('strong', { text: formatZar(m.income) })),
+          el('div', { class: 'money__row' }, el('span', { class: 'muted', text: 'Money out' }), el('strong', { text: formatZar(m.spent) })),
+          el('div', { class: 'money__row' }, el('span', { class: 'muted', text: m.left < 0 ? 'Over by' : 'Left' }), el('strong', { class: m.left < 0 ? 'money__warn' : '', text: formatZar(Math.abs(m.left)) })),
+          el('p', { class: 'faint', text: months === null ? `${formatZar(m.run.saved)} set aside.` : `${formatZar(m.run.saved)} set aside, about ${months < 1 ? '<1' : months.toFixed(1).replace('.', ',')} months of spending.` }))
+      : el('p', { class: 'muted dash-empty' }, 'Nothing logged yet. ', el('a', { href: '#/finance', text: 'Add your first entry' })));
+}
+
 /* ---------- Goals ---------- */
 export function goalsWidget(d) {
   const list = d.goals;
@@ -219,5 +234,5 @@ export function weekWidget(d) {
 export const WIDGET_BUILDERS = {
   life: lifeWidget, today: todayWidget, assistant: assistantWidget, upcoming: upcomingWidget, stats: statsWidget,
   hero: heroWidget, quote: quoteWidget, habits: habitsWidget, controls: controlsWidget,
-  goals: goalsWidget, pledges: pledgesWidget, week: weekWidget,
+  goals: goalsWidget, pledges: pledgesWidget, week: weekWidget, money: moneyWidget,
 };

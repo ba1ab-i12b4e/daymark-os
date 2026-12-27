@@ -30,6 +30,7 @@ export const RULE_FIELDS = [
   { key: 'taskBigXp',    label: 'Big task',                       min: 0,  max: 500,  group: 'Earning XP' },
   { key: 'milestoneXp',  label: 'Milestone reached',              min: 0,  max: 2000, group: 'Earning XP' },
   { key: 'goalXp',       label: 'Goal achieved',                  min: 0,  max: 5000, group: 'Earning XP' },
+  { key: 'financeWeekXp', label: 'Money logged on 3+ days in a week', min: 0, max: 500, group: 'Earning XP' },
   { key: 'capHabits',    label: 'Most habit XP in one day',       min: 10, max: 5000, group: 'Daily limits' },
   { key: 'capTasks',     label: 'Most task XP in one day',        min: 10, max: 5000, group: 'Daily limits' },
   { key: 'levelBase',    label: 'Level cost: starting amount',    min: 20, max: 2000, group: 'Levels' },
@@ -54,6 +55,7 @@ export function baseXp(rules, source, size) {
   if (source === 'habit') return rules.habitXp;
   if (source === 'milestone') return rules.milestoneXp;
   if (source === 'goal') return rules.goalXp;
+  if (source === 'finance') return rules.financeWeekXp;
   if (source === 'task') return size === 'small' ? rules.taskSmallXp : size === 'big' ? rules.taskBigXp : rules.taskMediumXp;
   return 0;
 }

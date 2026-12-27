@@ -36,6 +36,7 @@ export function buildPrompt(kind, d, question = '') {
     list(d.goals.map((g) => `${g.title} (${g.pct}% complete${g.area ? `, ${g.area}` : ''})`), 'none set yet'),
     '',
   ];
+  if (d.money) lines.push(`This month's money (South African rand): ${d.money.income} in, ${d.money.spent} out. Set aside in total: ${d.money.saved}.`, '');
   let ask;
   if (kind === 'goal') {
     const g = d.goals[0];

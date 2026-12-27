@@ -24,6 +24,8 @@ const RECORD_KEY = 'user';
 const RULES = {
   'appearance.style':     (v) => ['glass', 'hud', 'classic'].includes(v),
   'appearance.theme':     (v) => ['dark', 'light'].includes(v),
+  'finance.categories':   (v) => Array.isArray(v) && v.length >= 1 && v.length <= 30 && v.every((x) => typeof x === 'string' && x.trim() && x.length <= 30) && new Set(v.map((x) => x.toLowerCase())).size === v.length,
+  'progress.financeWeekXp': intBetween(0, 500),
   'profile.name':         (v) => typeof v === 'string' && v.length <= 30,
   'dashboard.hidden':     (v) => Array.isArray(v) && v.every((x) => typeof x === 'string'),
   'dashboard.order':      (v) => Array.isArray(v) && v.every((x) => typeof x === 'string'),
