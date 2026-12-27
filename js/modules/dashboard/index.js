@@ -13,7 +13,7 @@ import * as backup from '../../core/backup.js';
 import * as pwa from '../../core/pwa.js';
 import { levelInfo, totalXp, localDate, monthTotals, runway } from '../../core/insights.js';
 import { toast } from '../../ui/toast.js';
-import { formatZar } from '../../core/money.js';
+import { formatZarReal as formatZar } from '../../core/money.js';
 import { icon } from '../../ui/icons.js';
 import {
   WIDGETS, arrangeWidgets, greetingFor, clockText, dailyLine, habitsForToday, tasksForToday, upcomingTasks, lifeProgress, activeGoals, xpPerDay, todayXp, weekXp, focusLine,
@@ -171,7 +171,7 @@ export default {
     await refresh();
 
     const watch = (name) => ctx.events.on(name, soon);
-    const stops = [...REFRESH_EVENTS.map(watch), ctx.events.on('settings:changed', ({ path }) => { if (/^(dashboard|progress|profile|appearance)\./.test(path)) soon(); })];
+    const stops = [...REFRESH_EVENTS.map(watch), ctx.events.on('settings:changed', ({ path }) => { if (/^(dashboard|progress|profile|appearance|privacy)\./.test(path)) soon(); })];
     this._stop = () => { alive = false; clearTimeout(timer); clearInterval(clock); stops.forEach((s) => typeof s === 'function' && s()); };
   },
 

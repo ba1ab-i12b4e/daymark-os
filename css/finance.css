@@ -55,3 +55,15 @@
 .fin-hz__target { font: 700 1.15rem ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 .fin-bar--done .progress__bar { background: var(--success); }
 .fin-horizons .card__title { margin-bottom: 0; }
+
+/* Joined goals: one running track with a mark for each goal */
+.fin-track { position: relative; height: 10px; margin: var(--space-4) 0 calc(var(--space-5) + 4px); border-radius: 999px; background: rgba(128,128,128,.25); }
+.fin-track__fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--accent); transition: width .5s ease; }
+.fin-track__mark { position: absolute; top: -3px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: rgba(128,128,128,.8); }
+.fin-track__mark.is-reached { background: var(--success); }
+.fin-track__label { position: absolute; top: 18px; transform: translateX(-50%); font-size: .8rem; opacity: .75; white-space: nowrap; }
+.fin-steps { gap: var(--space-4); }
+.fin-hz--later { opacity: .8; }
+.fin-hz.is-now { padding-left: var(--space-3); border-left: 3px solid var(--accent); }
+.fin-hz.is-done .fin-hz__target { color: var(--success); }
+.fin-horizons--hidden { padding-block: var(--space-3); }

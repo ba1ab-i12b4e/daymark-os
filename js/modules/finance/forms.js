@@ -4,7 +4,7 @@
 
 import { el } from '../../core/utils.js';
 import { openFormDialog, field } from '../../ui/form-dialog.js';
-import { amountToInput, parseAmount } from '../../core/money.js';
+import { amountToInput, parseAmount, formatZarReal } from '../../core/money.js';
 import { TYPES, NOTE_MAX, HORIZONS } from './finance-logic.js';
 
 const option = (value, label, selected) => el('option', { value, text: label, selected });
@@ -45,7 +45,7 @@ export function openHorizonsForm({ goals, onSave }) {
   return openFormDialog({
     title: 'Financial goals', submitLabel: 'Save',
     content: el('div', { class: 'stack' },
-      el('p', { class: 'muted', text: 'How much you want to have set aside by each point. Leave a box empty if it is still to be decided. Progress counts all the money you have set aside.' }),
+      el('p', { class: 'muted', text: 'How much you want to have set aside by each point. The goals are joined: each one carries on from the one before it, so each must be higher than the last. Leave a box empty if it is still to be decided.' }),
       ...HORIZONS.map((hz, i) => field(`In ${hz.label} (rand)`, inputs[i]))),
     onSave: () => {
       const out = {};
@@ -56,6 +56,12 @@ export function openHorizonsForm({ goals, onSave }) {
         if (!cents) throw new Error(`The ${hz.label} amount must be above zero, or leave it empty.`);
         out[hz.id] = cents;
       });
+      let prev = 0, prevLabel = '';
+      for (const hz of HORIZONS) {
+        if (!out[hz.id]) continue;
+        if (out[hz.id] <= prev) throw new Error(`The ${hz.label} goal must be higher than the ${prevLabel} goal (${formatZarReal(prev)}), because each goal carries on from the one before.`);
+        prev = out[hz.id]; prevLabel = hz.label;
+      }
       return onSave(out);
     },
   });

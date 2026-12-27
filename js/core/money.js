@@ -9,8 +9,20 @@ export const MAX_CENTS = 100_000_000_00;   // R 100 million: more than any sensi
 const whole = new Intl.NumberFormat('en-ZA', { style: 'currency', currency: 'ZAR', minimumFractionDigits: 0, maximumFractionDigits: 0 });
 const exact = new Intl.NumberFormat('en-ZA', { style: 'currency', currency: 'ZAR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-/* 123456 -> "R 1 234,56"; 120000 -> "R 1 200" (cents only when there are some). */
+/* Privacy: when on, formatZar shows "R ••••" instead of the amount. */
+let masked = false;
+export function setMasked(on) { masked = !!on; }
+export function isMasked() { return masked; }
+export const MASK_TEXT = 'R \u2022\u2022\u2022\u2022';
+
+/* 123456 -> "R 1 234,56"; 120000 -> "R 1 200" (cents only when there are some).
+   Hidden as "R ••••" while privacy mode is on. */
 export function formatZar(cents) {
+  return masked ? MASK_TEXT : formatZarReal(cents);
+}
+
+/* Always the real amount: for what you copy into an AI prompt or type into a box. */
+export function formatZarReal(cents) {
   const n = Math.round(Number(cents) || 0);
   const text = (n % 100 === 0 ? whole : exact).format(n / 100);
   return text.replace(/\u00a0/g, ' ').replace('-', '\u2212');
