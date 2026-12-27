@@ -17,7 +17,7 @@
 
 'use strict';
 
-const VERSION = '0.5.1';
+const VERSION = '0.5.2';
 const CACHE = `daymark-shell-${VERSION}`;
 const CACHE_PREFIX = 'daymark-shell-';
 
@@ -47,6 +47,7 @@ const PRECACHE = [
   'css/progress.css',
   'css/dashboard.css',
   'css/glass.css',
+  'css/hud.css',
 
   'js/main.js',
   'js/core/config.js',

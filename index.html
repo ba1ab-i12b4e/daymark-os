@@ -23,7 +23,7 @@
       var t = localStorage.getItem('daymark-theme');
       if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
       var s = localStorage.getItem('daymark-style');
-      document.documentElement.setAttribute('data-style', s === 'classic' ? 'classic' : 'glass');
+      document.documentElement.setAttribute('data-style', s === 'classic' || s === 'hud' ? s : 'glass');
     } catch (e) {}
   </script>
 
@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="css/progress.css">
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/hud.css">
 </head>
 <body>
   <!-- Glass refraction: bends whatever is behind a panel (used by css/glass.css on browsers that support it) -->

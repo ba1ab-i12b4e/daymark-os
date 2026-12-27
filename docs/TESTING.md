@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 70 of 70)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 71 of 71)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -95,6 +95,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Customise: hide a widget, move one up or down, reload: the layout stays. Reset layout restores it
 - [ ] Switch Progress off in Settings: the Level, Pledges and XP widgets disappear. Switch it on: they return
 - [ ] Settings → Appearance → Style: Classic gives flat panels, Glass gives frosted ones; it stays after closing the app
+- [ ] Style → HUD with the Cyan accent: grid backdrop, corner brackets, mono labels, glowing buttons; every screen stays readable
 - [ ] Glass looks right in dark and light and with a custom accent colour
 - [ ] Offline (airplane mode): the Dashboard opens and shows "Offline"
 - [ ] On the iPad and on a phone nothing scrolls sideways

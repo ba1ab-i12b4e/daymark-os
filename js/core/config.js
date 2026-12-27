@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.5.1',
+  version: '0.5.2',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -45,7 +45,7 @@ export const DEFAULT_SETTINGS = {
     disabled: [],            // ids of modules the user switched off
   },
   appearance: {              // applied in the customisation stage
-    style: 'glass',          // 'glass' (frosted, default) | 'classic' (flat panels)
+    style: 'glass',          // 'glass' (frosted, default) | 'hud' (futuristic) | 'classic' (flat panels)
     theme: 'dark',           // 'dark' | 'light'
     accent: 'blue',          // a preset name or a #rrggbb colour
     fontScale: 1,            // 0.9 | 1 | 1.15 | 1.3

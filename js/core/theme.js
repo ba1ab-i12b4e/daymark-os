@@ -23,7 +23,8 @@ import { on } from './events.js';
 const root = document.documentElement;
 const MIRROR_KEY = 'daymark-theme';
 const THEME_COLOURS = { dark: '#0f1115', light: '#f4f5f8' };
-const GLASS_COLOURS = { dark: '#06121c', light: '#e3f0f4' };   // browser bar colour
+const GLASS_COLOURS = { dark: '#06121c', light: '#e3f0f4' };
+const HUD_COLOURS = { dark: '#020a12', light: '#dbe9f0' };   // browser bar colour
 
 /* ---- Colour helpers for custom accent colours ---- */
 
@@ -77,7 +78,7 @@ export function apply() {
 
   // Colour of the browser bar on phones and iPad.
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', (style === 'glass' ? GLASS_COLOURS : THEME_COLOURS)[theme] || THEME_COLOURS.dark);
+  if (meta) meta.setAttribute('content', (style === 'glass' ? GLASS_COLOURS : style === 'hud' ? HUD_COLOURS : THEME_COLOURS)[theme] || THEME_COLOURS.dark);
 
   // Tiny copy used by index.html to avoid a flash of the wrong theme.
   try { localStorage.setItem(MIRROR_KEY, theme); localStorage.setItem('daymark-style', style); } catch (err) { /* optional */ }
@@ -94,6 +95,7 @@ export function init() {
 /* Settings screens use these lists to build their controls. */
 export const ACCENT_PRESETS = {
   blue: '#5b8def',
+  cyan: '#19d3ff',
   teal: '#2bb5a0',
   green: '#3ecf8e',
   amber: '#f5b94a',

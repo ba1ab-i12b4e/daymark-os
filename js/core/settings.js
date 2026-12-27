@@ -22,11 +22,11 @@ const RECORD_KEY = 'user';
 
 /* Allowed values. Anything not listed here only has to match its default's type. */
 const RULES = {
-  'appearance.style':     (v) => ['glass', 'classic'].includes(v),
+  'appearance.style':     (v) => ['glass', 'hud', 'classic'].includes(v),
   'appearance.theme':     (v) => ['dark', 'light'].includes(v),
   'dashboard.hidden':     (v) => Array.isArray(v) && v.every((x) => typeof x === 'string'),
   'dashboard.order':      (v) => Array.isArray(v) && v.every((x) => typeof x === 'string'),
-  'appearance.accent':    (v) => ['blue', 'teal', 'green', 'amber', 'rose', 'purple'].includes(v) || /^#[0-9a-fA-F]{6}$/.test(v),
+  'appearance.accent':    (v) => ['blue', 'cyan', 'teal', 'green', 'amber', 'rose', 'purple'].includes(v) || /^#[0-9a-fA-F]{6}$/.test(v),
   'appearance.fontScale': (v) => [0.9, 1, 1.15, 1.3].includes(v),
   'appearance.font':      (v) => ['system', 'serif', 'mono'].includes(v),
   'appearance.cards':     (v) => ['raised', 'flat', 'outline'].includes(v),

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2 - HUD style
+- New third look, **HUD**: a Jarvis-style heads-up display with a near-black backdrop, grid and rings, thin glowing outlines, corner brackets, technical labels, angular buttons and a slowly turning ring around the level dial. Choose it in Settings → Appearance → Style (Glass and Classic remain).
+- New **Cyan** accent colour, which suits HUD best.
+- New file: `css/hud.css`. Changed: `index.html`, `service-worker.js`, `js/core/config.js`, `settings.js`, `theme.js`, `css/themes.css`, `js/modules/settings/index.js`.
+
 ## 0.5.1 - Clearer glass
 - Glass panels are now much more transparent, with brighter edges and a glossy inner highlight.
 - Richer backdrop (coloured glows and a faint grid) so the glass has something to blur and bend.

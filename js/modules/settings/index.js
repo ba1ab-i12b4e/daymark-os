@@ -66,7 +66,7 @@ export default {
     function drawAppearance() {
       appearanceBody.replaceChildren(
         choice('Style', 'appearance.style', [
-          { value: 'glass', label: 'Glass' }, { value: 'classic', label: 'Classic' }]),
+          { value: 'glass', label: 'Glass' }, { value: 'hud', label: 'HUD' }, { value: 'classic', label: 'Classic' }]),
         choice('Theme', 'appearance.theme', [
           { value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }]),
         accentField(),
