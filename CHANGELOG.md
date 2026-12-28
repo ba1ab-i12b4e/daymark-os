@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12.0 - Free-form cards and a hideable menu
+- **Free-form mode (Dashboard):** open **Edit layout**, then tap **Free-form**. Cards now float: drag a card by its grip to put it anywhere, let cards **overlap** (the one you touch comes to the front), and drag the corner to **resize** (the card keeps its shape; hold Shift on a PC to change the shape). Everything scales with the screen width, so your arrangement looks the same on any screen. Switching Free-form off brings back the normal grid and remembers your positions.
+- **Minimise to icons:** each card has a small dash button. Tap it and the card shrinks to an icon in a dock at the bottom of the screen; tap the icon to bring the card back (or **Open all**). Minimised cards are saved.
+- **Hide the menu:** a small arrow button on the menu (sidebar on iPad landscape and PC, tab bar on phones and small iPads) hides it for a clearer view. A round menu button appears bottom-left to bring it back. Remembered between visits.
+- **Reset page** on the Dashboard also switches Free-form off and restores the standard layout.
+- Ready for voice later: the app listens for the events `layout:minimise`, `layout:restore`, `layout:minimise-all`, `layout:restore-all`, `layout:nav-hide`, `layout:nav-show` and `layout:nav-toggle`.
+- Free-form needs room, so on screens narrower than 700px cards stack as usual. Other screens keep the normal Edit layout; free-form for them can follow once you are happy with the Dashboard.
+- New files: `css/float-layout.css`, `js/ui/float-layout.js`, `js/ui/nav-toggle.js`, `docs/FREEFORM.md` (99 cached now). Settings added: `layout.float`, `app.hideMenu`. No database change.
+
 ## 0.11.0 - Career
 - The Career screen is built, in five tabs: **Applications** (a detailed pipeline: Wishlist, Applied, Phone screen, Interview, Trial day / sea trial, Reference check, Offer, Accepted, plus Not this time and No reply, with a Move control on each card), **Contacts** (agents, captains, crew, recruiters, with "get in touch again" dates), **Certificates** (STCW, ENG1 and more, with expiry warnings and a one-tap superyacht starter list), **Documents** (notes about each version of your CV and cover letters, no files stored) and **Interview prep** (common questions with your own answers, a "practised" tick and a copy-paste mock interview prompt for Claude).
 - A **Coming up** card gathers follow-ups and expiring certificates. Wording is calm: "3 days ago", never "overdue".

@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 96 of 96)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 99 of 99)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,17 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7m. Free-form cards and hiding the menu (added in 0.12.0)
+- [ ] Dashboard, Edit layout, Free-form: cards stay where they were, now with grip, dash and corner buttons
+- [ ] Drag a card by the grip onto another: they overlap and the card you moved is in front. Drag the other one: it comes to the front
+- [ ] Drag a corner: the card gets bigger or smaller but keeps its shape (on a PC hold Shift to change the shape)
+- [ ] Tap the dash on two cards: they disappear and two icons appear in the dock. Tap an icon: that card returns. "Open all" returns the rest
+- [ ] Tap Done, reload the app: positions, sizes and minimised cards are all still there
+- [ ] Turn the menu off with the arrow on the menu: the content widens and the cards scale; the round menu button (bottom-left) brings it back. Reload: it stays as you left it
+- [ ] Edit layout, Reset page: the Dashboard returns to the standard grid
+- [ ] On a phone the Dashboard stacks as before (no sideways scrolling) and the menu can still be hidden
+- [ ] Settings, Backup: download a backup and restore it: your free-form layout comes back
 
 ## 7l. Career (added in 0.11.0)
 - [ ] Career opens with five tabs: Applications, Contacts, Certificates, Documents, Interview prep

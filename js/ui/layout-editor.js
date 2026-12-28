@@ -31,7 +31,7 @@ export function mountLayoutEditor({ view, router, settings, events }) {
   function hostsIn(root) {
     const found = [];
     for (const node of root.querySelectorAll('*')) {
-      if (tilesOf(node).length >= 2 && !node.closest(TILE)) found.push(node);
+      if (tilesOf(node).length >= 2 && !node.closest(TILE) && !node.closest('[data-float]')) found.push(node);
     }
     return found;
   }
@@ -360,6 +360,12 @@ export function mountLayoutEditor({ view, router, settings, events }) {
     events.emit('layout:reset', { route });
     router.refresh();   // redraw the screen so its own default order comes back
   }
+
+  /* The free-form (floating) mode owns its screen while it is on; when it switches, tidy up and redraw. */
+  events.on('layout:refresh', () => {
+    view.querySelectorAll('.layout-grid').forEach(release);
+    undecorate(); sweep();
+  });
 
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && editing && !dragging) setEditing(false); });
 
