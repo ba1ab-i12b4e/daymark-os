@@ -59,3 +59,9 @@ export function setEnabled(id, enabled) {
   emit(enabled ? 'module:enabled' : 'module:disabled', { id });
   return true;
 }
+
+/* Puts a list of module entries into the menu order chosen in Settings (unknown ones keep their place at the end). */
+export function inMenuOrder(list, order) {
+  const rank = (e) => { const i = (order || []).indexOf(e.meta.id); return i === -1 ? 9999 : i; };
+  return [...list].sort((a, b) => rank(a) - rank(b) || list.indexOf(a) - list.indexOf(b));
+}

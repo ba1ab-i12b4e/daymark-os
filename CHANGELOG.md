@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0 - Settings in six sub-categories
+- Settings is now six tabs: **About you**, **Appearance**, **Backup and restore**, **App and offline**, **Storage**, **Modules**, each with extra options. See `docs/SETTINGS.md`.
+- **About you:** a full personal profile in five cards (basics with age from your birthday, work and study, health and sleep, what matters to me) plus **My own details**: an **Add a detail** button with ideas for each group (passport expiry, certificates, emergency contact, what motivates me and more). Date details show a countdown.
+- **Sharing with AI:** choose Nothing, Name only or Selected details, with a live preview of exactly what a copied prompt would contain. Selected details never include your exact birthday, weight, height or full name. Prompts now include an "About me" section.
+- **Appearance:** new corner roundness, reduced animations, minimal effects (no blur or glow), 24-hour or am/pm clock, and an icons-only menu.
+- **Backup and restore:** export only chosen areas; spreadsheet (CSV) exports of Finance, Tasks and Habit check-ins.
+- **App and offline:** refresh the offline copy (without touching your data) and copy diagnostics (no personal data).
+- **Storage:** record counts per data area, ask the browser to protect your data, and erase chosen areas (type ERASE to confirm).
+- **Modules:** choose the screen Daymark opens on and reorder the menu.
+- New files: `css/settings.css`, `js/core/profile.js`, `js/core/data-tools.js` and five files in `js/modules/settings/` (90 cached now). No database change.
+
 ## 0.9.0 - Hide and resize cards
 - In **Edit layout** every card now has three more controls: an **eye** (hide or show the card), a **corner** you drag to resize it, and an **undo arrow** (appears once a card has a custom size) that puts it back to normal.
 - **Resizing:** drag the corner. Width snaps to a 12-column grid (from a quarter of the row to full width) and height is free, so cards can be wide, tall, narrow or short.

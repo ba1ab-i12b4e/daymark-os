@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 82 of 82)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 90 of 90)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,17 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7k. Settings sub-categories (added in 0.10.0)
+- [ ] Settings shows six tabs: About you, Appearance, Backup and restore, App and offline, Storage, Modules
+- [ ] About you: fill in your name, birthday (age appears), work situation, sleep goal. Reload: still there
+- [ ] Add a detail: pick a group, tap an idea chip (for example Passport expiry), enter a date: it is listed with a countdown. Edit and delete work
+- [ ] Sharing with AI: switch between Nothing, Name only and Selected details and watch the preview change. Copy a prompt from the Dashboard assistant: it includes "About me" only for the shared details
+- [ ] Appearance: corners, reduced animations, minimal effects, am/pm clock and icons-only menu all take effect at once; "Reset appearance" undoes them
+- [ ] Backup and restore: Download selected (untick some areas), and a Finance CSV opens in a spreadsheet
+- [ ] App and offline: Copy diagnostics works; Refresh the offline copy reloads and the file count is full again
+- [ ] Storage: counts are listed; Erase with a wrong word does nothing; with ERASE only the ticked area is emptied
+- [ ] Modules: move Habits up in the menu order; choose "Open on" Habits and reopen the app; Reset order
 
 ## 7j. Hide and resize (added in 0.9.0)
 - [ ] Edit layout: each card shows an eye (top), a grip (top right) and a corner arrow (bottom right)

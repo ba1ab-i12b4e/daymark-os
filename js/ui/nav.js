@@ -5,7 +5,7 @@
    ========================================================================== */
 
 import { el } from '../core/utils.js';
-import { getEnabled, get } from '../core/registry.js';
+import { getEnabled, get, inMenuOrder } from '../core/registry.js';
 import { on } from '../core/events.js';
 import * as db from '../core/db.js';
 import * as settings from '../core/settings.js';
@@ -18,7 +18,7 @@ export function mountNav(list, footer) {
   let currentId = null;
 
   function draw() {
-    list.replaceChildren(...getEnabled().map(({ meta }) =>
+    list.replaceChildren(...inMenuOrder(getEnabled(), settings.get('modules.order')).map(({ meta }) =>
       el('li', {},
         el('a', {
           class: 'nav__item',
@@ -56,5 +56,5 @@ export function mountNav(list, footer) {
   on('registry:changed', () => { draw(); drawFooter(); });
   on('route:changed', ({ id }) => { currentId = id; draw(); });
   on('xp:changed', drawFooter);
-  on('settings:changed', ({ path }) => { if (/^progress\./.test(path)) drawFooter(); });
+  on('settings:changed', ({ path }) => { if (/^progress\./.test(path)) drawFooter(); if (path === 'modules.order') draw(); });
 }

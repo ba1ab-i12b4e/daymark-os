@@ -75,6 +75,13 @@ export function apply() {
   root.setAttribute('data-font', settings.get('appearance.font'));
   root.setAttribute('data-cards', settings.get('appearance.cards'));
   root.style.setProperty('--density', String(settings.get('appearance.density')));
+  const k = { sharp: 0.35, normal: 1, round: 1.5 }[settings.get('appearance.radius')] || 1;
+  root.style.setProperty('--radius-sm', `${Math.round(8 * k)}px`);
+  root.style.setProperty('--radius-md', `${Math.round(14 * k)}px`);
+  root.style.setProperty('--radius-lg', `${Math.round(20 * k)}px`);
+  root.setAttribute('data-motion', settings.get('appearance.motion'));
+  root.setAttribute('data-effects', settings.get('appearance.effects'));
+  root.setAttribute('data-nav', settings.get('appearance.sidebar'));
 
   // Colour of the browser bar on phones and iPad.
   const meta = document.querySelector('meta[name="theme-color"]');

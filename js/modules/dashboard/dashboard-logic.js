@@ -33,7 +33,12 @@ export function arrangeWidgets(order, hidden) {
 
 export const greeting = (hour) => (hour < 5 ? 'Still up' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening');
 export const greetingFor = (hour, name) => (name && name.trim() ? `${greeting(hour)}, ${name.trim()}` : greeting(hour));
-export const clockText = (d) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+export const clockText = (d, h24 = true) => {
+  const m = String(d.getMinutes()).padStart(2, '0');
+  if (h24) return `${String(d.getHours()).padStart(2, '0')}:${m}`;
+  const h = d.getHours() % 12 || 12;
+  return `${h}:${m} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+};
 
 const LINES = [
   'Small steps, taken daily, move a ship across an ocean.',

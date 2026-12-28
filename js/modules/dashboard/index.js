@@ -14,6 +14,7 @@ import * as pwa from '../../core/pwa.js';
 import { levelInfo, totalXp, localDate, monthTotals, runway } from '../../core/insights.js';
 import { toast } from '../../ui/toast.js';
 import { formatZarReal as formatZar } from '../../core/money.js';
+import { aboutLines } from '../../core/profile.js';
 import { icon } from '../../ui/icons.js';
 import {
   WIDGETS, arrangeWidgets, greetingFor, clockText, dailyLine, habitsForToday, tasksForToday, upcomingTasks, lifeProgress, activeGoals, xpPerDay, todayXp, weekXp, focusLine,
@@ -61,7 +62,8 @@ export default {
         tasksDoneToday: tasks.filter((t) => t.doneAt && localDate(t.doneAt) === today).length,
         name: ctx.settings.get('profile.name'), style: ctx.settings.get('appearance.style'), theme: ctx.settings.get('appearance.theme'),
         promptData: {
-          name: ctx.settings.get('profile.name'),
+          name: ctx.settings.get('profile.shareWithAi') === 'none' ? '' : ctx.settings.get('profile.name'),
+          about: aboutLines(ctx.settings.get('profile'), ctx.settings.get('profile.shareWithAi'), today).filter((l) => !l.startsWith('Name: ')),
           dateText: new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
           level: lvl.level, rank: lvl.rank, xp: lvl.total,
           tasks: upcomingTasks(tasks, today, 8).list.map((t) => ({ title: t.title, due: t.due })),
@@ -103,7 +105,7 @@ export default {
             el('p', { class: 'dash-line', text: dailyLine(d.today) })),
           el('div', { class: 'dash-head__meta' },
             el('span', { class: 'dash-chip' }, icon('calendar', 16), el('span', { text: now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) })),
-            el('span', { class: 'dash-chip' }, icon('clock', 16), el('span', { class: 'dash-clock', text: clockText(now) })),
+            el('span', { class: 'dash-chip' }, icon('clock', 16), el('span', { class: 'dash-clock', text: clockText(now, ctx.settings.get('appearance.clock24')) })),
             el('span', { class: `dash-chip dash-chip--${d.online ? 'ok' : 'warn'}` }, el('span', { class: 'dot dot--live', 'aria-hidden': 'true' }), el('span', { text: d.online ? 'Online' : 'Offline' })),
             el('button', { type: 'button', class: 'btn btn--sm', 'aria-pressed': String(editing), onclick: handlers.onLayout }, editing ? 'Done' : 'Customise'))),
         el('p', { class: 'dash-focus', text: focusLine({ pledgesWaiting: d.enabled.progression ? d.waiting : 0, tasks: d.enabled.goals ? d.tasks : { list: [] }, habits: d.enabled.habits ? d.habits : [], hasHabits: d.hasHabits, hasTasks: d.hasTasks }) }));
@@ -162,7 +164,7 @@ export default {
       if (!alive) return;
       drawHead(data); drawGrid();
     }
-    const tickClock = () => { const c = head.querySelector('.dash-clock'); if (c) c.textContent = clockText(new Date()); };
+    const tickClock = () => { const c = head.querySelector('.dash-clock'); if (c) c.textContent = clockText(new Date(), ctx.settings.get('appearance.clock24')); };
     clock = setInterval(tickClock, 20000);
     const soon = () => { clearTimeout(timer); timer = setTimeout(refresh, 200); };
 
@@ -171,7 +173,7 @@ export default {
     await refresh();
 
     const watch = (name) => ctx.events.on(name, soon);
-    const stops = [...REFRESH_EVENTS.map(watch), ctx.events.on('settings:changed', ({ path }) => { if (/^(dashboard|progress|profile|appearance|privacy)\./.test(path)) soon(); })];
+    const stops = [...REFRESH_EVENTS.map(watch), ctx.events.on('settings:changed', ({ path }) => { if (/^(dashboard|progress|profile|appearance|privacy|app)\./.test(path)) soon(); })];
     this._stop = () => { alive = false; clearTimeout(timer); clearInterval(clock); stops.forEach((s) => typeof s === 'function' && s()); };
   },
 

@@ -1,187 +1,52 @@
-/* Settings module. Appearance (live and saved), backup and restore, module switches, storage status. */
+/* ==========================================================================
+   settings/index.js: the Settings screen.
+   Six sub-categories (tabs). Each tab is built in its own file:
+     About you -> about-you.js        Appearance -> appearance.js
+     Backup and restore -> backup-card.js + data-cards.js (exportCard)
+     App and offline -> app-card.js + data-cards.js (appToolsCard)
+     Storage -> data-cards.js          Modules -> modules-cards.js
+   To add a tab, add one entry to TABS.
+   ========================================================================== */
 
 import { el } from '../../core/utils.js';
-import { DEFAULT_SETTINGS } from '../../core/config.js';
-import { ACCENT_PRESETS } from '../../core/theme.js';
 import { pageWrap, pageHeader } from '../../ui/page.js';
 import { backupCard } from './backup-card.js';
 import { appCard } from './app-card.js';
+import { aboutYouTab } from './about-you.js';
+import { appearanceTab } from './appearance.js';
+import { modulesTab } from './modules-cards.js';
+import { exportCard, storedCard, eraseCard, appToolsCard, storageStatusCard } from './data-cards.js';
 
-function formatBytes(n) {
-  if (n === null || n === undefined) return 'unknown';
-  if (n < 1024 * 1024) return `${Math.max(1, Math.round(n / 1024))} KB`;
-  if (n < 1024 * 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(1)} MB`;
-  return `${(n / (1024 * 1024 * 1024)).toFixed(1)} GB`;
-}
+const TABS = [
+  { id: 'about',      label: 'About you',          build: aboutYouTab },
+  { id: 'appearance', label: 'Appearance',         build: appearanceTab },
+  { id: 'backup',     label: 'Backup and restore', build: (ctx) => [backupCard(ctx), exportCard(ctx)] },
+  { id: 'app',        label: 'App and offline',    build: (ctx) => [appCard(ctx), appToolsCard(ctx)] },
+  { id: 'storage',    label: 'Storage',            build: (ctx) => [storageStatusCard(ctx), storedCard(ctx), eraseCard(ctx)] },
+  { id: 'modules',    label: 'Modules',            build: modulesTab },
+];
 
-let stopListening = null;   // lets us stop listening when you leave this screen
+let current = 'about';   // remembered while the app is open
 
 export default {
   render(container, ctx) {
-    const { settings } = ctx;
+    const panel = el('div', { class: 'grid settings-panel', role: 'tabpanel' });
+    const tabs = el('div', { class: 'seg settings-tabs', role: 'tablist', 'aria-label': 'Settings sections' },
+      TABS.map((t) => el('button', { type: 'button', role: 'tab', class: 'seg__btn', dataset: { tab: t.id }, onclick: () => show(t.id) }, t.label)));
 
-    /* ---------------- Appearance ---------------- */
-    const appearanceBody = el('div', { class: 'stack' });
-
-    /* A row of buttons where exactly one is selected. */
-    function choice(label, path, options) {
-      const current = settings.get(path);
-      return el('div', { class: 'field' },
-        el('span', { class: 'field__label', text: label }),
-        el('div', { class: 'row' }, ...options.map((o) =>
-          el('button', {
-            class: 'btn btn--sm' + (o.value === current ? ' btn--primary' : ''),
-            'aria-pressed': String(o.value === current),
-            text: o.label,
-            onclick: () => settings.set(path, o.value),
-          }))));
+    function show(id) {
+      current = TABS.some((t) => t.id === id) ? id : 'about';
+      tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === current)));
+      let cards;
+      try { cards = TABS.find((t) => t.id === current).build(ctx); }
+      catch (err) { console.error('[settings] tab failed', err); cards = [el('section', { class: 'card' }, el('p', { text: `This section hit a problem: ${err.message}` }))]; }
+      panel.replaceChildren(...[].concat(cards));
     }
-
-    function accentField() {
-      const current = settings.get('appearance.accent');
-      const isCustom = /^#/.test(current);
-      const swatches = Object.entries(ACCENT_PRESETS).map(([name, colour]) =>
-        el('button', {
-          class: 'swatch',
-          style: `--swatch: ${colour}`,
-          'aria-label': name,
-          'aria-pressed': String(current === name),
-          onclick: () => settings.set('appearance.accent', name),
-        }));
-      const picker = el('input', {
-        type: 'color',
-        class: 'swatch',
-        style: `--swatch: ${isCustom ? current : 'conic-gradient(#f0647d, #f5b94a, #3ecf8e, #5b8def, #9b7bff, #f0647d)'}`,
-        'aria-label': 'Custom colour',
-        'aria-pressed': String(isCustom),
-        value: isCustom ? current : '#5b8def',
-        onchange: (e) => settings.set('appearance.accent', e.target.value.toLowerCase()),
-      });
-      return el('div', { class: 'field' },
-        el('span', { class: 'field__label', text: 'Accent colour' }),
-        el('div', { class: 'row' }, ...swatches, picker),
-        el('span', { class: 'faint', text: 'The last circle lets you pick any colour.' }));
-    }
-
-    function drawAppearance() {
-      appearanceBody.replaceChildren(
-        choice('Style', 'appearance.style', [
-          { value: 'glass', label: 'Glass' }, { value: 'hud', label: 'HUD' }, { value: 'classic', label: 'Classic' }]),
-        choice('Theme', 'appearance.theme', [
-          { value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }]),
-        accentField(),
-        choice('Text size', 'appearance.fontScale', [
-          { value: 0.9, label: 'Small' }, { value: 1, label: 'Normal' },
-          { value: 1.15, label: 'Large' }, { value: 1.3, label: 'Extra large' }]),
-        choice('Font style', 'appearance.font', [
-          { value: 'system', label: 'System' }, { value: 'serif', label: 'Serif' },
-          { value: 'mono', label: 'Monospace' }]),
-        choice('Card style (Classic only)', 'appearance.cards', [
-          { value: 'raised', label: 'Raised' }, { value: 'flat', label: 'Flat' },
-          { value: 'outline', label: 'Outline' }]),
-        choice('Spacing', 'appearance.density', [
-          { value: 1, label: 'Comfortable' }, { value: 0.8, label: 'Compact' }]),
-        el('div', { class: 'row' },
-          el('button', {
-            class: 'btn btn--sm',
-            text: 'Reset appearance',
-            onclick: async () => {
-              for (const [key, value] of Object.entries(DEFAULT_SETTINGS.appearance)) {
-                await settings.set(`appearance.${key}`, value);
-              }
-            },
-          })));
-    }
-    drawAppearance();
-
-    if (stopListening) stopListening();
-    stopListening = ctx.events.on('settings:changed', ({ path }) => {
-      if (path.startsWith('appearance.')) drawAppearance();
-    });
-
-    /* ---------------- Module switches ---------------- */
-    const list = el('div', { class: 'stack' });
-
-    function control(entry) {
-      if (entry.status === 'failed') return el('span', { class: 'badge badge--danger', text: 'Failed' });
-      if (entry.meta.required) return el('span', { class: 'badge', text: 'Always on' });
-      return el('button', {
-        class: 'btn btn--sm' + (entry.enabled ? ' btn--primary' : ''),
-        'aria-pressed': String(entry.enabled),
-        text: entry.enabled ? 'On' : 'Off',
-        onclick: () => { ctx.registry.setEnabled(entry.meta.id, !entry.enabled); drawModules(); },
-      });
-    }
-
-    function drawModules() {
-      list.replaceChildren(...ctx.registry.getAll().map((entry) =>
-        el('div', { class: 'row row--between' },
-          el('div', {},
-            el('strong', { text: entry.meta.name }),
-            el('p', { class: 'muted', text: entry.meta.description })),
-          control(entry))));
-    }
-    drawModules();
-
-    /* ---------------- Storage status ---------------- */
-    const storageBody = el('div', { class: 'stack' }, el('p', { class: 'muted', text: 'Checking…' }));
-
-    async function drawStorage() {
-      const info = await ctx.db.info();
-      const saving = settings.status();
-      const row = (label, value, badge) => el('div', { class: 'row row--between' },
-        el('span', { text: label }),
-        badge || el('span', { class: 'muted', text: value }));
-
-      const rows = [];
-      if (info.ok) {
-        rows.push(row('Database', '', el('span', { class: 'badge badge--success', text: 'Working' })));
-        rows.push(row('Database version', String(info.version)));
-        rows.push(row('Data stores', String(info.stores.length)));
-        rows.push(row('Space used', formatBytes(info.usage)));
-        rows.push(row('Protected from clean-up', '',
-          info.persisted === true
-            ? el('span', { class: 'badge badge--success', text: 'Yes' })
-            : el('span', { class: 'badge badge--warning', text: info.persisted === false ? 'Not yet' : 'Unknown' })));
-      } else {
-        rows.push(row('Database', '', el('span', { class: 'badge badge--danger', text: 'Unavailable' })));
-        rows.push(el('p', { text: info.error }));
-      }
-      if (!saving.saving) {
-        rows.push(el('p', { class: 'muted', text: `Changes cannot be saved right now: ${saving.error}` }));
-      }
-      if (info.ok && info.persisted !== true) {
-        rows.push(el('p', { class: 'faint', text: 'Tip: after installing Daymark to your Home Screen, the browser is far less likely to clear your data. Backups (coming soon) are the real safety net.' }));
-      }
-      storageBody.replaceChildren(...rows);
-    }
-    drawStorage();
 
     container.replaceChildren(pageWrap(
       pageHeader('Settings', 'Make Daymark look and behave the way you like.'),
-      el('div', { class: 'grid' },
-        el('section', { class: 'card' },
-          el('h2', { class: 'card__title', text: 'About you' }),
-          el('label', { class: 'field' },
-            el('span', { class: 'field__label', text: 'Your name' }),
-            el('input', { class: 'input', type: 'text', maxlength: 30, autocomplete: 'given-name', value: settings.get('profile.name'), placeholder: 'Used in the greeting',
-              onchange: (e) => settings.set('profile.name', e.target.value.trim()) })),
-          el('p', { class: 'faint', text: 'Stays on this device. Also added to AI prompts you copy, so remove it there if you prefer.' })),
-        el('section', { class: 'card span-2' },
-          el('h2', { class: 'card__title', text: 'Appearance' }),
-          appearanceBody,
-          el('p', { class: 'faint', text: 'Changes apply instantly and are saved on this device.' })),
-        backupCard(ctx),
-        appCard(ctx),
-        el('section', { class: 'card' },
-          el('h2', { class: 'card__title', text: 'Modules' }),
-          list),
-        el('section', { class: 'card' },
-          el('h2', { class: 'card__title', text: 'Storage' }),
-          storageBody))));
+      tabs, panel));
+    show(current);
   },
-
-  destroy() {
-    if (stopListening) { stopListening(); stopListening = null; }
-  },
+  destroy() { /* cards stop listening by themselves when they leave the screen */ },
 };

@@ -16,6 +16,7 @@
 import * as db from './db.js';
 import { DEFAULT_SETTINGS } from './config.js';
 import { emit } from './events.js';
+import { validDetails, isRealDate, STATUS_OPTIONS } from './profile.js';
 
 const STORE = 'settings';
 const RECORD_KEY = 'user';
@@ -32,6 +33,24 @@ const RULES = {
   'layout.orders':        (v) => v.length <= 300 && v.every((e) => e && typeof e.host === 'string' && Array.isArray(e.keys) && e.keys.every((k) => typeof k === 'string') && (e.tiles === undefined || (e.tiles && typeof e.tiles === 'object' && Object.values(e.tiles).every((t) => t && typeof t === 'object' && (t.s === undefined || (t.s >= 1 && t.s <= 12)) && (t.h === undefined || (t.h >= 40 && t.h <= 3000)) && (t.x === undefined || typeof t.x === 'boolean'))))),
   'progress.financeWeekXp': intBetween(0, 500),
   'profile.name':         (v) => typeof v === 'string' && v.length <= 30,
+  'profile.fullName':     text(60), 'profile.pronouns': text(30), 'profile.city': text(60), 'profile.country': text(60), 'profile.languages': text(120),
+  'profile.role': text(80), 'profile.targetCareer': text(80), 'profile.availability': text(80),
+  'profile.qualifications': text(600), 'profile.about': text(600), 'profile.strengths': text(600), 'profile.struggles': text(600),
+  'profile.birthday':     (v) => v === '' || (isRealDate(v) && v >= '1900-01-01' && v <= new Date().toISOString().slice(0, 10)),
+  'profile.status':       (v) => STATUS_OPTIONS.some((o) => o.value === v),
+  'profile.heightCm':     (v) => v === 0 || (v >= 50 && v <= 260),
+  'profile.weightKg':     (v) => v === 0 || (v >= 20 && v <= 400),
+  'profile.sleepGoal':    (v) => v === 0 || (v >= 3 && v <= 14),
+  'profile.wakeTime':     (v) => v === '' || /^([01]\d|2[0-3]):[0-5]\d$/.test(v),
+  'profile.bedTime':      (v) => v === '' || /^([01]\d|2[0-3]):[0-5]\d$/.test(v),
+  'profile.shareWithAi':  (v) => ['none', 'name', 'selected'].includes(v),
+  'profile.details':      validDetails,
+  'app.startModule':      (v) => typeof v === 'string' && /^[a-z0-9-]{1,30}$/.test(v),
+  'modules.order':        (v) => Array.isArray(v) && v.every((x) => typeof x === 'string'),
+  'appearance.radius':    (v) => ['sharp', 'normal', 'round'].includes(v),
+  'appearance.motion':    (v) => ['full', 'reduced'].includes(v),
+  'appearance.effects':   (v) => ['full', 'minimal'].includes(v),
+  'appearance.sidebar':   (v) => ['full', 'compact'].includes(v),
   'dashboard.hidden':     (v) => Array.isArray(v) && v.every((x) => typeof x === 'string'),
   'dashboard.order':      (v) => Array.isArray(v) && v.every((x) => typeof x === 'string'),
   'appearance.accent':    (v) => ['blue', 'cyan', 'teal', 'green', 'amber', 'rose', 'purple'].includes(v) || /^#[0-9a-fA-F]{6}$/.test(v),
@@ -60,6 +79,7 @@ let data = clone(DEFAULT_SETTINGS);
 let saveError = null;        // set when the last load or save failed
 let queue = Promise.resolve();   // saves happen one after another, in order
 
+function text(max) { return (v) => typeof v === 'string' && v.length <= max; }
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
 function isPlainObject(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
 

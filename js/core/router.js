@@ -9,6 +9,7 @@ import { APP } from './config.js';
 import { on, emit } from './events.js';
 import { get } from './registry.js';
 import { el } from './utils.js';
+import * as settings from './settings.js';
 
 let view = null;       // the element screens are drawn into
 let context = null;    // shared info handed to every module
@@ -20,9 +21,16 @@ export function start(container, ctx) {
   window.addEventListener('hashchange', resolve);
   on('registry:changed', () => {
     // If the screen you are on was just switched off, go home.
-    if (current && !current.enabled) navigate(APP.defaultRoute);
+    if (current && !current.enabled) navigate(homeRoute());
   });
   resolve();
+}
+
+/* The screen Daymark opens on: the one chosen in Settings, if it is switched on. */
+export function homeRoute() {
+  const chosen = settings.get('app.startModule');
+  const entry = chosen && get(chosen);
+  return entry && entry.enabled ? chosen : APP.defaultRoute;
 }
 
 export function navigate(id) {
@@ -38,7 +46,7 @@ export function currentId() {
 
 function idFromHash() {
   const id = window.location.hash.replace(/^#\/?/, '').split('/')[0];
-  return id || APP.defaultRoute;
+  return id || homeRoute();
 }
 
 function resolve() {
@@ -47,7 +55,8 @@ function resolve() {
 
   // Unknown or switched-off address: go to the default screen.
   if (!entry || !entry.enabled) {
-    if (id !== APP.defaultRoute) { navigate(APP.defaultRoute); return; }
+    const home = homeRoute();
+    if (id !== home) { navigate(home); return; }
     if (!entry) { showMessage('Start screen not found', `No module called "${id}" is installed.`); return; }
   }
 

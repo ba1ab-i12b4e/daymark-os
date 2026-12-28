@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.9.0',
+  version: '0.10.0',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -43,6 +43,7 @@ export const MODULES = [
 export const DEFAULT_SETTINGS = {
   modules: {
     disabled: [],            // ids of modules the user switched off
+    order: [],               // menu order (empty = default)
   },
   appearance: {              // applied in the customisation stage
     style: 'glass',          // 'glass' (frosted, default) | 'hud' (futuristic) | 'classic' (flat panels)
@@ -52,6 +53,11 @@ export const DEFAULT_SETTINGS = {
     font: 'system',          // 'system' | 'serif' | 'mono'
     cards: 'raised',         // 'raised' | 'flat' | 'outline'
     density: 1,              // 1 comfortable | 0.8 compact
+    radius: 'normal',        // corner roundness: 'sharp' | 'normal' | 'round'
+    motion: 'full',          // 'full' | 'reduced' (switches animations off)
+    effects: 'full',         // 'full' | 'minimal' (no blur or glow: lighter on battery)
+    clock24: true,           // 24-hour clock (false = am/pm)
+    sidebar: 'full',         // 'full' | 'compact' (icons only, wide screens)
   },
   layout: {                  // saved card order per screen (see ui/layout-editor.js): [{ host, keys }]
     orders: [],
@@ -64,8 +70,16 @@ export const DEFAULT_SETTINGS = {
     showGoals: true,           // show the long-term goals card on the Finance overview
     categories: ['Food', 'Transport', 'Data and airtime', 'Rent', 'Bills', 'Health', 'Fun', 'Other'],
   },
-  profile: {                 // about you (shown in the greeting and in AI prompts)
-    name: '',
+  profile: {                 // about you (see core/profile.js). Stays on this device; shared with AI prompts only as chosen
+    name: '', fullName: '', birthday: '', pronouns: '', city: '', country: '', languages: '',
+    status: '', role: '', targetCareer: '', qualifications: '', availability: '',
+    heightCm: 0, weightKg: 0, sleepGoal: 0, wakeTime: '', bedTime: '',
+    about: '', strengths: '', struggles: '',
+    shareWithAi: 'name',     // 'none' | 'name' | 'selected'
+    details: [],             // your own details: [{ id, group, label, value, type, ai }]
+  },
+  app: {
+    startModule: 'dashboard', // the screen Daymark opens on
   },
   dashboard: {               // Dashboard widgets: ids hidden, and the order (empty = default)
     hidden: [],
