@@ -85,6 +85,14 @@ export const migrations = [
       createStore(db, 'projects', { keyPath: 'id' });
     },
   },
+  {
+    version: 8,
+    description: 'Add the assistant notes store',
+    up(db) {
+      // assistnotes: replies from Claude that you chose to keep
+      createStore(db, 'assistnotes', { keyPath: 'id' });
+    },
+  },
 ];
 
 export const LATEST_VERSION = migrations[migrations.length - 1].version;

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.0 - Assistant
+- The **Assistant** screen is built. It is a prompt companion: Daymark writes a prompt from your own data, you copy it, paste it into Claude, and keep the answer. Nothing is sent anywhere and no paid service is used.
+- Three prompts: **Plan my day or week**, **Weekly review**, and **Job search and interview help** (next steps, interview practice, or follow-up messages; you can leave real company and contact names out).
+- Prompts follow what you chose in Settings, About you (nothing, name only, or marked details). A **preview** shows exactly what will be copied. With Hide names on, the preview stays hidden until you ask for it.
+- **Saved replies:** paste Claude's reply, give it a title and a type, and find it again later. **Make tasks** turns the bullet or numbered lines of a reply into tasks in Goals & Tasks (you tick which ones). Saved replies are included in backups.
+- Storage: database version **8** adds the `assistnotes` store. Existing data is untouched. Settings, Storage has a new "Assistant (saved replies)" area.
+- The shared "what is on my plate" calculations moved to `js/core/day-insights.js`, so the Dashboard and the Assistant always agree. The Dashboard works as before.
+- New files: four in `js/modules/claude/`, `css/assistant.css`, `js/core/day-insights.js` (109 cached now) and `docs/ASSISTANT.md`.
+
 ## 0.13.0 - Projects
 - The Projects screen is built: **project → milestones → tasks**. Each project has a name, category (type your own, or pick Speck / Creative / Technical / Other), status (Idea, Active, Paused, Finished), priority, optional deadline and notes, and a progress bar.
 - Progress counts steps: every milestone plus every task with no milestone. A milestone with tasks completes by itself; one without is ticked by hand. Overdue dates are never shown as failure.

@@ -14,6 +14,7 @@ export const AREAS = [
   { id: 'habits',   label: 'Habits and check-ins',         stores: ['habits', 'checkins'] },
   { id: 'goals',    label: 'Goals, milestones and tasks (project ones too)',  stores: ['goals', 'milestones', 'tasks'] },
   { id: 'projects', label: 'Projects (the project list)',  stores: ['projects'] },
+  { id: 'assistant', label: 'Assistant (saved replies)', stores: ['assistnotes'] },
   { id: 'progress', label: 'XP, pledges and achievements', stores: ['xp', 'pledges', 'achievements'] },
   { id: 'career',   label: 'Career (applications, contacts, certificates, notes)', stores: ['applications', 'contacts', 'skills', 'careerdocs', 'interviewqs'] },
   { id: 'finance',  label: 'Finance (entries, budgets, savings goals)', stores: ['transactions', 'budgets', 'savingsgoals'] },

@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 103 of 103)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 109 of 109)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,19 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7o. Assistant (added in 0.14.0)
+- [ ] Assistant shows three prompts and two tabs: Prompts, Saved replies
+- [ ] Tap Weekly review: a preview of the prompt appears. Tap again to close it
+- [ ] Plan my day or week: switch between Today and This week and the preview changes
+- [ ] Job search and interview help: switch the focus; untick real names and company names become "Company 1"
+- [ ] Settings, About you: set sharing to "nothing"; your name disappears from the preview
+- [ ] Copy prompt, then paste it somewhere (Notes): the text matches the preview
+- [ ] Save Claude's reply: paste a short list ("- Call agent"), save; it appears under Saved replies
+- [ ] Make tasks: the lines are listed; add them and see them in Goals & Tasks
+- [ ] Hide names hides saved reply titles and bodies
+- [ ] Backup, then restore: saved replies come back
+- [ ] Switch Career off: the Job search prompt is greyed out
 
 ## 7n. Projects (added in 0.13.0)
 - [ ] Projects opens with tabs Active, Ideas, Paused, Finished and a count on each
