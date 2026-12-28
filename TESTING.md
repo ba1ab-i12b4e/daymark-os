@@ -85,6 +85,24 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
 
+## 7q. Hidden cards and the menu button (added in 0.16.0)
+- [ ] Free-form on: tap the dash on a card. It spins into the bottom-left and disappears, no icon left
+- [ ] Edit layout bar shows "Bring back hidden cards (1)". Tap it: the card pops back where it was
+- [ ] Settings → Appearance → Hidden cards → Icons in a dock: hidden cards now appear as icons; tap one to bring it back
+- [ ] The round menu button at the top of the sidebar matches the theme; tap it and the menu hides; tap the button at bottom-left to show it again
+- [ ] On a phone-size window the button sits just above the tab bar and also works
+- [ ] Cards can be dropped anywhere, even on top of each other
+
+## 7p. Free-form on every screen (added in 0.15.0)
+- [ ] On Finance, Career, Projects, Progress and Assistant: Edit layout shows a Free-form button
+- [ ] Tap it: nothing jumps, cards stay where they were
+- [ ] Drag a card by its grip over another one; the card you touched comes to the front
+- [ ] Drag the corner: the card resizes and keeps its shape
+- [ ] Tap the dash: the card becomes an icon in the dock; tap the icon to bring it back
+- [ ] Press Done, close and reopen the app: positions are kept
+- [ ] Reset page returns that screen to normal; other screens keep theirs
+- [ ] Switch tabs on Finance and come back: the cards are where you left them
+
 ## 7o. Assistant (added in 0.14.0)
 - [ ] Assistant shows three prompts and two tabs: Prompts, Saved replies
 - [ ] Tap Weekly review: a preview of the prompt appears. Tap again to close it

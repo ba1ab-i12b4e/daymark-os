@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.16.0 - Hidden cards vanish, and a themed menu button
+- **Hiding a card now sucks it away.** In Free-form, the dash button on a card (now called Hide) spins it into the bottom-left corner and it is gone. It leaves no icon behind. It stays out of sight until you call it back: tap **Bring back hidden cards** in the Edit layout bar, and the card pops out again. (Voice commands will use the same events later: `layout:minimise`, `layout:restore`, `layout:minimise-all`, `layout:restore-all`.)
+- Prefer little icons? Settings → Appearance → **Hidden cards** → "Icons in a dock".
+- The effect is skipped if Animations is Reduced or your device asks for less motion.
+- **Menu hide button:** restyled to follow the theme and accent (glass pill, accent glow, bigger on touch). It sits at the top of the sidebar on wide screens and above the tab bar on phones.
+- Free-form for Finance, Career, Projects, Progress and Assistant (from 0.15.0) is included.
+- Both features depend on `css/float-layout.css`. If cards or the menu button look plain and grey, that file is missing from the site.
+- Storage: new setting `layout.dock`. No database change.
+
+## 0.15.0 - Free-form on every screen
+- **Free-form now works on Finance, Career, Projects, Progress and the Assistant** (and on Habits and Goals when they have two or more cards), not just the Dashboard. Open **Edit layout**, then tap **Free-form**. Drag by the grip, overlap cards, resize from the corner (the shape is kept), and minimise a card to an icon in the dock.
+- Switching it on changes nothing at first: cards start exactly where they were. Each screen remembers its own positions. **Reset page** puts a screen back to normal.
+- The Free-form button only shows on screens that have cards to float. Under 700px wide, cards stack as before.
+- Cards are remembered by their heading, so a card keeps its place when you switch tabs or the screen redraws.
+- No new files, no storage change. Positions use the existing `layout.float` setting.
+
 ## 0.14.0 - Assistant
 - The **Assistant** screen is built. It is a prompt companion: Daymark writes a prompt from your own data, you copy it, paste it into Claude, and keep the answer. Nothing is sent anywhere and no paid service is used.
 - Three prompts: **Plan my day or week**, **Weekly review**, and **Job search and interview help** (next steps, interview practice, or follow-up messages; you can leave real company and contact names out).
