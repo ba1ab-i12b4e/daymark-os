@@ -23,7 +23,7 @@ Each module is built in one or two small stages, tested, then uploaded before th
 | 3 | **Progress (XP and levels)** (done, 0.4.0) | Listens to events from Habits, which proves modules cooperating without importing each other |
 | 4 | **Dashboard** (done, 0.5.0) | Needs real data from the modules above before its widgets mean anything |
 | 5 | **Finance (ZAR)** (done, 0.7.0) | Savings, income, expenses, budgets. Works with irregular income |
-| 6 | **Career** | Job applications, CV and cover-letter notes, interview preparation, contacts and follow-ups |
+| 6 | **Career** (done, 0.11.0) | Job applications, CV and cover-letter notes, interview preparation, contacts and follow-ups |
 | 7 | **Projects** | Projects, tasks, milestones, notes (including Speck) |
 | 8 | **Assistant** | Prompt companion that builds Claude prompts from the data above, so it comes last |
 

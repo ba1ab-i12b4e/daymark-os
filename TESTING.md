@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 80 of 80)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 96 of 96)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,46 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7l. Career (added in 0.11.0)
+- [ ] Career opens with five tabs: Applications, Contacts, Certificates, Documents, Interview prep
+- [ ] New application: add one with only a company name. Add one with a role, stage, follow-up date and link. An empty company shows a friendly message
+- [ ] Use the stage selector on a card: it jumps to the new stage group. Applied date is filled in when you leave Wishlist
+- [ ] Add a contact with a "get in touch again" date for tomorrow: it appears in **Coming up** on Applications and Contacts
+- [ ] Certificates: tap "Add suggested superyacht items" (once only), set an expiry within 90 days on one: it shows "Expires in N days" and appears in Coming up
+- [ ] Documents: add a CV note; Interview prep: add the common questions, tick one (the count changes) and copy the mock interview prompt (paste it somewhere to check)
+- [ ] Hide names masks companies, contacts and document names; Show names restores
+- [ ] Dashboard shows a Career widget; switch Career off in Settings → Modules and the widget disappears
+- [ ] Backup, then restore: your Career data comes back. Settings → Storage lists the five new stores
+- [ ] Delete a contact that is linked to an application: the application stays
+
+## 7k. Settings sub-categories (added in 0.10.0)
+- [ ] Settings shows six tabs: About you, Appearance, Backup and restore, App and offline, Storage, Modules
+- [ ] About you: fill in your name, birthday (age appears), work situation, sleep goal. Reload: still there
+- [ ] Add a detail: pick a group, tap an idea chip (for example Passport expiry), enter a date: it is listed with a countdown. Edit and delete work
+- [ ] Sharing with AI: switch between Nothing, Name only and Selected details and watch the preview change. Copy a prompt from the Dashboard assistant: it includes "About me" only for the shared details
+- [ ] Appearance: corners, reduced animations, minimal effects, am/pm clock and icons-only menu all take effect at once; "Reset appearance" undoes them
+- [ ] Backup and restore: Download selected (untick some areas), and a Finance CSV opens in a spreadsheet
+- [ ] App and offline: Copy diagnostics works; Refresh the offline copy reloads and the file count is full again
+- [ ] Storage: counts are listed; Erase with a wrong word does nothing; with ERASE only the ticked area is emptied
+- [ ] Modules: move Habits up in the menu order; choose "Open on" Habits and reopen the app; Reset order
+
+## 7j. Hide and resize (added in 0.9.0)
+- [ ] Edit layout: each card shows an eye (top), a grip (top right) and a corner arrow (bottom right)
+- [ ] Tap the eye: the card fades to a ghost labelled Hidden. Tap Done: it disappears. Reopen the app: still hidden
+- [ ] Edit layout again: tap the eye on the ghost to bring it back
+- [ ] Drag a card's corner: it gets narrower or wider and taller or shorter. The undo arrow appears; tapping it restores the normal size
+- [ ] Reset page brings back every hidden card and normal sizes
+- [ ] A screen you never edited looks the same as before
+
+## 7i. Edit layout (added in 0.8.0)
+- [ ] Every screen has an Edit layout button (bottom right; above the tab bar on a phone)
+- [ ] Tap it: cards wiggle and show a round grip; the bar says "Drag the grips to move cards"
+- [ ] Drag a grip with your finger: the card follows you and the others slide aside. Near the screen edge it scrolls
+- [ ] Press Done, close the app, reopen it: the new order is still there
+- [ ] Edit layout again on the same screen, Reset page: default order returns
+- [ ] Dashboard: moving a card also changes the order in Customise
+- [ ] Buttons inside cards do nothing while editing; they work again after Done
 
 ## 7h. Financial goals and privacy (0.7.1, joined in 0.7.2)
 - [ ] Overview: a track with marks 1y, 3y, 5y; each goal row says where it carries on from (3 years: "Carries on from R 100 000 to R 500 000")

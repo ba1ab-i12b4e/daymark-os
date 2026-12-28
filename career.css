@@ -1,0 +1,24 @@
+/* career.css: the Career screens. Uses the shared tokens, so every theme and style applies. */
+.career-content { display: block; }
+.career-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-4); align-items: start; margin-top: var(--space-4); }
+.career-grid > .career-stats, .career-grid > .career-empty { grid-column: 1 / -1; }
+.career-content > .career-empty { margin-top: var(--space-4); }
+.career-empty { display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; }
+.career-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+.career-stat { display: flex; flex-direction: column; padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-2); }
+.career-stat strong { font-size: var(--text-xl); }
+@media (max-width: 560px) { .career-stats { grid-template-columns: repeat(2, 1fr); } }
+.career-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.career-item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.career-item:first-child { border-top: 0; }
+.career-item__main { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; flex: 1 1 12rem; min-width: 0; min-height: 44px; justify-content: center; cursor: pointer; }
+.career-item__main:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+.career-item__side { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.career-meta { font-size: var(--text-sm); }
+.career-move { min-height: 40px; max-width: 11rem; }
+.career-stage--closed { opacity: .85; }
+.career-check { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; justify-content: center; }
+.career-check input { width: 22px; height: 22px; accent-color: var(--accent); }
+.career-item--q { flex-wrap: nowrap; justify-content: flex-start; }
+.career-coming .badge--warning { white-space: nowrap; }
+.card__title .badge { margin-left: var(--space-2); vertical-align: middle; }

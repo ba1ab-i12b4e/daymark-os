@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.0 - Career
+- The Career screen is built, in five tabs: **Applications** (a detailed pipeline: Wishlist, Applied, Phone screen, Interview, Trial day / sea trial, Reference check, Offer, Accepted, plus Not this time and No reply, with a Move control on each card), **Contacts** (agents, captains, crew, recruiters, with "get in touch again" dates), **Certificates** (STCW, ENG1 and more, with expiry warnings and a one-tap superyacht starter list), **Documents** (notes about each version of your CV and cover letters, no files stored) and **Interview prep** (common questions with your own answers, a "practised" tick and a copy-paste mock interview prompt for Claude).
+- A **Coming up** card gathers follow-ups and expiring certificates. Wording is calm: "3 days ago", never "overdue".
+- **Hide names** (like Hide amounts) masks company, contact and document names for when others can see your screen.
+- New Dashboard **Career** widget (applications in progress, interview stage, certificates held, next dates). It can be hidden, moved and resized like the others.
+- Career gives **no XP by itself**. For things you want rewarded, make a goal or task in Goals & Tasks.
+- Storage: database version **6** adds five stores (`applications`, `contacts`, `skills`, `careerdocs`, `interviewqs`). Existing data is untouched. They are included in backups, partial backups and the Storage tab's erase options.
+- New files: `css/career.css`, `js/core/career-insights.js` (shared with the Dashboard) and four in `js/modules/career/` (96 cached now). See `docs/CAREER.md`.
+
 ## 0.10.0 - Settings in six sub-categories
 - Settings is now six tabs: **About you**, **Appearance**, **Backup and restore**, **App and offline**, **Storage**, **Modules**, each with extra options. See `docs/SETTINGS.md`.
 - **About you:** a full personal profile in five cards (basics with age from your birthday, work and study, health and sleep, what matters to me) plus **My own details**: an **Add a detail** button with ideas for each group (passport expiry, certificates, emergency contact, what motivates me and more). Date details show a countdown.

@@ -65,6 +65,18 @@ export const migrations = [
       createStore(db, 'savingsgoals', { keyPath: 'id' });
     },
   },
+  {
+    version: 6,
+    description: 'Add the career stores',
+    up(db) {
+      // applications, contacts, skills (certificates), careerdocs (notes about documents), interviewqs (practice questions)
+      createStore(db, 'applications', { keyPath: 'id' });
+      createStore(db, 'contacts', { keyPath: 'id' });
+      createStore(db, 'skills', { keyPath: 'id' });
+      createStore(db, 'careerdocs', { keyPath: 'id' });
+      createStore(db, 'interviewqs', { keyPath: 'id' });
+    },
+  },
 ];
 
 export const LATEST_VERSION = migrations[migrations.length - 1].version;
