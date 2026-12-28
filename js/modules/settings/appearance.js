@@ -27,7 +27,7 @@ function accentField(ctx) {
 }
 
 export function appearanceTab(ctx) {
-  const P = ['appearance.'];
+  const P = ['appearance.', 'layout.dock'];
   return [
     liveCard(ctx, {
       title: 'Look', prefixes: P, intro: 'Changes apply instantly and are saved on this device.',
@@ -52,6 +52,7 @@ export function appearanceTab(ctx) {
       intro: 'Calmer settings use less battery and help if movement bothers you.',
       build: () => [
         choice(ctx, 'Animations', 'appearance.motion', [{ value: 'full', label: 'Full' }, { value: 'reduced', label: 'Reduced' }], 'Reduced switches off wiggles, slides and glowing movement.'),
+        choice(ctx, 'Hidden cards', 'layout.dock', [{ value: 'hide', label: 'Out of sight' }, { value: 'show', label: 'Icons in a dock' }], 'Free-form cards you hide vanish until you bring them back (Edit layout, or later by voice). Choose icons to see a small dock instead.'),
         choice(ctx, 'Glass, glow and blur', 'appearance.effects', [{ value: 'full', label: 'Full' }, { value: 'minimal', label: 'Minimal' }], 'Minimal removes blur and background glow. Faster on older devices.'),
       ],
     }),

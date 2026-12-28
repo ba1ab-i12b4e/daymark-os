@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.14.0',
+  version: '0.16.0',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -61,6 +61,7 @@ export const DEFAULT_SETTINGS = {
   },
   layout: {                  // saved card order per screen (see ui/layout-editor.js): [{ host, keys }]
     orders: [],
+    dock: 'hide',            // hidden cards: 'hide' (gone until called back) | 'show' (small icons in a dock)
     float: {},               // free-form (floating) cards per screen: { dashboard: { on, tiles: { key: { x, y, w, h, z, m } } } } (see ui/float-layout.js)
   },
   privacy: {                 // hide every rand amount (for when others can see your screen)

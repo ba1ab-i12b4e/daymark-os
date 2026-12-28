@@ -20,7 +20,12 @@
 import { el } from '../core/utils.js';
 import { icon, hasIcon } from './icons.js';
 
-const ROUTES = { dashboard: '.dash-grid' };           // screen id -> the element holding the cards
+const AUTO = 'auto';                                   // find the element holding most cards by itself
+const ROUTES = {                                      // screen id -> the element holding the cards
+  dashboard: '.dash-grid',
+  finance: AUTO, career: AUTO, projects: AUTO, habits: AUTO, goals: AUTO, progression: AUTO, claude: AUTO,
+};
+const TILE = '.card, [data-widget], .fin-sum';
 const WIDE = 700;                                     // narrower than this: no free-form
 const MIN_W = 0.14; const MIN_H = 0.08;
 const ICONS = { life: 'goals', today: 'tasks', assistant: 'claude', upcoming: 'tasks', stats: 'stats', hero: 'progression', quote: 'star', habits: 'habits', controls: 'settings', money: 'finance', career: 'career', goals: 'goals', pledges: 'progression', week: 'stats' };
@@ -33,9 +38,33 @@ export function mountFloatLayout({ view, router, settings, events }) {
 
   const route = () => router.currentId() || '';
   const supported = () => route() in ROUTES;
-  const hostEl = () => (supported() ? view.querySelector(ROUTES[route()]) : null);
-  const tilesOf = (host) => [...host.children].filter((c) => c.dataset && c.dataset.widget);
-  const key = (t) => t.dataset.widget;
+  const rawTiles = (host) => [...host.children].filter((c) => c.matches && c.matches(TILE) && !c.classList.contains('layout-bar'));
+  /* The element holding the cards: fixed for the Dashboard, otherwise the one with the most cards. */
+  function findHost() {
+    const rule = ROUTES[route()];
+    if (rule !== AUTO) return view.querySelector(rule);
+    let best = null; let bestN = 1;
+    for (const node of view.querySelectorAll('*')) {
+      if (node.parentElement && node.parentElement.closest(TILE)) continue;
+      const n = rawTiles(node).length;
+      if (n > bestN) { best = node; bestN = n; }
+    }
+    return best;
+  }
+  const hostEl = () => (supported() ? findHost() : null);
+  const labelOf = (t) => (t.dataset.widget || t.dataset.layoutKey
+    || t.querySelector('h2, h3, .card__title, .fin-sum__label')?.textContent || t.firstElementChild?.textContent || 'card').trim().replace(/\s+/g, ' ').slice(0, 40);
+  /* Gives each card a steady key (its name; a second one with the same name gets #2). */
+  function tilesOf(host) {
+    const list = rawTiles(host); const seen = {};
+    for (const t of list) {
+      const base = labelOf(t) || 'card';
+      seen[base] = (seen[base] || 0) + 1;
+      t.dataset.fk = seen[base] > 1 ? `${base}#${seen[base]}` : base;
+    }
+    return list;
+  }
+  const key = (t) => t.dataset.fk || t.dataset.widget || labelOf(t);
   const nameOf = (t) => (t.querySelector('h2, .card__title')?.textContent || key(t)).trim();
 
   /* ---------- Saved state ---------- */
@@ -91,11 +120,13 @@ export function mountFloatLayout({ view, router, settings, events }) {
   }
 
   /* ---------- Drawing ---------- */
-  const dock = el('div', { class: 'float-dock', role: 'toolbar', 'aria-label': 'Minimised cards', hidden: true });
+  const dock = el('div', { class: 'float-dock', role: 'toolbar', 'aria-label': 'Hidden cards', hidden: true });
   document.body.append(dock);
 
   function drawDock(host) {
     const mins = host ? tilesOf(host).filter((t) => (cfg().tiles[key(t)] || {}).m) : [];
+    countHidden(mins.length);
+    if (settings.get('layout.dock') !== 'show') { dock.hidden = true; dock.replaceChildren(); return; }
     dock.hidden = !mins.length;
     dock.replaceChildren(...mins.map((t) => el('button', { type: 'button', class: 'float-dock__btn', title: nameOf(t), 'aria-label': `Open ${nameOf(t)}`, onclick: () => restore(key(t)) },
       icon(hasIcon(ICONS[key(t)]) ? ICONS[key(t)] : 'layout', 22), el('span', { class: 'float-dock__label', text: nameOf(t) }))),
@@ -111,7 +142,7 @@ export function mountFloatLayout({ view, router, settings, events }) {
   function ensureControls(t) {
     if (t.querySelector(':scope > .float-min')) return;
     const k = key(t);
-    const min = el('button', { type: 'button', class: 'float-min', title: 'Minimise to an icon', 'aria-label': `Minimise ${nameOf(t)}`, onclick: (e) => { e.stopPropagation(); minimise(k); } }, icon('minimise', 18));
+    const min = el('button', { type: 'button', class: 'float-min', title: 'Hide this card', 'aria-label': `Hide ${nameOf(t)}`, onclick: (e) => { e.stopPropagation(); minimise(k); } }, icon('minimise', 18));
     const grip = el('button', { type: 'button', class: 'float-grip', title: 'Drag to move', 'aria-label': `Move ${nameOf(t)}. Drag, or use the arrow keys.` }, icon('grip', 18));
     grip.addEventListener('pointerdown', (e) => startMove(e, t));
     grip.addEventListener('keydown', (e) => nudge(e, t));
@@ -171,13 +202,46 @@ export function mountFloatLayout({ view, router, settings, events }) {
     t.style.zIndex = String(z + 1);
     patch(k, { z: z + 1 });
   }
-  async function minimise(k) { if (!isOn()) return; await patch(k, { m: true }); sweep(); events.emit('layout:minimised', { key: k }); }
-  async function restore(k) { if (!isOn()) return; await patch(k, { m: false, z: topZ() + 1 }); sweep(); events.emit('layout:restored', { key: k }); }
+  /* Hidden cards get "sucked away" into the bottom-left corner and pop back out when called. */
+  const calm = () => document.documentElement.getAttribute('data-motion') === 'reduced'
+    || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function aim(t) {   // how far the card has to travel to reach the corner
+    const r = t.getBoundingClientRect();
+    const nav = document.body.hasAttribute('data-nav-hidden') ? 0 : (document.querySelector('.nav')?.getBoundingClientRect().width || 0);
+    const tx = Math.min(80, window.innerWidth / 4) + (window.innerWidth >= 900 ? nav : 0); const ty = window.innerHeight - 60;
+    t.style.setProperty('--sx', `${Math.round(tx - (r.left + r.width / 2))}px`);
+    t.style.setProperty('--sy', `${Math.round(ty - (r.top + r.height / 2))}px`);
+  }
+  function play(t, cls) {
+    return new Promise((resolve) => {
+      if (calm()) { resolve(); return; }
+      aim(t); t.classList.add(cls);
+      const done = () => { t.classList.remove(cls); resolve(); };
+      t.addEventListener('animationend', done, { once: true });
+      setTimeout(done, 900);
+    });
+  }
+  async function minimise(k) {
+    if (!isOn()) return;
+    const t = tilesOf(hostEl() || document.createElement('div')).find((x) => key(x) === k);
+    if (t) { dragging = true; await play(t, 'is-sucking'); dragging = false; }
+    await patch(k, { m: true }); sweep(); events.emit('layout:minimised', { key: k });
+  }
+  async function restore(k) {
+    if (!isOn()) return;
+    await patch(k, { m: false, z: topZ() + 1 }); sweep();
+    const t = tilesOf(hostEl() || document.createElement('div')).find((x) => key(x) === k);
+    if (t) play(t, 'is-popping');
+    events.emit('layout:restored', { key: k });
+  }
   async function setAll(m) {
     if (!isOn()) return; const host = hostEl(); if (!host) return;
+    const list = tilesOf(host).filter((t) => ((cfg().tiles[key(t)] || {}).m || false) !== m);
+    if (m) { dragging = true; await Promise.all(list.map((t) => play(t, 'is-sucking'))); dragging = false; }
     const c = cfg(); const tiles = { ...c.tiles };
     tilesOf(host).forEach((t, i) => { if (tiles[key(t)]) tiles[key(t)] = { ...tiles[key(t)], m: m || undefined, z: m ? tiles[key(t)].z : topZ() + 1 + i }; });
     await writeCfg({ ...c, tiles }); sweep();
+    if (!m) tilesOf(host).filter((t) => list.includes(t)).forEach((t) => play(t, 'is-popping'));
   }
   const restoreAll = () => setAll(false);
   events.on('layout:minimise', ({ key: k } = {}) => k && minimise(k));
@@ -263,14 +327,16 @@ export function mountFloatLayout({ view, router, settings, events }) {
   /* ---------- The Free-form button (inside the Edit layout bar) ---------- */
   const toggleBtn = el('button', { type: 'button', class: 'btn btn--sm', onclick: () => setFloat(!isOn()) });
   const bar = document.querySelector('.layout-bar');
-  if (bar) bar.insertBefore(toggleBtn, bar.querySelector('.layout-bar__text')?.nextSibling || bar.firstChild);
+  const backBtn = el('button', { type: 'button', class: 'btn btn--sm', hidden: true, onclick: () => restoreAll() }, 'Bring back hidden cards');
+  if (bar) { bar.insertBefore(toggleBtn, bar.querySelector('.layout-bar__text')?.nextSibling || bar.firstChild); bar.insertBefore(backBtn, toggleBtn.nextSibling); }
+  function countHidden(n) { backBtn.hidden = !n; backBtn.textContent = `Bring back hidden cards (${n})`; }
   function updateToggle() {
-    const ok = supported() && window.innerWidth >= WIDE;
+    const ok = supported() && window.innerWidth >= WIDE && (isOn() || !!hostEl());
     toggleBtn.hidden = !ok;
     toggleBtn.textContent = isOn() ? 'Free-form: on' : 'Free-form: off';
     toggleBtn.setAttribute('aria-pressed', String(isOn()));
     const hint = document.querySelector('.layout-bar__text');
-    if (hint) hint.textContent = isOn() ? 'Grip: move. Dash: minimise. Corner: resize.' : 'Grip: move. Eye: hide. Corner: resize.';
+    if (hint) hint.textContent = isOn() ? 'Grip: move. Dash: hide. Corner: resize.' : 'Grip: move. Eye: hide. Corner: resize.';
     toggleBtn.title = 'Let cards float anywhere, overlap, resize and minimise to icons';
   }
 
@@ -285,6 +351,6 @@ export function mountFloatLayout({ view, router, settings, events }) {
   }).observe(view, { childList: true, subtree: true });
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => { if (!applying && !dragging) sweep(); }).observe(view);
   window.addEventListener('resize', () => { if (!dragging) sweep(); });
-  events.on('settings:changed', ({ path }) => { if (path === 'layout.float' || path === 'app.hideMenu') sweep(); });
+  events.on('settings:changed', ({ path }) => { if (path === 'layout.float' || path === 'app.hideMenu' || path === 'layout.dock') sweep(); });
   updateToggle(); sweep();
 }
