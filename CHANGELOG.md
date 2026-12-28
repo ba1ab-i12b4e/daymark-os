@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.13.0 - Projects
+- The Projects screen is built: **project → milestones → tasks**. Each project has a name, category (type your own, or pick Speck / Creative / Technical / Other), status (Idea, Active, Paused, Finished), priority, optional deadline and notes, and a progress bar.
+- Progress counts steps: every milestone plus every task with no milestone. A milestone with tasks completes by itself; one without is ticked by hand. Overdue dates are never shown as failure.
+- Project tasks are normal tasks: they use the same sizes, give the same XP and show on your Today list. Finishing a milestone gives the usual milestone XP, and **finishing a project gives the same XP as achieving a goal** (reopening it takes the XP back).
+- Deleting a project removes its milestones but keeps its tasks, so finished work is never lost.
+- **Hide names** (shared with Career) masks project names and notes.
+- New Dashboard **Projects** widget: active projects with progress rings.
+- Storage: database version **7** adds the `projects` store. Milestones and tasks stay in their existing stores with a `projectId`. Existing data is untouched. Included in backups; Settings → Storage has a new "Projects" area.
+- Projects works even if Goals & Tasks is switched off. Editing a project task from the Goals screen keeps its milestone.
+- New files: four in `js/modules/projects/` (103 cached now) and `docs/PROJECTS.md`.
+
 ## 0.12.0 - Free-form cards and a hideable menu
 - **Free-form mode (Dashboard):** open **Edit layout**, then tap **Free-form**. Cards now float: drag a card by its grip to put it anywhere, let cards **overlap** (the one you touch comes to the front), and drag the corner to **resize** (the card keeps its shape; hold Shift on a PC to change the shape). Everything scales with the screen width, so your arrangement looks the same on any screen. Switching Free-form off brings back the normal grid and remembers your positions.
 - **Minimise to icons:** each card has a small dash button. Tap it and the card shrinks to an icon in a dock at the bottom of the screen; tap the icon to bring the card back (or **Open all**). Minimised cards are saved.

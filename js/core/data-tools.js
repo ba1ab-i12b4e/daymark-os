@@ -12,7 +12,8 @@ import { emit } from './events.js';
 /* The parts of your data you can export or erase on their own. */
 export const AREAS = [
   { id: 'habits',   label: 'Habits and check-ins',         stores: ['habits', 'checkins'] },
-  { id: 'goals',    label: 'Goals, milestones and tasks',  stores: ['goals', 'milestones', 'tasks'] },
+  { id: 'goals',    label: 'Goals, milestones and tasks (project ones too)',  stores: ['goals', 'milestones', 'tasks'] },
+  { id: 'projects', label: 'Projects (the project list)',  stores: ['projects'] },
   { id: 'progress', label: 'XP, pledges and achievements', stores: ['xp', 'pledges', 'achievements'] },
   { id: 'career',   label: 'Career (applications, contacts, certificates, notes)', stores: ['applications', 'contacts', 'skills', 'careerdocs', 'interviewqs'] },
   { id: 'finance',  label: 'Finance (entries, budgets, savings goals)', stores: ['transactions', 'budgets', 'savingsgoals'] },

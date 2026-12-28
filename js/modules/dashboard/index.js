@@ -11,7 +11,7 @@ import { el, todayISO } from '../../core/utils.js';
 import { pageWrap } from '../../ui/page.js';
 import * as backup from '../../core/backup.js';
 import * as pwa from '../../core/pwa.js';
-import { levelInfo, totalXp, localDate, monthTotals, runway } from '../../core/insights.js';
+import { levelInfo, totalXp, localDate, monthTotals, runway, activeProjects } from '../../core/insights.js';
 import { toast } from '../../ui/toast.js';
 import { formatZarReal as formatZar } from '../../core/money.js';
 import { aboutLines } from '../../core/profile.js';
@@ -25,7 +25,7 @@ import { pledgePhase } from '../../core/insights.js';
 
 const REFRESH_EVENTS = [
   'habit:completed', 'habit:uncompleted', 'task:completed', 'task:uncompleted', 'task:added', 'xp:changed',
-  'milestone:reached', 'milestone:unreached', 'goal:achieved', 'goal:reopened', 'pwa:status', 'registry:changed', 'career:changed',
+  'milestone:reached', 'milestone:unreached', 'goal:achieved', 'goal:reopened', 'pwa:status', 'registry:changed', 'career:changed', 'project:changed',
 ];
 let lastBezelPct = null;   // the dial animates only when the level progress changed
 
@@ -44,8 +44,8 @@ export default {
 
     async function gather() {
       const read = (store) => ctx.db.getAll(store).catch(() => []);
-      const [habits, checkins, tasks, goals, milestones, ledger, pledges, transactions, applications, contacts, skills, info] = await Promise.all(
-        ['habits', 'checkins', 'tasks', 'goals', 'milestones', 'xp', 'pledges', 'transactions', 'applications', 'contacts', 'skills'].map(read).concat(backup.getInfo().catch(() => ({}))));
+      const [habits, checkins, tasks, goals, milestones, ledger, pledges, transactions, applications, contacts, skills, projects, info] = await Promise.all(
+        ['habits', 'checkins', 'tasks', 'goals', 'milestones', 'xp', 'pledges', 'transactions', 'applications', 'contacts', 'skills', 'projects'].map(read).concat(backup.getInfo().catch(() => ({}))));
       const today = todayISO();
       const r = rules();
       const lvl = levelInfo(totalXp(ledger), r);
@@ -59,6 +59,7 @@ export default {
         habits: todaysHabits, tasks: todaysTasks, hasHabits: habits.length > 0, hasTasks: tasks.length > 0,
         goals: activeGoals(goals, milestones, tasks, 4),
         money: { ...monthTotals(transactions, today.slice(0, 7)), run: runway(transactions, today), any: transactions.length > 0 },
+        projects: activeProjects(projects, milestones, tasks, 4),
         career: careerSummary({ applications, contacts, skills }, today), hideNames: !!ctx.settings.get('privacy.hideNames'),
         life: lifeProgress(goals, milestones, tasks), upcoming: upcomingTasks(tasks, today, 5),
         tasksDoneToday: tasks.filter((t) => t.doneAt && localDate(t.doneAt) === today).length,
@@ -75,7 +76,7 @@ export default {
         },
         lastBackupAt, backupDays: lastBackupAt ? Math.floor((Date.now() - new Date(lastBackupAt).getTime()) / 86400000) : null,
         online: pwa.getState().online !== false, version: ctx.app.version, waiting,
-        enabled: { habits: enabledModule('habits'), goals: enabledModule('goals'), progression: enabledModule('progression'), finance: enabledModule('finance'), career: enabledModule('career') },
+        enabled: { habits: enabledModule('habits'), goals: enabledModule('goals'), progression: enabledModule('progression'), finance: enabledModule('finance'), career: enabledModule('career'), projects: enabledModule('projects') },
         animateBezel: lastBezelPct !== lvl.pct,
       };
     }

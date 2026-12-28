@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 99 of 99)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 103 of 103)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,18 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7n. Projects (added in 0.13.0)
+- [ ] Projects opens with tabs Active, Ideas, Paused, Finished and a count on each
+- [ ] New project: add one with only a name; add another as an Idea with a category and deadline (it appears under Ideas)
+- [ ] Open a project: add two milestones. Add a task to one milestone and a loose task ("Other tasks")
+- [ ] Tick the task: the milestone completes by itself and the bar moves. Tick the loose task and the other milestone by hand: "All steps done" appears
+- [ ] Mark as finished: XP is added (look in Progress); Reopen project takes it back
+- [ ] The project task also shows on Goals & Tasks → Today if it is due today
+- [ ] Hide names masks the project name, category and notes; Show names restores
+- [ ] Dashboard shows a Projects widget; switch Projects off in Settings → Modules and the widget disappears
+- [ ] Delete a project that has tasks: the tasks are kept in Goals & Tasks, without the project
+- [ ] Backup, then restore: projects, milestones and tasks come back
 
 ## 7m. Free-form cards and hiding the menu (added in 0.12.0)
 - [ ] Dashboard, Edit layout, Free-form: cards stay where they were, now with grip, dash and corner buttons

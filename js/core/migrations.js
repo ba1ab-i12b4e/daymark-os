@@ -77,6 +77,14 @@ export const migrations = [
       createStore(db, 'interviewqs', { keyPath: 'id' });
     },
   },
+  {
+    version: 7,
+    description: 'Add the projects store',
+    up(db) {
+      // projects; their milestones and tasks stay in the existing stores and carry a projectId
+      createStore(db, 'projects', { keyPath: 'id' });
+    },
+  },
 ];
 
 export const LATEST_VERSION = migrations[migrations.length - 1].version;
