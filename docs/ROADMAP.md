@@ -23,9 +23,9 @@ Each module is built in one or two small stages, tested, then uploaded before th
 | 3 | **Progress (XP and levels)** (done, 0.4.0) | Listens to events from Habits, which proves modules cooperating without importing each other |
 | 4 | **Dashboard** (done, 0.5.0) | Needs real data from the modules above before its widgets mean anything |
 | 5 | **Finance (ZAR)** (done, 0.7.0) | Savings, income, expenses, budgets. Works with irregular income |
-| 6 | **Career** | Job applications, CV and cover-letter notes, interview preparation, contacts and follow-ups |
-| 7 | **Projects** | Projects, tasks, milestones, notes (including Speck) |
-| 8 | **Assistant** | Prompt companion that builds Claude prompts from the data above, so it comes last |
+| 6 | **Career** (done, 0.11.0) | Job applications, CV and cover-letter notes, interview preparation, contacts and follow-ups |
+| 7 | **Projects** (done, 0.13.0) | Projects, tasks, milestones, notes (including Speck) |
+| 8 | **Assistant** (done, 0.14.0) | Prompt companion that builds Claude prompts from the data above, so it comes last |
 
 Open decisions for Phase 2 (we will settle each before its module):
 - Do you want anything from your old **Daymark OS 2.0** file brought in? If you find it, send it and we will choose what is worth keeping.

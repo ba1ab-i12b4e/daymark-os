@@ -1,0 +1,9 @@
+/* assistant.css: the Assistant screen. Uses the shared tokens, so every theme and style applies. */
+.assist-template { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; text-align: left; cursor: pointer; font: inherit; color: inherit; min-height: 44px; }
+.assist-template:disabled { opacity: .55; cursor: not-allowed; }
+.assist-template.is-selected { outline: 2px solid var(--accent); }
+.assist-preview { margin: 0; padding: var(--space-3); max-height: 22rem; overflow: auto; white-space: pre-wrap; word-break: break-word; font: inherit; font-size: var(--text-sm); line-height: 1.5; border-radius: var(--radius-md); background: var(--surface-2); }
+.assist-toggle, .assist-pick { display: flex; gap: var(--space-3); align-items: center; min-height: 44px; }
+.assist-toggle input, .assist-pick input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.assist-note { white-space: pre-wrap; word-break: break-word; padding: var(--space-3) 0; line-height: 1.55; }
+.assist-paste { min-height: 12rem; }

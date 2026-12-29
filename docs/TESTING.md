@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 90 of 90)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 112 of 112)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,85 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7r. Voice commands (added in 0.17.0)
+Use Safari (iPad) or Chrome/Edge (PC). Allow the microphone when asked.
+- [ ] A round mic button sits above Edit layout. Settings, Appearance, Voice commands can hide it
+- [ ] Tap it: it pulses and says Listening. Say "open career": Career opens
+- [ ] On the Dashboard say "hide quick stats": the card is sucked away. Say "show quick stats": it pops back
+- [ ] "Hide everything", then "bring everything back"
+- [ ] "Hide the menu", then "show the menu"
+- [ ] "Add task: call the agent": it appears in Goals & Tasks
+- [ ] "Tick" and one of your habit names: the habit is ticked
+- [ ] Say nonsense: the message says it did not understand
+- [ ] Settings → Listening → Keep listening: tap the mic once. Talk normally: nothing happens. Say "Daymark open finance": Finance opens. Say "Daymark stop listening"
+- [ ] A browser with no speech support shows a friendly message instead of the mic working
+
+## 7q. Hidden cards and the menu button (added in 0.16.0)
+- [ ] Free-form on: tap the dash on a card. It spins into the bottom-left and disappears, no icon left
+- [ ] Edit layout bar shows "Bring back hidden cards (1)". Tap it: the card pops back where it was
+- [ ] Settings → Appearance → Hidden cards → Icons in a dock: hidden cards now appear as icons; tap one to bring it back
+- [ ] The round menu button at the top of the sidebar matches the theme; tap it and the menu hides; tap the button at bottom-left to show it again
+- [ ] On a phone-size window the button sits just above the tab bar and also works
+- [ ] Cards can be dropped anywhere, even on top of each other
+
+## 7p. Free-form on every screen (added in 0.15.0)
+- [ ] On Finance, Career, Projects, Progress and Assistant: Edit layout shows a Free-form button
+- [ ] Tap it: nothing jumps, cards stay where they were
+- [ ] Drag a card by its grip over another one; the card you touched comes to the front
+- [ ] Drag the corner: the card resizes and keeps its shape
+- [ ] Tap the dash: the card becomes an icon in the dock; tap the icon to bring it back
+- [ ] Press Done, close and reopen the app: positions are kept
+- [ ] Reset page returns that screen to normal; other screens keep theirs
+- [ ] Switch tabs on Finance and come back: the cards are where you left them
+
+## 7o. Assistant (added in 0.14.0)
+- [ ] Assistant shows three prompts and two tabs: Prompts, Saved replies
+- [ ] Tap Weekly review: a preview of the prompt appears. Tap again to close it
+- [ ] Plan my day or week: switch between Today and This week and the preview changes
+- [ ] Job search and interview help: switch the focus; untick real names and company names become "Company 1"
+- [ ] Settings, About you: set sharing to "nothing"; your name disappears from the preview
+- [ ] Copy prompt, then paste it somewhere (Notes): the text matches the preview
+- [ ] Save Claude's reply: paste a short list ("- Call agent"), save; it appears under Saved replies
+- [ ] Make tasks: the lines are listed; add them and see them in Goals & Tasks
+- [ ] Hide names hides saved reply titles and bodies
+- [ ] Backup, then restore: saved replies come back
+- [ ] Switch Career off: the Job search prompt is greyed out
+
+## 7n. Projects (added in 0.13.0)
+- [ ] Projects opens with tabs Active, Ideas, Paused, Finished and a count on each
+- [ ] New project: add one with only a name; add another as an Idea with a category and deadline (it appears under Ideas)
+- [ ] Open a project: add two milestones. Add a task to one milestone and a loose task ("Other tasks")
+- [ ] Tick the task: the milestone completes by itself and the bar moves. Tick the loose task and the other milestone by hand: "All steps done" appears
+- [ ] Mark as finished: XP is added (look in Progress); Reopen project takes it back
+- [ ] The project task also shows on Goals & Tasks → Today if it is due today
+- [ ] Hide names masks the project name, category and notes; Show names restores
+- [ ] Dashboard shows a Projects widget; switch Projects off in Settings → Modules and the widget disappears
+- [ ] Delete a project that has tasks: the tasks are kept in Goals & Tasks, without the project
+- [ ] Backup, then restore: projects, milestones and tasks come back
+
+## 7m. Free-form cards and hiding the menu (added in 0.12.0)
+- [ ] Dashboard, Edit layout, Free-form: cards stay where they were, now with grip, dash and corner buttons
+- [ ] Drag a card by the grip onto another: they overlap and the card you moved is in front. Drag the other one: it comes to the front
+- [ ] Drag a corner: the card gets bigger or smaller but keeps its shape (on a PC hold Shift to change the shape)
+- [ ] Tap the dash on two cards: they disappear and two icons appear in the dock. Tap an icon: that card returns. "Open all" returns the rest
+- [ ] Tap Done, reload the app: positions, sizes and minimised cards are all still there
+- [ ] Turn the menu off with the arrow on the menu: the content widens and the cards scale; the round menu button (bottom-left) brings it back. Reload: it stays as you left it
+- [ ] Edit layout, Reset page: the Dashboard returns to the standard grid
+- [ ] On a phone the Dashboard stacks as before (no sideways scrolling) and the menu can still be hidden
+- [ ] Settings, Backup: download a backup and restore it: your free-form layout comes back
+
+## 7l. Career (added in 0.11.0)
+- [ ] Career opens with five tabs: Applications, Contacts, Certificates, Documents, Interview prep
+- [ ] New application: add one with only a company name. Add one with a role, stage, follow-up date and link. An empty company shows a friendly message
+- [ ] Use the stage selector on a card: it jumps to the new stage group. Applied date is filled in when you leave Wishlist
+- [ ] Add a contact with a "get in touch again" date for tomorrow: it appears in **Coming up** on Applications and Contacts
+- [ ] Certificates: tap "Add suggested superyacht items" (once only), set an expiry within 90 days on one: it shows "Expires in N days" and appears in Coming up
+- [ ] Documents: add a CV note; Interview prep: add the common questions, tick one (the count changes) and copy the mock interview prompt (paste it somewhere to check)
+- [ ] Hide names masks companies, contacts and document names; Show names restores
+- [ ] Dashboard shows a Career widget; switch Career off in Settings → Modules and the widget disappears
+- [ ] Backup, then restore: your Career data comes back. Settings → Storage lists the five new stores
+- [ ] Delete a contact that is linked to an application: the application stays
 
 ## 7k. Settings sub-categories (added in 0.10.0)
 - [ ] Settings shows six tabs: About you, Appearance, Backup and restore, App and offline, Storage, Modules
