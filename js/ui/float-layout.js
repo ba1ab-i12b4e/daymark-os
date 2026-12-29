@@ -61,6 +61,7 @@ export function mountFloatLayout({ view, router, settings, events }) {
       const base = labelOf(t) || 'card';
       seen[base] = (seen[base] || 0) + 1;
       t.dataset.fk = seen[base] > 1 ? `${base}#${seen[base]}` : base;
+      t.dataset.fname = (t.querySelector('h2, h3, .card__title')?.textContent || base).trim();   // what you would say out loud
     }
     return list;
   }
@@ -244,6 +245,9 @@ export function mountFloatLayout({ view, router, settings, events }) {
     if (!m) tilesOf(host).filter((t) => list.includes(t)).forEach((t) => play(t, 'is-popping'));
   }
   const restoreAll = () => setAll(false);
+  events.on('layout:stamp', () => { const h = hostEl(); if (h) tilesOf(h); });   // gives every card its spoken name (used by voice)
+  events.on('layout:float-on', () => { if (!isOn()) setFloat(true); });
+  events.on('layout:float-off', () => { if (isOn()) setFloat(false); });
   events.on('layout:minimise', ({ key: k } = {}) => k && minimise(k));
   events.on('layout:restore', ({ key: k } = {}) => k && restore(k));
   events.on('layout:minimise-all', () => setAll(true));
