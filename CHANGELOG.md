@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0 - Voice commands
+- A round **microphone button** now sits just above Edit layout. Tap it and speak. It uses your browser's own speech recognition, so nothing is installed or paid for.
+- Commands: **hide / show a card** ("hide the life progress card", "show quick stats", "hide everything", "bring everything back"), **the menu** ("hide the menu", "show the tab bar"), **go to a screen** ("open career", "go to the dashboard"), **add a task** ("add task: call the agent"), **tick a habit** ("tick morning walk"), **Free-form** ("turn on free-form"), and "stop listening". Cards that are hidden come back with the same sucking-away effect in reverse.
+- **Listening modes** (Settings, Appearance, Voice commands): tap for each command (default), or keep listening. Keep listening only acts on sentences that start with **"Daymark"**, so ordinary talk is ignored. You tap the mic once to start it. It is best on a PC; Safari on iPad may stop it now and then, and it restarts itself.
+- Privacy: your browser (Apple, Google or Microsoft) turns the audio into words on its own servers, so it needs internet. Daymark never records or stores audio. The Settings card says so.
+- If speech is not available (for example some installed-app modes on iPad), the mic says so and nothing else changes. There is no typed fallback, as you chose.
+- New files: `js/core/voice-commands.js` (understands sentences), `js/ui/voice.js` (microphone), `css/voice.css`, `docs/VOICE.md`. New settings `voice.enabled` and `voice.listen`. No database change. 112 files cached now.
+
 ## 0.16.0 - Hidden cards vanish, and a themed menu button
 - **Hiding a card now sucks it away.** In Free-form, the dash button on a card (now called Hide) spins it into the bottom-left corner and it is gone. It leaves no icon behind. It stays out of sight until you call it back: tap **Bring back hidden cards** in the Edit layout bar, and the card pops out again. (Voice commands will use the same events later: `layout:minimise`, `layout:restore`, `layout:minimise-all`, `layout:restore-all`.)
 - Prefer little icons? Settings → Appearance → **Hidden cards** → "Icons in a dock".

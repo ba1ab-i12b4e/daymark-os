@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.16.0',
+  version: '0.17.0',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -63,6 +63,10 @@ export const DEFAULT_SETTINGS = {
     orders: [],
     dock: 'hide',            // hidden cards: 'hide' (gone until called back) | 'show' (small icons in a dock)
     float: {},               // free-form (floating) cards per screen: { dashboard: { on, tiles: { key: { x, y, w, h, z, m } } } } (see ui/float-layout.js)
+  },
+  voice: {                   // microphone commands (see ui/voice.js)
+    enabled: true,           // show the mic button
+    listen: 'tap',           // 'tap' (one command per tap) | 'always' (keeps listening; only acts after the word "Daymark")
   },
   privacy: {                 // hide every rand amount (for when others can see your screen)
     hideAmounts: false,

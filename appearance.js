@@ -52,8 +52,17 @@ export function appearanceTab(ctx) {
       intro: 'Calmer settings use less battery and help if movement bothers you.',
       build: () => [
         choice(ctx, 'Animations', 'appearance.motion', [{ value: 'full', label: 'Full' }, { value: 'reduced', label: 'Reduced' }], 'Reduced switches off wiggles, slides and glowing movement.'),
-        choice(ctx, 'Hidden cards', 'layout.dock', [{ value: 'hide', label: 'Out of sight' }, { value: 'show', label: 'Icons in a dock' }], 'Free-form cards you hide vanish until you bring them back (Edit layout, or later by voice). Choose icons to see a small dock instead.'),
+        choice(ctx, 'Hidden cards', 'layout.dock', [{ value: 'hide', label: 'Out of sight' }, { value: 'show', label: 'Icons in a dock' }], 'Free-form cards you hide vanish until you bring them back (Edit layout, or by voice). Choose icons to see a small dock instead.'),
         choice(ctx, 'Glass, glow and blur', 'appearance.effects', [{ value: 'full', label: 'Full' }, { value: 'minimal', label: 'Minimal' }], 'Minimal removes blur and background glow. Faster on older devices.'),
+      ],
+    }),
+    liveCard(ctx, {
+      title: 'Voice commands', prefixes: ['voice.'],
+      intro: 'Say what you want: "hide the finance card", "open career", "add task: call the agent", "tick morning walk". Full list in docs/VOICE.md.',
+      build: () => [
+        choice(ctx, 'Microphone button', 'voice.enabled', [{ value: true, label: 'Show' }, { value: false, label: 'Hide' }], 'The button sits just above Edit layout.'),
+        choice(ctx, 'Listening', 'voice.listen', [{ value: 'tap', label: 'Tap for each command' }, { value: 'always', label: 'Keep listening' }], 'Keep listening: tap the mic once and it stays on, but only acts on sentences that start with "Daymark". Best on a PC; Safari on iPad may stop it now and then.'),
+        el('p', { class: 'faint', text: 'Privacy: your browser (Apple Safari, Google Chrome or Microsoft Edge) sends the audio to its own speech service to turn it into words. Daymark never records or stores your voice. It needs an internet connection.' }),
       ],
     }),
     liveCard(ctx, {

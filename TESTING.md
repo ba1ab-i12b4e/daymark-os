@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 109 of 109)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 112 of 112)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,19 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7r. Voice commands (added in 0.17.0)
+Use Safari (iPad) or Chrome/Edge (PC). Allow the microphone when asked.
+- [ ] A round mic button sits above Edit layout. Settings, Appearance, Voice commands can hide it
+- [ ] Tap it: it pulses and says Listening. Say "open career": Career opens
+- [ ] On the Dashboard say "hide quick stats": the card is sucked away. Say "show quick stats": it pops back
+- [ ] "Hide everything", then "bring everything back"
+- [ ] "Hide the menu", then "show the menu"
+- [ ] "Add task: call the agent": it appears in Goals & Tasks
+- [ ] "Tick" and one of your habit names: the habit is ticked
+- [ ] Say nonsense: the message says it did not understand
+- [ ] Settings → Listening → Keep listening: tap the mic once. Talk normally: nothing happens. Say "Daymark open finance": Finance opens. Say "Daymark stop listening"
+- [ ] A browser with no speech support shows a friendly message instead of the mic working
 
 ## 7q. Hidden cards and the menu button (added in 0.16.0)
 - [ ] Free-form on: tap the dash on a card. It spins into the bottom-left and disappears, no icon left
