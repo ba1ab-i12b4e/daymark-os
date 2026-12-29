@@ -1,0 +1,112 @@
+/* ==========================================================================
+   glass.css: the "Glass" style (default). Frosted translucent panels floating
+   over a deep-water backdrop that is tinted by your accent colour.
+   Everything is under [data-style="glass"], so Settings -> Style -> Classic
+   removes it completely. To retune the look, change the variables below.
+   ========================================================================== */
+
+[data-style="glass"] {
+  --glass-blur: 12px;
+  --radius-sm: 12px;
+  --radius-md: 22px;
+  --radius-lg: 28px;
+  --glass-fill: rgba(255, 255, 255, 0.035);
+  --glass-edge: rgba(255, 255, 255, 0.22);
+  --glass-shine: rgba(255, 255, 255, 0.55);
+  --card-bg: var(--glass-fill);
+  --card-border: var(--glass-edge);
+  --card-shadow: 0 14px 44px rgba(0, 0, 0, 0.32), inset 0 1.5px 0 var(--glass-shine), inset 1px 0 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(255,255,255,0.08), inset 0 0 28px rgba(255,255,255,0.05);
+  --backdrop-a: #06121c;
+  --backdrop-b: #0d2638;
+}
+[data-style="glass"][data-theme="dark"] {
+  --bg: #06121c;
+  --surface: #0d2231;
+  --surface-2: rgba(255, 255, 255, 0.08);
+  --surface-3: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.16);
+}
+[data-style="glass"][data-theme="light"] {
+  --glass-fill: rgba(255, 255, 255, 0.28);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --glass-shine: rgba(255, 255, 255, 0.95);
+  --card-shadow: 0 12px 36px rgba(30, 70, 95, 0.16), inset 0 1.5px 0 var(--glass-shine), inset 0 0 26px rgba(255,255,255,0.35);
+  --backdrop-a: #e8f4f6;
+  --backdrop-b: #d6e8f2;
+  --bg: #e8f4f6;
+  --surface: #f4fafb;
+  --surface-2: rgba(255, 255, 255, 0.55);
+  --surface-3: rgba(255, 255, 255, 0.75);
+  --border: rgba(40, 80, 105, 0.18);
+}
+
+/* The backdrop: deep colour with soft blooms of the accent colour. */
+[data-style="glass"] body {
+  background: linear-gradient(160deg, var(--backdrop-a), var(--backdrop-b)) fixed;
+}
+[data-style="glass"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle 280px at 82% 12%, color-mix(in srgb, var(--accent) 70%, transparent), transparent 70%),
+    radial-gradient(circle 340px at 8% 88%, color-mix(in srgb, var(--accent) 45%, #2f7bff), transparent 70%),
+    radial-gradient(circle 240px at 55% 48%, rgba(120, 90, 255, 0.40), transparent 70%),
+    radial-gradient(circle 200px at 30% 12%, rgba(0, 220, 200, 0.28), transparent 70%),
+    /* fine grid: gives the glass something to bend */
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 56px);
+}
+[data-style="glass"][data-theme="light"] body::before {
+  background:
+    radial-gradient(circle 280px at 82% 12%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%),
+    radial-gradient(circle 340px at 8% 88%, color-mix(in srgb, var(--accent) 30%, #4aa3ff), transparent 70%),
+    radial-gradient(circle 240px at 55% 48%, rgba(150, 120, 255, 0.30), transparent 70%),
+    radial-gradient(circle 200px at 30% 12%, rgba(0, 200, 190, 0.25), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(30,70,100,0.07) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(90deg, rgba(30,70,100,0.07) 0 1px, transparent 1px 56px);
+}
+
+/* Frosted surfaces */
+[data-style="glass"] .card,
+[data-style="glass"] .nav,
+[data-style="glass"] .modal,
+[data-style="glass"] .banner,
+[data-style="glass"] .toast {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.9) brightness(1.08);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.9) brightness(1.08);
+}
+[data-style="glass"] .nav { background: var(--glass-fill); border-color: var(--glass-edge); }
+[data-style="glass"] .modal { background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1px solid var(--glass-edge); box-shadow: var(--card-shadow); }
+[data-style="glass"] .toast { background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid var(--glass-edge); }
+[data-style="glass"] .card__title { text-transform: none; letter-spacing: 0; font-size: var(--text-md, 1rem); color: var(--text); }
+
+/* Refraction (Chromium browsers only): bends the backdrop behind each card. */
+[data-style="glass"][data-refract="on"] .card {
+  -webkit-backdrop-filter: url(#glass-distort) blur(var(--glass-blur)) saturate(1.9) brightness(1.08);
+  backdrop-filter: url(#glass-distort) blur(var(--glass-blur)) saturate(1.9) brightness(1.08);
+}
+[data-style="glass"] .dash-card--hero { --glass-fill: rgba(255, 255, 255, 0.02); }
+
+/* Controls */
+[data-style="glass"] .btn { background: var(--surface-2); border-color: var(--glass-edge); transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+[data-style="glass"] .btn:active { transform: scale(0.98); }
+[data-style="glass"] .btn--primary { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent); }
+[data-style="glass"] .btn--ghost { background: transparent; border-color: transparent; }
+[data-style="glass"] .input, [data-style="glass"] .select, [data-style="glass"] .textarea { background: var(--surface-2); border-color: var(--glass-edge); }
+[data-style="glass"] .progress { background: var(--surface-3); }
+[data-style="glass"] .progress__bar { box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent); }
+[data-style="glass"] .nav__item[aria-current="page"], [data-style="glass"] .nav__item.is-active { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+/* Fallbacks: no blur support, or the person prefers less transparency */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-style="glass"] { --card-bg: var(--surface); --glass-fill: var(--surface); }
+  [data-style="glass"] .modal, [data-style="glass"] .toast { background: var(--surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-style="glass"][data-refract] .card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  [data-style="glass"] { --card-bg: var(--surface); --glass-fill: var(--surface); }
+  [data-style="glass"] .card, [data-style="glass"] .nav, [data-style="glass"] .modal, [data-style="glass"] .banner, [data-style="glass"] .toast { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  [data-style="glass"] .modal, [data-style="glass"] .toast { background: var(--surface); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-style="glass"] .btn { transition: none; }
+}

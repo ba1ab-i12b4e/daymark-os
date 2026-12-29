@@ -1,0 +1,69 @@
+/* ==========================================================================
+   finance.css: Finance screens. Uses design tokens only.
+   ========================================================================== */
+
+.fin-content { margin-top: var(--space-4); }
+.fin-month { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-4); flex-wrap: wrap; }
+.fin-month__label { min-width: 9rem; text-align: center; font-size: var(--text-lg); }
+
+.fin-sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--space-3); }
+.fin-sum { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card-bg); }
+.fin-sum--warn .fin-sum__value { color: var(--warning); }
+.fin-sum__value { font: 700 1.75rem ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.fin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-4); }
+
+.fin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.fin-cat { display: grid; grid-template-columns: minmax(5rem, 9rem) 1fr auto; align-items: center; gap: var(--space-3); }
+.fin-cat__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fin-cat__amt { font-variant-numeric: tabular-nums; text-align: right; min-width: 5.5rem; }
+.fin-bar { height: 9px; display: block; }
+.fin-bar--near .progress__bar { background: var(--warning); }
+.fin-bar--warn .progress__bar { background: var(--warning); opacity: 0.85; }
+
+.fin-chart { width: 100%; height: auto; max-width: 420px; display: block; }
+.fin-chart__in { fill: var(--success); opacity: 0.85; }
+.fin-chart__out { fill: var(--accent); opacity: 0.9; }
+.fin-chart__label { fill: var(--text-muted); font-size: 10px; }
+.fin-legend { margin-top: var(--space-2); }
+.fin-key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; }
+.fin-key--in { background: var(--success); } .fin-key--out { background: var(--accent); }
+
+.fin-runway { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.fin-runway__text { flex: 1; min-width: 220px; color: var(--text-muted); }
+
+.fin-day .card__title { margin-bottom: var(--space-2); }
+.fin-row { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); background: none; border: 0; color: inherit; font: inherit; text-align: left; padding: var(--space-2) 0; min-height: var(--tap); cursor: pointer; border-radius: var(--radius-sm); }
+.fin-row:hover { background: var(--surface-2); }
+.fin-row__main { display: flex; flex-direction: column; min-width: 0; }
+.fin-row__title { overflow-wrap: anywhere; }
+.fin-row__amt { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.fin-row__amt--income { color: var(--success); }
+.fin-row__amt--saving { color: var(--accent-text, var(--accent)); }
+
+.fin-budget { display: flex; flex-direction: column; gap: var(--space-1); }
+.fin-budget__head { display: flex; align-items: center; gap: var(--space-3); }
+.fin-budget__head strong { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.fin-budget__input { width: 8rem; text-align: right; }
+.fin-empty p { margin-bottom: var(--space-3); }
+.fin-goal { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
+.fin-goal .btn { margin-top: var(--space-2); }
+.fin-goal .progress { width: 100%; }
+
+/* Long-term goals */
+.fin-hz { display: flex; flex-direction: column; gap: var(--space-1); }
+.fin-hz__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+.fin-hz__target { font: 700 1.15rem ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.fin-bar--done .progress__bar { background: var(--success); }
+.fin-horizons .card__title { margin-bottom: 0; }
+
+/* Joined goals: one running track with a mark for each goal */
+.fin-track { position: relative; height: 10px; margin: var(--space-4) 0 calc(var(--space-5) + 4px); border-radius: 999px; background: rgba(128,128,128,.25); }
+.fin-track__fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--accent); transition: width .5s ease; }
+.fin-track__mark { position: absolute; top: -3px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: rgba(128,128,128,.8); }
+.fin-track__mark.is-reached { background: var(--success); }
+.fin-track__label { position: absolute; top: 18px; transform: translateX(-50%); font-size: .8rem; opacity: .75; white-space: nowrap; }
+.fin-steps { gap: var(--space-4); }
+.fin-hz--later { opacity: .8; }
+.fin-hz.is-now { padding-left: var(--space-3); border-left: 3px solid var(--accent); }
+.fin-hz.is-done .fin-hz__target { color: var(--success); }
+.fin-horizons--hidden { padding-block: var(--space-3); }

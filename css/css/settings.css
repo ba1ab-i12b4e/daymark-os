@@ -1,0 +1,35 @@
+/* ==========================================================================
+   settings.css: Settings tabs, About you details, and the Appearance options
+   (motion, effects, compact menu) that apply to the whole app.
+   ========================================================================== */
+
+.settings-tabs { margin-bottom: var(--space-4); }
+.settings-panel { align-items: start; }
+.field textarea.input { resize: vertical; min-height: 80px; }
+select.input { min-height: var(--tap, 44px); }
+
+.detail-group { margin: var(--space-3) 0 var(--space-1); font-size: var(--text-sm); opacity: .75; }
+.detail-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--border); }
+.detail-row__main { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.detail-chips { gap: var(--space-2); }
+.detail-preview { margin: 0; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); white-space: pre-wrap; font: inherit; font-size: var(--text-sm); max-height: 240px; overflow: auto; }
+
+/* Appearance: motion and effects */
+[data-motion="reduced"] *, [data-motion="reduced"] *::before, [data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+}
+[data-effects="minimal"] *, [data-effects="minimal"] *::before, [data-effects="minimal"] *::after {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; text-shadow: none !important;
+}
+[data-effects="minimal"] body::before, [data-effects="minimal"] body::after { display: none !important; }
+[data-effects="minimal"][data-style="glass"] .card, [data-effects="minimal"][data-style="glass"] .nav { background: var(--card-bg-solid, var(--surface-1, #151a24)); }
+
+/* Appearance: compact menu on wide screens */
+@media (min-width: 900px) {
+  [data-nav="compact"] { --nav-width: 84px; }
+  [data-nav="compact"] .nav__label, [data-nav="compact"] .nav__tag, [data-nav="compact"] .nav__name, [data-nav="compact"] .nav__footer { display: none; }
+  [data-nav="compact"] .nav__item { justify-content: center; padding-inline: 0; }
+  [data-nav="compact"] .nav__brand { padding-inline: 0; text-align: center; }
+}
+
+.card > .muted + .stack, .card > .muted + .field { margin-top: var(--space-3); }
