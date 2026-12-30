@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.0 - Money check-in and smoother motion
+- **Assistant: Money check-in.** A fourth prompt. It summarises this month (money in, out and set aside, your top spending categories against their budgets, last month's spending, how long your savings would last, and your savings goals) and asks Claude for a calm check-in with one or two small, realistic changes. It does not assume a salary, so it works with irregular or no income. A switch lets you leave out exact amounts: then it only shares percentages. If Hide amounts is on, the preview stays hidden until you tap Show preview. The Money prompt is greyed out when Finance is switched off.
+- **Smoother motion** (the look is unchanged): when you open a screen or switch a tab, the new content fades in and drifts up a few pixels, one piece after another. Pop-up forms ease open, buttons answer your touch with a small press, and progress bars glide. It only reacts to things you do, never to data refreshing by itself. Settings → Appearance → Animations → Reduced switches all of it off, as does your device's reduced-motion setting.
+- New files: `js/ui/motion.js`, `css/motion.css`, `docs/MOTION.md`. No database change. 114 files cached now.
+
 ## 0.17.0 - Voice commands
 - A round **microphone button** now sits just above Edit layout. Tap it and speak. It uses your browser's own speech recognition, so nothing is installed or paid for.
 - Commands: **hide / show a card** ("hide the life progress card", "show quick stats", "hide everything", "bring everything back"), **the menu** ("hide the menu", "show the tab bar"), **go to a screen** ("open career", "go to the dashboard"), **add a task** ("add task: call the agent"), **tick a habit** ("tick morning walk"), **Free-form** ("turn on free-form"), and "stop listening". Cards that are hidden come back with the same sucking-away effect in reverse.

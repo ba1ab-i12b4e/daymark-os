@@ -1,0 +1,37 @@
+/* motion.css: gentle flow. New content fades in, pop-ups ease open, buttons answer your touch.
+   Nothing here changes how anything looks when it is still. Reduced motion switches it off
+   (the rules at the end, plus the global switch in settings.css). Logic: js/ui/motion.js. */
+
+@keyframes motion-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.motion-in { animation: motion-in .36s cubic-bezier(.2, .8, .25, 1) backwards; animation-delay: calc(var(--motion-i, 0) * 45ms); }
+
+/* pop-ups: ease open and fade the dimmed background */
+@keyframes motion-dialog { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes motion-fade { from { opacity: 0; } to { opacity: 1; } }
+dialog[open] { animation: motion-dialog .26s cubic-bezier(.2, .8, .25, 1); }
+dialog[open]::backdrop { animation: motion-fade .26s ease-out; }
+
+/* buttons and tabs answer your touch */
+.btn, .seg__btn, [role="tab"], .nav__link, .nav a { transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s cubic-bezier(.2, .8, .25, 1); }
+.btn:active, .seg__btn:active, [role="tab"]:active { transform: scale(.965); }
+.btn:hover:not(:disabled), .seg__btn:hover { transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: scale(.965); }
+
+/* cards you can open lift a little when you point at them */
+.assist-template, .card--link, a.card { transition: transform .22s cubic-bezier(.2, .8, .25, 1), box-shadow .22s ease, border-color .2s ease; }
+.assist-template:hover, .card--link:hover, a.card:hover { transform: translateY(-3px); }
+
+/* checkboxes, switches and progress bars glide */
+input[type="checkbox"], input[type="radio"] { transition: transform .15s ease, box-shadow .15s ease; }
+input[type="checkbox"]:active { transform: scale(.88); }
+.progress__bar { transition: width .6s cubic-bezier(.2, .8, .25, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-in, dialog[open], dialog[open]::backdrop { animation: none; }
+  .btn:hover:not(:disabled), .assist-template:hover, .card--link:hover, a.card:hover, .btn:active, .seg__btn:active, [role="tab"]:active { transform: none; }
+}
+[data-motion="reduced"] .motion-in, [data-motion="reduced"] dialog[open], [data-motion="reduced"] dialog[open]::backdrop { animation: none; }
+[data-motion="reduced"] .btn:hover:not(:disabled), [data-motion="reduced"] .assist-template:hover { transform: none; }

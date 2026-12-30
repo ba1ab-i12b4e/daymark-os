@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 112 of 112)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 114 of 114)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,16 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7s. Money check-in and motion (added in 0.18.0)
+- [ ] Assistant shows four prompts. Tap Money check-in: the preview lists this month's money in, out, set aside, categories and savings goals
+- [ ] Untick "Include exact amounts": the preview now shows only percentages
+- [ ] With Hide amounts on (Settings), the preview is hidden until you tap Show preview
+- [ ] With Finance switched off, Money check-in is greyed out
+- [ ] Tap a menu item: the new screen fades in and drifts up slightly. Switch a tab: same
+- [ ] Open an Add form: it eases open. Tap a button: it dips slightly under your finger
+- [ ] Tick a task on the Dashboard: nothing re-animates by itself
+- [ ] Settings → Appearance → Animations → Reduced: all of the above stops
 
 ## 7r. Voice commands (added in 0.17.0)
 Use Safari (iPad) or Chrome/Edge (PC). Allow the microphone when asked.
