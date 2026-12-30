@@ -23,6 +23,7 @@ function list(items, empty) { return items.length ? items.map((i) => `- ${i}`).j
 export function buildPrompt(kind, d, question = '') {
   const lines = [
     `I use Daymark OS, my personal planning app. Today is ${d.dateText}.${d.name ? ` My name is ${d.name}.` : ''}`,
+    ...(d.about && d.about.length ? ['', 'About me:', list(d.about, '')] : []),
     '',
     `Level ${d.level} (${d.rank}), ${d.xp} XP in total.`,
     '',

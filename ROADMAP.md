@@ -35,7 +35,7 @@ Open decisions for Phase 2 (we will settle each before its module):
 ## Known limitations (honest list)
 - **Data is per device and per browser.** A Safari tab and the Home Screen app have separate storage. Moving data between devices uses backup files.
 - **Safari may clear a website's data after about a week of not being used** unless it is installed to the Home Screen. Regular backups are the real safety net.
-- **No sync between devices.** There is no free, reliable option without a server. Reconsider later.
+- **Sync is by file, not automatic.** Since 0.19.0 you save a sync file and merge it on the other device (`docs/SYNC.md`). Automatic sync through a free online database is a possible later step; it would move data off your devices, so it needs your decision.
 - **Releases are manual:** bump the version in two places and update the file list when adding files (see `PWA_AND_OFFLINE.md`). The app warns if this is forgotten.
 - **iPad status bar:** uses the standard style, so a light strip shows above the app in dark theme.
 - **Six module screens say "Not built yet"** by design until Phase 2.

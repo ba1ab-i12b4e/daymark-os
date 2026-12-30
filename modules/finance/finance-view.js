@@ -7,7 +7,7 @@ import { el } from '../../core/utils.js';
 import { formatZar, amountToInput } from '../../core/money.js';
 import { monthTotals, monthSeries, runway, totalSaved, shiftMonth } from '../../core/insights.js';
 import { icon } from '../../ui/icons.js';
-import { budgetStatus, groupByDay, savedPerGoal, typeLabel } from './finance-logic.js';
+import { budgetStatus, groupByDay, savedPerGoal, typeLabel, goalLadder } from './finance-logic.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const monthName = (ym) => new Date(ym + '-01T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
@@ -51,13 +51,53 @@ function monthsChart(series) {
   return svg;
 }
 
+/* ---------- Financial goals: 1, 3, 5 and 10 years (joined) ---------- */
+export function horizonsCard(state, h) {
+  if (!state.showGoals) {
+    return el('section', { class: 'card fin-horizons fin-horizons--hidden' },
+      el('div', { class: 'row row--between' },
+        el('span', { class: 'muted', text: 'Financial goals are hidden.' }),
+        el('button', { type: 'button', class: 'btn btn--sm', onclick: () => h.onToggleGoals() }, 'Show goals')));
+  }
+  const saved = totalSaved(state.transactions);
+  const lad = goalLadder(saved, state.horizons);
+  const track = el('div', { class: 'fin-track', role: 'img', 'aria-label': `${lad.overallPct}% of the way to your furthest goal` },
+    el('div', { class: 'fin-track__fill', style: `width:${lad.overallPct}%` }),
+    lad.markers.map((m) => el('span', { class: 'fin-track__mark' + (saved >= (state.horizons[m.id] || 0) ? ' is-reached' : ''), style: `left:${m.at}%` })),
+    lad.markers.map((m) => el('span', { class: 'fin-track__label', style: `left:${m.at}%`, text: m.label })));
+  return el('section', { class: 'card fin-horizons' },
+    el('div', { class: 'row row--between' },
+      el('h2', { class: 'card__title', text: 'Financial goals' }),
+      el('div', { class: 'row' },
+        el('button', { type: 'button', class: 'btn btn--sm', onclick: () => h.onEditHorizons() }, 'Edit goals'),
+        el('button', { type: 'button', class: 'btn btn--ghost btn--sm', onclick: () => h.onToggleGoals() }, 'Hide'))),
+    el('p', { class: 'muted', text: `One running total: ${formatZar(saved)} set aside so far. The goals are joined: each one carries on from the one before it.` }),
+    lad.end ? track : null,
+    el('ul', { class: 'fin-list fin-steps' }, lad.stages.map((st) => {
+      const isNow = st.id === lad.currentId;
+      if (!st.decided) {
+        return el('li', { class: 'fin-hz fin-hz--later' },
+          el('div', { class: 'fin-hz__head' }, el('strong', { text: st.label }), el('span', { class: 'fin-hz__target', text: 'To be decided' })),
+          el('div', { class: 'faint' }, st.from ? `It will carry on from ${formatZar(st.from)}. ` : '', el('button', { type: 'button', class: 'btn btn--ghost btn--sm', onclick: () => h.onEditHorizons() }, 'Set target')));
+      }
+      return el('li', { class: 'fin-hz' + (isNow ? ' is-now' : '') + (st.reached ? ' is-done' : '') },
+        el('div', { class: 'fin-hz__head' }, el('strong', { text: st.label }), el('span', { class: 'fin-hz__target', text: formatZar(st.target) })),
+        el('div', { class: 'faint', text: st.from ? `Carries on from ${formatZar(st.from)} to ${formatZar(st.target)}` : `From R 0 to ${formatZar(st.target)}` }),
+        bar(st.pct, st.reached ? 'done' : ''),
+        el('div', { class: 'faint', text: st.reached ? 'Reached. Well done.'
+          : isNow ? `You are here: ${st.pct}% of this step. ${formatZar(st.remaining)} to go, about ${formatZar(st.perMonth)} a month from today.`
+          : `Starts once you reach ${formatZar(st.from)}. ${formatZar(st.remaining)} to go in total.` }));
+    })),
+    lad.allReached ? el('p', { class: 'faint', text: 'Every goal reached. Time to set the next one.' }) : null);
+}
+
 /* ---------- Overview ---------- */
 export function renderOverview(state, h) {
   const t = monthTotals(state.transactions, state.ym);
   const run = runway(state.transactions, state.today);
   if (!state.transactions.length) {
     return el('div', { class: 'stack' }, emptyCard('Start with one entry', 'Add what came in and what went out. A few minutes a week is plenty: logging money on three days in a week even earns a little XP. Everything stays on this device.',
-      el('div', { class: 'row' }, el('button', { type: 'button', class: 'btn btn--primary', onclick: () => h.onAdd() }, 'Add your first entry'))));
+      el('div', { class: 'row' }, el('button', { type: 'button', class: 'btn btn--primary', onclick: () => h.onAdd() }, 'Add your first entry'))), horizonsCard(state, h));
   }
   const leftTone = t.left < 0 ? 'warn' : '';
   const sum = (label, value, tone, sub) => el('div', { class: `fin-sum${tone ? ' fin-sum--' + tone : ''}` }, el('div', { class: 'muted', text: label }), el('div', { class: 'fin-sum__value', text: value }), sub ? el('div', { class: 'faint', text: sub }) : null);
@@ -69,7 +109,7 @@ export function renderOverview(state, h) {
     el('div', { class: 'fin-sums' },
       sum('Money in', formatZar(t.income), ''),
       sum('Money out', formatZar(t.spent), ''),
-      sum(t.left < 0 ? 'Spent more than came in' : 'Left this month', formatZar(Math.abs(t.left)), leftTone, t.saved ? `after ${formatZar(t.saved)} set aside` : null)),
+      sum(t.left < 0 ? (t.spent > 0 ? 'Spent more than came in' : 'Set aside more than came in') : 'Left this month', formatZar(Math.abs(t.left)), leftTone, t.saved ? `after ${formatZar(t.saved)} set aside` : null)),
     el('div', { class: 'fin-grid' },
       el('section', { class: 'card' },
         el('h2', { class: 'card__title', text: 'Where it went' }),
@@ -81,6 +121,7 @@ export function renderOverview(state, h) {
         el('h2', { class: 'card__title', text: 'The last six months' }),
         monthsChart(monthSeries(state.transactions, state.ym, 6)),
         el('p', { class: 'faint fin-legend' }, el('span', { class: 'fin-key fin-key--in' }), ' Money in  ', el('span', { class: 'fin-key fin-key--out' }), ' Money out'))),
+    horizonsCard(state, h),
     el('section', { class: 'card' },
       el('h2', { class: 'card__title', text: 'Savings and breathing room' }),
       el('div', { class: 'fin-runway' },

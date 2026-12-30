@@ -108,8 +108,45 @@ async function write(storeName, action) {
 export const get = (store, key) => read(store, (s) => s.get(key));
 export const getAll = (store) => read(store, (s) => s.getAll());
 export const count = (store) => read(store, (s) => s.count());
-export const put = (store, value) => write(store, (s) => s.put(value));
-export const remove = (store, key) => write(store, (s) => s.delete(key));
+/* Sync support (0.19.0). Every saved record gets a hidden "_u" stamp (when it last changed) and every
+   deleted record leaves a small note (a "tombstone"). Together they let two devices merge without
+   bringing back things you deleted. Settings and bookkeeping are never stamped. */
+const UNSYNCED = ['meta', 'settings'];
+const TOMBSTONE_KEY = 'tombstones';
+const TOMBSTONE_MAX = 3000;
+const TOMBSTONE_DAYS = 120;
+
+export const put = (store, value) => write(store, (s) => s.put(
+  !UNSYNCED.includes(store) && value && typeof value === 'object' && !Array.isArray(value) ? { ...value, _u: Date.now() } : value));
+
+export async function remove(store, key) {
+  await write(store, (s) => s.delete(key));
+  if (UNSYNCED.includes(store)) return;
+  try { await noteDeleted(store, key, Date.now()); } catch (err) { console.warn('[db] could not note a deletion', err); }
+}
+
+/* Tombstones: { store: { key: deletedAtMs } }, kept in the meta store and trimmed so they stay small. */
+export async function getTombstones() {
+  const rec = await get('meta', TOMBSTONE_KEY);
+  return (rec && rec.items) || {};
+}
+export function trimTombstones(items, now = Date.now()) {
+  const cutoff = now - TOMBSTONE_DAYS * 86400000;
+  const flat = [];
+  for (const [store, keys] of Object.entries(items || {})) for (const [k, t] of Object.entries(keys)) if (t >= cutoff) flat.push([store, k, t]);
+  flat.sort((a, b) => b[2] - a[2]);
+  const out = {};
+  for (const [store, k, t] of flat.slice(0, TOMBSTONE_MAX)) (out[store] = out[store] || {})[k] = t;
+  return out;
+}
+export async function saveTombstones(items) {
+  await write('meta', (s) => s.put({ key: TOMBSTONE_KEY, items: trimTombstones(items) }));
+}
+async function noteDeleted(store, key, at) {
+  const items = await getTombstones();
+  (items[store] = items[store] || {})[String(key)] = at;
+  await saveTombstones(items);
+}
 
 /* Empties one store. Reserved for restoring a backup. Never used on updates. */
 export const clear = (store) => write(store, (s) => s.clear());

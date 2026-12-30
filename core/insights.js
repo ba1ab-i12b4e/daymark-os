@@ -121,3 +121,23 @@ export function loggedDays(transactions, weekStartIso) {
   const end = addDays(weekStartIso, 6);
   return new Set(transactions.filter((t) => (t.type === 'income' || t.type === 'expense') && t.date >= weekStartIso && t.date <= end).map((t) => t.date)).size;
 }
+
+/* ---------- Projects ---------- */
+
+/* Steps = every milestone of the project + every task of the project that has no milestone.
+   (Shared with the Dashboard widget.) */
+export function projectProgress(project, milestones, tasks) {
+  const ms = milestones.filter((m) => m.projectId === project.id);
+  const loose = tasks.filter((t) => t.projectId === project.id && !t.milestoneId);
+  const total = ms.length + loose.length;
+  const done = ms.filter((m) => milestoneState(m, tasks).done).length + loose.filter((t) => t.doneAt).length;
+  return { done, total, pct: total ? Math.round((done / total) * 100) : 0, complete: total > 0 && done === total };
+}
+
+/* Active projects, high priority first, then soonest deadline. For the Dashboard. */
+export function activeProjects(projects, milestones, tasks, limit = 4) {
+  const rank = { high: 0, medium: 1, low: 2 };
+  return projects.filter((p) => p.status === 'active')
+    .sort((a, b) => (rank[a.priority] ?? 1) - (rank[b.priority] ?? 1) || (a.deadline || '9999').localeCompare(b.deadline || '9999') || String(a.createdAt).localeCompare(String(b.createdAt)))
+    .slice(0, limit).map((project) => ({ project, progress: projectProgress(project, milestones, tasks) }));
+}

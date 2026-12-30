@@ -38,7 +38,7 @@ export function listenForRequests(ctx) {
   ctx.events.on('task:add-request', (d) => {
     if (!enabled()) return;
     data.addTask(ctx.db, { title: d.title, due: d.due || '', priority: 'normal', size: 'medium' })
-      .then((t) => { toast('Task added'); ctx.events.emit('task:added', { taskId: t.id }); })
+      .then((t) => { if (!d.quiet) toast('Task added'); ctx.events.emit('task:added', { taskId: t.id }); })
       .catch(fail);
   });
 }

@@ -5,6 +5,8 @@
    ========================================================================== */
 
 import { addDays, weekStart, goalProgress } from '../../core/insights.js';
+import { habitsForToday, tasksForToday, activeGoals, upcomingTasks } from '../../core/day-insights.js';
+export { habitsForToday, tasksForToday, activeGoals, upcomingTasks };
 
 /* The widgets, in their default order. `needs` = modules that must be switched on.
    `span` = how many of 12 columns it takes on a wide screen. */
@@ -19,6 +21,8 @@ export const WIDGETS = [
   { id: 'habits',    name: 'Habit tracker',            needs: ['habits'],      span: 5 },
   { id: 'controls',  name: 'System controls',          needs: [],              span: 4 },
   { id: 'money',     name: 'Money this month',         needs: ['finance'],     span: 4 },
+  { id: 'projects',  name: 'Projects',                 needs: ['projects'],    span: 4 },
+  { id: 'career',    name: 'Career',                   needs: ['career'],      span: 4 },
   { id: 'goals',     name: 'Goals',                    needs: ['goals'],       span: 4 },
   { id: 'pledges',   name: 'Pledges',                  needs: ['progression'], span: 4 },
   { id: 'week',      name: 'XP this week',             needs: ['progression'], span: 4 },
@@ -33,7 +37,12 @@ export function arrangeWidgets(order, hidden) {
 
 export const greeting = (hour) => (hour < 5 ? 'Still up' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening');
 export const greetingFor = (hour, name) => (name && name.trim() ? `${greeting(hour)}, ${name.trim()}` : greeting(hour));
-export const clockText = (d) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+export const clockText = (d, h24 = true) => {
+  const m = String(d.getMinutes()).padStart(2, '0');
+  if (h24) return `${String(d.getHours()).padStart(2, '0')}:${m}`;
+  const h = d.getHours() % 12 || 12;
+  return `${h}:${m} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+};
 
 const LINES = [
   'Small steps, taken daily, move a ship across an ocean.',
@@ -69,35 +78,7 @@ export function dailyLine(iso) {
 
 /* ---------- Habits and tasks for today ---------- */
 
-const weekday = (iso) => { const [y, m, d] = iso.split('-').map(Number); return (new Date(y, m - 1, d, 12).getDay() + 6) % 7; };
-
-/* Habits that belong on today's list, each marked done or not. */
-export function habitsForToday(habits, checkins, today) {
-  const done = new Set(checkins.filter((c) => c.date === today).map((c) => c.habitId));
-  const order = { morning: 0, afternoon: 1, evening: 2, anytime: 3 };
-  return habits
-    .filter((h) => h.status !== 'archived' && (h.schedule.type !== 'days' || h.schedule.days.includes(weekday(today))))
-    .map((h) => ({ id: h.id, name: h.name, timeOfDay: h.timeOfDay, done: done.has(h.id) }))
-    .sort((a, b) => (order[a.timeOfDay] ?? 3) - (order[b.timeOfDay] ?? 3));
-}
-
-/* Open tasks due today or earlier, plus important undated ones (same rule as the Tasks "Today" view). */
-export function tasksForToday(tasks, today, limit = 5) {
-  const list = tasks
-    .filter((t) => !t.doneAt && ((t.due && t.due <= today) || (!t.due && t.priority === 'high')))
-    .sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || (b.priority === 'high') - (a.priority === 'high') || String(a.createdAt).localeCompare(String(b.createdAt)));
-  return { list: list.slice(0, limit), more: Math.max(0, list.length - limit), total: list.length };
-}
-
 /* ---------- Goals ---------- */
-export function activeGoals(goals, milestones, tasks, limit = 4) {
-  return goals
-    .filter((g) => g.status !== 'achieved')
-    .map((g) => ({ goal: g, progress: goalProgress(g, milestones, tasks) }))
-    .sort((a, b) => (a.goal.targetDate || '9999').localeCompare(b.goal.targetDate || '9999') || String(a.goal.createdAt).localeCompare(String(b.goal.createdAt)))
-    .slice(0, limit);
-}
-
 /* ---------- XP ---------- */
 
 /* XP earned on each of the last 7 days, oldest first. Only gains are charted. */
@@ -147,13 +128,6 @@ export function dueTone(task, today) {
   if (task.due && task.due <= addDays(today, 2)) return 'warm';
   return 'cool';
 }
-/* Open tasks, soonest first, undated last. */
-export function upcomingTasks(tasks, today, limit = 5) {
-  const list = tasks.filter((t) => !t.doneAt)
-    .sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || (b.priority === 'high') - (a.priority === 'high') || String(a.createdAt).localeCompare(String(b.createdAt)));
-  return { list: list.slice(0, limit), more: Math.max(0, list.length - limit) };
-}
-
 /* ---------- Life progress ---------- */
 const AREA_LABELS = { career: 'Career', money: 'Money', growth: 'Growth', health: 'Health', productivity: 'Productivity', projects: 'Projects', longterm: 'Long-term' };
 export const AREA_ICONS = { career: 'career', money: 'finance', growth: 'star', health: 'leaf', productivity: 'bolt', projects: 'projects', longterm: 'goals' };

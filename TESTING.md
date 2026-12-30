@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 112 of 112)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 116 of 116)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,28 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7t. Sync between devices (added in 0.19.0)
+Use two devices (for example PC and iPad). Make a Task on each first.
+- [ ] Settings → Backup and restore shows "Sync between devices" at the top, with a device name filled in (PC, iPad or iPhone). Rename it and reopen: the name stays
+- [ ] On device A press "Save sync file": a file named daymark-sync-<name>-<date>.json downloads. Put it in OneDrive
+- [ ] On device B press "Merge from a sync file…" and choose it: a summary lists what is new per area. Press Merge: the page reloads and device A's task is there. Device B's own task is still there
+- [ ] Do it the other way round (B saves, A merges): both devices now show both tasks
+- [ ] Change the same task's title on both devices, then merge: the one changed last wins and nothing is duplicated
+- [ ] Delete a task on A, save and merge on B: it disappears on B. Merge a file with no changes: it says "Already in sync"
+- [ ] Merge a wrong file (a photo, or a normal backup of different data): it explains the problem and changes nothing
+- [ ] After a merge, Backup and restore → "Undo last restore" puts the previous data back
+- [ ] Theme, accent and card layout on each device are unchanged by a merge
+
+## 7s. Money check-in and motion (added in 0.18.0)
+- [ ] Assistant shows four prompts. Tap Money check-in: the preview lists this month's money in, out, set aside, categories and savings goals
+- [ ] Untick "Include exact amounts": the preview now shows only percentages
+- [ ] With Hide amounts on (Settings), the preview is hidden until you tap Show preview
+- [ ] With Finance switched off, Money check-in is greyed out
+- [ ] Tap a menu item: the new screen fades in and drifts up slightly. Switch a tab: same
+- [ ] Open an Add form: it eases open. Tap a button: it dips slightly under your finger
+- [ ] Tick a task on the Dashboard: nothing re-animates by itself
+- [ ] Settings → Appearance → Animations → Reduced: all of the above stops
 
 ## 7r. Voice commands (added in 0.17.0)
 Use Safari (iPad) or Chrome/Edge (PC). Allow the microphone when asked.

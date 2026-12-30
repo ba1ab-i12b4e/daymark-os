@@ -11,9 +11,11 @@ import { el, todayISO } from '../../core/utils.js';
 import { pageWrap } from '../../ui/page.js';
 import * as backup from '../../core/backup.js';
 import * as pwa from '../../core/pwa.js';
-import { levelInfo, totalXp, localDate, monthTotals, runway } from '../../core/insights.js';
+import { levelInfo, totalXp, localDate, monthTotals, runway, activeProjects } from '../../core/insights.js';
 import { toast } from '../../ui/toast.js';
-import { formatZar } from '../../core/money.js';
+import { formatZarReal as formatZar } from '../../core/money.js';
+import { aboutLines } from '../../core/profile.js';
+import { summary as careerSummary } from '../../core/career-insights.js';
 import { icon } from '../../ui/icons.js';
 import {
   WIDGETS, arrangeWidgets, greetingFor, clockText, dailyLine, habitsForToday, tasksForToday, upcomingTasks, lifeProgress, activeGoals, xpPerDay, todayXp, weekXp, focusLine,
@@ -23,7 +25,7 @@ import { pledgePhase } from '../../core/insights.js';
 
 const REFRESH_EVENTS = [
   'habit:completed', 'habit:uncompleted', 'task:completed', 'task:uncompleted', 'task:added', 'xp:changed',
-  'milestone:reached', 'milestone:unreached', 'goal:achieved', 'goal:reopened', 'pwa:status', 'registry:changed',
+  'milestone:reached', 'milestone:unreached', 'goal:achieved', 'goal:reopened', 'pwa:status', 'registry:changed', 'career:changed', 'project:changed',
 ];
 let lastBezelPct = null;   // the dial animates only when the level progress changed
 
@@ -42,8 +44,8 @@ export default {
 
     async function gather() {
       const read = (store) => ctx.db.getAll(store).catch(() => []);
-      const [habits, checkins, tasks, goals, milestones, ledger, pledges, transactions, info] = await Promise.all(
-        ['habits', 'checkins', 'tasks', 'goals', 'milestones', 'xp', 'pledges', 'transactions'].map(read).concat(backup.getInfo().catch(() => ({}))));
+      const [habits, checkins, tasks, goals, milestones, ledger, pledges, transactions, applications, contacts, skills, projects, info] = await Promise.all(
+        ['habits', 'checkins', 'tasks', 'goals', 'milestones', 'xp', 'pledges', 'transactions', 'applications', 'contacts', 'skills', 'projects'].map(read).concat(backup.getInfo().catch(() => ({}))));
       const today = todayISO();
       const r = rules();
       const lvl = levelInfo(totalXp(ledger), r);
@@ -57,11 +59,14 @@ export default {
         habits: todaysHabits, tasks: todaysTasks, hasHabits: habits.length > 0, hasTasks: tasks.length > 0,
         goals: activeGoals(goals, milestones, tasks, 4),
         money: { ...monthTotals(transactions, today.slice(0, 7)), run: runway(transactions, today), any: transactions.length > 0 },
+        projects: activeProjects(projects, milestones, tasks, 4),
+        career: careerSummary({ applications, contacts, skills }, today), hideNames: !!ctx.settings.get('privacy.hideNames'),
         life: lifeProgress(goals, milestones, tasks), upcoming: upcomingTasks(tasks, today, 5),
         tasksDoneToday: tasks.filter((t) => t.doneAt && localDate(t.doneAt) === today).length,
         name: ctx.settings.get('profile.name'), style: ctx.settings.get('appearance.style'), theme: ctx.settings.get('appearance.theme'),
         promptData: {
-          name: ctx.settings.get('profile.name'),
+          name: ctx.settings.get('profile.shareWithAi') === 'none' ? '' : ctx.settings.get('profile.name'),
+          about: aboutLines(ctx.settings.get('profile'), ctx.settings.get('profile.shareWithAi'), today).filter((l) => !l.startsWith('Name: ')),
           dateText: new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
           level: lvl.level, rank: lvl.rank, xp: lvl.total,
           tasks: upcomingTasks(tasks, today, 8).list.map((t) => ({ title: t.title, due: t.due })),
@@ -71,7 +76,7 @@ export default {
         },
         lastBackupAt, backupDays: lastBackupAt ? Math.floor((Date.now() - new Date(lastBackupAt).getTime()) / 86400000) : null,
         online: pwa.getState().online !== false, version: ctx.app.version, waiting,
-        enabled: { habits: enabledModule('habits'), goals: enabledModule('goals'), progression: enabledModule('progression'), finance: enabledModule('finance') },
+        enabled: { habits: enabledModule('habits'), goals: enabledModule('goals'), progression: enabledModule('progression'), finance: enabledModule('finance'), career: enabledModule('career'), projects: enabledModule('projects') },
         animateBezel: lastBezelPct !== lvl.pct,
       };
     }
@@ -103,7 +108,7 @@ export default {
             el('p', { class: 'dash-line', text: dailyLine(d.today) })),
           el('div', { class: 'dash-head__meta' },
             el('span', { class: 'dash-chip' }, icon('calendar', 16), el('span', { text: now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) })),
-            el('span', { class: 'dash-chip' }, icon('clock', 16), el('span', { class: 'dash-clock', text: clockText(now) })),
+            el('span', { class: 'dash-chip' }, icon('clock', 16), el('span', { class: 'dash-clock', text: clockText(now, ctx.settings.get('appearance.clock24')) })),
             el('span', { class: `dash-chip dash-chip--${d.online ? 'ok' : 'warn'}` }, el('span', { class: 'dot dot--live', 'aria-hidden': 'true' }), el('span', { text: d.online ? 'Online' : 'Offline' })),
             el('button', { type: 'button', class: 'btn btn--sm', 'aria-pressed': String(editing), onclick: handlers.onLayout }, editing ? 'Done' : 'Customise'))),
         el('p', { class: 'dash-focus', text: focusLine({ pledgesWaiting: d.enabled.progression ? d.waiting : 0, tasks: d.enabled.goals ? d.tasks : { list: [] }, habits: d.enabled.habits ? d.habits : [], hasHabits: d.hasHabits, hasTasks: d.hasTasks }) }));
@@ -162,7 +167,7 @@ export default {
       if (!alive) return;
       drawHead(data); drawGrid();
     }
-    const tickClock = () => { const c = head.querySelector('.dash-clock'); if (c) c.textContent = clockText(new Date()); };
+    const tickClock = () => { const c = head.querySelector('.dash-clock'); if (c) c.textContent = clockText(new Date(), ctx.settings.get('appearance.clock24')); };
     clock = setInterval(tickClock, 20000);
     const soon = () => { clearTimeout(timer); timer = setTimeout(refresh, 200); };
 
@@ -171,7 +176,7 @@ export default {
     await refresh();
 
     const watch = (name) => ctx.events.on(name, soon);
-    const stops = [...REFRESH_EVENTS.map(watch), ctx.events.on('settings:changed', ({ path }) => { if (/^(dashboard|progress|profile|appearance)\./.test(path)) soon(); })];
+    const stops = [...REFRESH_EVENTS.map(watch), ctx.events.on('settings:changed', ({ path }) => { if (/^(dashboard|progress|profile|appearance|privacy|app)\./.test(path)) soon(); })];
     this._stop = () => { alive = false; clearTimeout(timer); clearInterval(clock); stops.forEach((s) => typeof s === 'function' && s()); };
   },
 

@@ -45,7 +45,9 @@ export async function updateTask(db, id, input) {
   const r = validateTask(input); if (!r.ok) throw new Error(r.error);
   const existing = await db.get('tasks', id);
   if (!existing) throw new Error('That task no longer exists.');
-  const task = { ...existing, ...(await resolveLinks(db, r.value)) };
+  const links = await resolveLinks(db, r.value);
+  if (existing.projectId && !links.goalId && !links.milestoneId) links.milestoneId = existing.milestoneId || null;   // project tasks keep their milestone
+  const task = { ...existing, ...links };
   await db.put('tasks', task);
   return task;
 }

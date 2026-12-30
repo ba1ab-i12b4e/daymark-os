@@ -192,6 +192,41 @@ export function moneyWidget(d) {
       : el('p', { class: 'muted dash-empty' }, 'Nothing logged yet. ', el('a', { href: '#/finance', text: 'Add your first entry' })));
 }
 
+/* ---------- Projects ---------- */
+export function projectsWidget(d) {
+  const list = d.projects;
+  const mask = (t) => (d.hideNames && t ? '\u2022\u2022\u2022\u2022' : t);
+  return card('projects', 'Projects', 'projects', { href: '#/projects', text: 'All projects' },
+    list.length
+      ? el('ul', { class: 'dash-list' }, list.map(({ project, progress }) =>
+          el('li', { class: 'dash-row' },
+            el('a', { class: 'goal-link', href: '#/projects' },
+              ring(progress.pct),
+              el('div', { class: 'dash-row__body' },
+                el('div', { class: 'dash-row__label', text: mask(project.title) }),
+                el('div', { class: 'faint', text: [progress.total ? `${progress.done} of ${progress.total} steps` : 'No steps yet', project.deadline ? `by ${fmtDay(project.deadline)}` : ''].filter(Boolean).join(' \u00B7 ') }))))))
+      : el('p', { class: 'muted dash-empty' }, 'No active projects. ', el('a', { href: '#/projects', text: 'Start one' })));
+}
+
+/* ---------- Career ---------- */
+export function careerWidget(d) {
+  const c = d.career;
+  const hide = d.hideNames;
+  const mask = (t) => (hide && t ? '\u2022\u2022\u2022\u2022' : t);
+  return card('career', 'Career', 'career', { href: '#/career', text: 'Career' },
+    c.total || c.certsTotal
+      ? el('div', { class: 'money' },
+          el('div', { class: 'money__row' }, el('span', { class: 'muted', text: 'Applications in progress' }), el('strong', { text: String(c.active) })),
+          el('div', { class: 'money__row' }, el('span', { class: 'muted', text: 'At interview stage or later' }), el('strong', { text: String(c.interviews) })),
+          el('div', { class: 'money__row' }, el('span', { class: 'muted', text: 'Certificates held' }), el('strong', { text: `${c.certsHave} of ${c.certsTotal}` })),
+          c.next.length
+            ? el('ul', { class: 'dash-list' }, c.next.map((x) => el('li', { class: 'dash-row' }, el('div', { class: 'dash-row__body' },
+                el('div', { class: 'dash-row__label', text: x.kind === 'skill' ? x.title : mask(x.title) }),
+                el('div', { class: 'faint', text: x.days === 0 ? 'Today' : x.days === 1 ? 'Tomorrow' : x.days < 0 ? `${-x.days} days ago` : `In ${x.days} days` })))))
+            : el('p', { class: 'faint', text: 'Nothing needs you right now.' }))
+      : el('p', { class: 'muted dash-empty' }, 'Nothing here yet. ', el('a', { href: '#/career', text: 'Add your first application' })));
+}
+
 /* ---------- Goals ---------- */
 export function goalsWidget(d) {
   const list = d.goals;
@@ -234,5 +269,5 @@ export function weekWidget(d) {
 export const WIDGET_BUILDERS = {
   life: lifeWidget, today: todayWidget, assistant: assistantWidget, upcoming: upcomingWidget, stats: statsWidget,
   hero: heroWidget, quote: quoteWidget, habits: habitsWidget, controls: controlsWidget,
-  goals: goalsWidget, pledges: pledgesWidget, week: weekWidget, money: moneyWidget,
+  goals: goalsWidget, pledges: pledgesWidget, week: weekWidget, money: moneyWidget, career: careerWidget, projects: projectsWidget,
 };

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.19.0 - Sync between devices (smart merge)
+- **Settings, Backup and restore, new "Sync between devices" card.** On one device press **Save sync file**; on another press **Merge from a sync file** and pick it. Works in both directions between PC, iPad and iPhone. Put the file in OneDrive (or iCloud Drive) so every device can open it.
+- It is a **merge, not a restore**: new things are added, when both devices changed the same thing the newest copy wins, and a thing you deleted on one device is deleted on the other (unless it was edited afterwards). Before applying, a plain summary shows what will change per area. A safety copy is kept first, so **Undo last restore** also undoes a merge.
+- Settings and looks (theme, layout, About you) are **not** merged: every device keeps its own.
+- Behind the scenes every saved record now carries a hidden "last changed" stamp, and deletions leave a small note (kept 120 days, at most 3000). Existing data is untouched; records get their stamp the next time they are saved.
+- Known limits: needs automatic clocks on your devices; un-ticking a habit on one device is not carried over; records never changed since before 0.19.0 count as old, so if both devices changed the same unstamped record, your own copy is kept.
+- New files: `js/core/sync.js`, `js/modules/settings/sync-card.js`, `docs/SYNC.md`. New setting `sync.deviceName`. No database version change (still 8). 116 files cached now.
+
 ## 0.18.0 - Money check-in and smoother motion
 - **Assistant: Money check-in.** A fourth prompt. It summarises this month (money in, out and set aside, your top spending categories against their budgets, last month's spending, how long your savings would last, and your savings goals) and asks Claude for a calm check-in with one or two small, realistic changes. It does not assume a salary, so it works with irregular or no income. A switch lets you leave out exact amounts: then it only shares percentages. If Hide amounts is on, the preview stays hidden until you tap Show preview. The Money prompt is greyed out when Finance is switched off.
 - **Smoother motion** (the look is unchanged): when you open a screen or switch a tab, the new content fades in and drifts up a few pixels, one piece after another. Pop-up forms ease open, buttons answer your touch with a small press, and progress bars glide. It only reacts to things you do, never to data refreshing by itself. Settings → Appearance → Animations → Reduced switches all of it off, as does your device's reduced-motion setting.
