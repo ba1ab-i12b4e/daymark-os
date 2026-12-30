@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.18.0',
+  version: '0.19.0',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 

@@ -64,6 +64,7 @@ const RULES = {
   'appearance.density':   (v) => [1, 0.8].includes(v),
   'modules.disabled':     (v) => Array.isArray(v) && v.every((x) => typeof x === 'string'),
   'backup.reminderDays':  (v) => [0, 3, 7, 14, 30].includes(v),
+  'sync.deviceName':      (v) => typeof v === 'string' && v.length <= 20,
   'progress.habitXp':        intBetween(0, 500),
   'progress.taskSmallXp':    intBetween(0, 500),
   'progress.taskMediumXp':   intBetween(0, 500),

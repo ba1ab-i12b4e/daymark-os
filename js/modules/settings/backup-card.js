@@ -45,10 +45,10 @@ export function backupCard(ctx) {
     const info = await backup.getInfo();
     const row = (name, value) => el('div', { class: 'row row--between' },
       el('span', { text: name }), el('span', { class: 'muted', text: value }));
-    statusBody.replaceChildren(
+    statusBody.replaceChildren(...[
       row('Last backup', formatDate(info.lastBackupAt)),
       row('Records in last backup', info.lastBackupRecords === undefined ? '-' : String(info.lastBackupRecords)),
-      info.lastRestoreAt ? row('Last restore', formatDate(info.lastRestoreAt)) : null);
+      info.lastRestoreAt ? row('Last restore', formatDate(info.lastRestoreAt)) : null].filter(Boolean));
   }
 
   /* ---------- Messages ---------- */
