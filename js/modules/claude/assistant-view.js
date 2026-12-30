@@ -26,7 +26,7 @@ export function renderPrompts(state, h) {
     el('input', { type: 'checkbox', checked: state.options[x.id] ?? x.on, onchange: (e) => h.onOption(x.id, e.target.checked) }), el('span', { text: x.label })));
 
   const preview = state.hide && !state.showPreview
-    ? el('p', { class: 'muted' }, 'The preview is hidden because Hide names is on. ', el('button', { type: 'button', class: 'btn btn--ghost btn--sm', onclick: h.onShowPreview }, 'Show preview'))
+    ? el('p', { class: 'muted' }, 'The preview is hidden because Hide names or Hide amounts is on. ', el('button', { type: 'button', class: 'btn btn--ghost btn--sm', onclick: h.onShowPreview }, 'Show preview'))
     : el('pre', { class: 'assist-preview', tabindex: '0', 'aria-label': 'The prompt that will be copied', text: state.prompt });
 
   return el('div', { class: 'stack' }, picker,

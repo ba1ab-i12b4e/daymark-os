@@ -43,7 +43,7 @@ export function mountLayoutEditor({ view, router, settings, events }) {
     return t.trim().replace(/\s+/g, ' ').slice(0, 40);
   }
 
-  const EDIT_CLASSES = ['layout-host', 'is-sorting', 'layout-grid'];
+  const EDIT_CLASSES = ['layout-host', 'is-sorting', 'layout-grid', 'motion-in'];   // classes that come and go must not change a card group's name
   const signature = (h) => h.dataset.layoutHost
     || (h.className.toString().trim().split(/\s+/).filter((c) => c && !EDIT_CLASSES.includes(c)).slice(0, 2).join('.') || h.tagName.toLowerCase());
 

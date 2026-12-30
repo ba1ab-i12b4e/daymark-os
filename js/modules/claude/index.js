@@ -35,15 +35,15 @@ export default {
 
     function draw() {
       if (!alive) return;
-      state = { ...state, hide: !!ctx.settings.get('privacy.hideNames'), template: nav.template, options: nav.options,
-        enabled: { career: enabledOf('career'), habits: enabledOf('habits') }, shareText: SHARE[ctx.settings.get('profile.shareWithAi')] || SHARE.name };
+      state = { ...state, hide: !!ctx.settings.get('privacy.hideNames') || (nav.template === 'money' && !!ctx.settings.get('privacy.hideAmounts') && nav.options.amounts !== false), template: nav.template, options: nav.options,
+        enabled: { career: enabledOf('career'), habits: enabledOf('habits'), finance: enabledOf('finance') }, shareText: SHARE[ctx.settings.get('profile.shareWithAi')] || SHARE.name };
       content.replaceChildren(nav.tab === 'prompts' ? renderPrompts(state, h) : renderNotes(state, h));
       tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === nav.tab)));
     }
     async function rebuild() {
       if (!nav.template) { state = { ...state, prompt: '' }; return draw(); }
       try {
-        const snap = await data.snapshot(ctx, { habits: enabledOf('habits') });
+        const snap = await data.snapshot(ctx, { habits: enabledOf('habits'), finance: enabledOf('finance') });
         state = { ...state, prompt: buildPrompt(nav.template, snap, nav.options) };
       } catch (err) { state = { ...state, prompt: '' }; toast(err.message || 'Could not build the prompt.'); }
       draw();

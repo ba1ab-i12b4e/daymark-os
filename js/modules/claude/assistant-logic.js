@@ -4,6 +4,8 @@
    device unless you paste a prompt somewhere yourself.
    ========================================================================== */
 
+import { formatZarReal } from '../../core/money.js';
+
 export const TEMPLATES = [
   { id: 'plan', label: 'Plan my day or week', tag: 'plan', needs: [],
     description: 'A realistic plan from your open tasks, habits and goals.',
@@ -11,13 +13,16 @@ export const TEMPLATES = [
   { id: 'review', label: 'Weekly review', tag: 'review', needs: [],
     description: 'What went well, what needs attention, and one next step.',
     options: [] },
+  { id: 'money', label: 'Money check-in', tag: 'money', needs: ['finance'],
+    description: 'A calm look at this month: income, spending, savings and one small step.',
+    options: [], toggles: [{ id: 'amounts', label: 'Include exact amounts (otherwise only percentages)', on: true }] },
   { id: 'career', label: 'Job search and interview help', tag: 'career', needs: ['career'],
     description: 'Next steps for your applications, follow-ups, certificates or interview practice.',
     options: [{ id: 'focus', label: 'Help me with', choices: [['next', 'Next steps for my search'], ['interview', 'Interview practice'], ['followup', 'Follow-up messages']] }],
     toggles: [{ id: 'names', label: 'Include real company and contact names', on: true }] },
 ];
 export const TAGS = [
-  { id: 'plan', label: 'Plan' }, { id: 'review', label: 'Review' }, { id: 'career', label: 'Career' }, { id: 'other', label: 'Other' },
+  { id: 'plan', label: 'Plan' }, { id: 'review', label: 'Review' }, { id: 'money', label: 'Money' }, { id: 'career', label: 'Career' }, { id: 'other', label: 'Other' },
 ];
 export const tagLabel = (id) => TAGS.find((t) => t.id === id)?.label || 'Other';
 export const NOTE_BODY_MAX = 20000;
@@ -33,7 +38,31 @@ function intro(d) {
 
 const ANSWER_STYLE = 'Keep your answer clear and practical, in plain language. Use short lists, and finish with the single most useful next action.';
 
+const pct = (a, b) => (b > 0 ? `${Math.round((a / b) * 100)}%` : 'n/a');
+
 const BUILDERS = {
+  money(d, o) {
+    const m = d.money; const exact = o.amounts !== false; const R = formatZarReal;
+    if (!m) return [...intro(d), '', 'I have not logged any money yet this month. Ask me two or three simple questions to help me start tracking, and suggest a small first step.', ANSWER_STYLE];
+    const money = (cents, of) => (exact ? R(cents) : (of > 0 ? `${pct(cents, of)} of my income` : 'an amount I am not sharing'));
+    const cats = m.categories.map((c) => `${c.category}: ${money(c.amount, m.income)}${c.budget ? ` (budget ${exact ? R(c.budget) : pct(c.amount, c.budget) + ' used'})` : ''}`);
+    const goals = m.goals.map((g) => `${g.title}: ${exact ? `${R(g.saved)}${g.target ? ` of ${R(g.target)}` : ''}` : (g.target ? pct(g.saved, g.target) + ' of the way' : 'saving')}`);
+    return [
+      ...intro(d), '',
+      `My money this month (${m.monthLabel}, South African rand, ZAR):`,
+      `- Money in: ${exact ? R(m.income) : (m.income > 0 ? 'some' : 'none so far')}`,
+      `- Money out: ${exact ? R(m.spent) : pct(m.spent, m.income) + ' of my income'}`,
+      `- Set aside: ${exact ? R(m.saved) : pct(m.saved, m.income) + ' of my income'}`,
+      m.prevSpent > 0 ? `- Last month I spent ${exact ? R(m.prevSpent) : (m.spent > m.prevSpent ? 'less than this month' : 'more than this month')}.` : '',
+      m.runway !== null ? `- My savings would last about ${m.runway.toFixed(1)} months at my recent spending.` : '', '',
+      'Where it went:', list(cats, 'nothing logged yet'), '',
+      'My savings goals:', list(goals, 'none set yet'), '',
+      'What I need:',
+      'Do a calm money check-in with me. Say what looks healthy, where spending crept up, and suggest one or two small, realistic changes. My income can be irregular or zero, so do not assume a salary. No judgement, and keep it practical. This is general budgeting help, not regulated financial advice.',
+      ANSWER_STYLE,
+    ].filter((x, i, a) => x !== '' || a[i - 1] !== '');
+  },
+
   plan(d, o) {
     const week = o.scope === 'week';
     return [

@@ -5,7 +5,7 @@
 
 import { uid, todayISO } from '../../core/utils.js';
 import { aboutLines } from '../../core/profile.js';
-import { totalXp, levelInfo, projectProgress, weekStart, localDate } from '../../core/insights.js';
+import { totalXp, levelInfo, projectProgress, weekStart, localDate, monthOf, monthTotals, shiftMonth, runway } from '../../core/insights.js';
 import { habitsForToday, upcomingTasks, activeGoals } from '../../core/day-insights.js';
 import { stageLabel } from '../../core/career-insights.js';
 import { validateNote } from './assistant-logic.js';
@@ -16,15 +16,28 @@ const read = (db, store) => db.getAll(store).catch(() => []);
 /* Everything the prompt builders need, already tidied. Respects the sharing choice in About you. */
 export async function snapshot(ctx, enabled) {
   const db = ctx.db; const today = todayISO(); const ws = weekStart(today);
-  const [habits, checkins, tasks, goals, milestones, ledger, projects, applications, contacts, skills] = await Promise.all(
-    ['habits', 'checkins', 'tasks', 'goals', 'milestones', 'xp', 'projects', 'applications', 'contacts', 'skills'].map((s) => read(db, s)));
+  const [habits, checkins, tasks, goals, milestones, ledger, projects, applications, contacts, skills, transactions, budgets, savingsgoals] = await Promise.all(
+    ['habits', 'checkins', 'tasks', 'goals', 'milestones', 'xp', 'projects', 'applications', 'contacts', 'skills', 'transactions', 'budgets', 'savingsgoals'].map((s) => read(db, s)));
   const rules = { levelBase: ctx.settings.get('progress.levelBase'), levelStep: ctx.settings.get('progress.levelStep') };
   const lvl = levelInfo(totalXp(ledger), rules);
   const mode = ctx.settings.get('profile.shareWithAi');
   const profile = ctx.settings.get('profile') || {};
   const projectName = new Map(projects.map((p) => [p.id, p.title]));
   const doneThisWeek = tasks.filter((t) => t.doneAt && localDate(t.doneAt) >= ws);
+  const ym = monthOf(today); const mt = monthTotals(transactions, ym);
+  const budgetOf = new Map(budgets.map((b) => [b.category, b.amount]));
+  const savedBy = new Map();
+  for (const t of transactions) if (t.type === 'saving') savedBy.set(t.goalId, (savedBy.get(t.goalId) || 0) + t.amount);
+  const money = enabled.finance !== false && transactions.length ? {
+    monthLabel: new Date(`${ym}-01T12:00:00`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }),
+    income: mt.income, spent: mt.spent, saved: mt.saved,
+    prevSpent: monthTotals(transactions, shiftMonth(ym, -1)).spent,
+    runway: runway(transactions, today).months,
+    categories: mt.byCategory.slice(0, 6).map((c) => ({ category: c.category, amount: c.amount, budget: budgetOf.get(c.category) || 0 })),
+    goals: savingsgoals.slice(0, 5).map((g) => ({ title: g.title, target: g.target || 0, saved: savedBy.get(g.id) || 0 })),
+  } : null;
   return {
+    money,
     dateText: new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
     name: mode === 'none' ? '' : (ctx.settings.get('profile.name') || ''),
     about: aboutLines(profile, mode, today).filter((l) => !l.startsWith('Name: ')),
