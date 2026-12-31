@@ -19,6 +19,7 @@ import { mountLayoutEditor } from './ui/layout-editor.js';
 import { mountFloatLayout } from './ui/float-layout.js';
 import { mountNavToggle } from './ui/nav-toggle.js';
 import { mountVoice } from './ui/voice.js';
+import { mountMotion } from './ui/motion.js';
 import { mountPwaBanners } from './ui/pwa-banners.js';
 
 async function boot() {
@@ -44,6 +45,7 @@ async function boot() {
   mountLayoutEditor({ view: document.getElementById('view'), router, settings, events });   // "Edit layout" button
   mountFloatLayout({ view: document.getElementById('view'), router, settings, events });   // Free-form (floating cards)
   mountNavToggle({ settings, events });   // hide / show the menu
+  mountMotion({ view: document.getElementById('view'), events });   // gentle fade-in when screens and tabs change
   mountVoice({ view: document.getElementById('view'), settings, events, registry, router, db });   // microphone button
 
   // Offline copy, install and update handling (never blocks the app if it fails).
