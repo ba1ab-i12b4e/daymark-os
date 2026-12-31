@@ -18,6 +18,7 @@
      freeform    { on: true | false }
      go          { screen }             screen = { id, name }
      stop                              "stop listening"
+     today                             "what's on today" (Daymark reads out today's tasks and habits)
    ========================================================================== */
 
 export const WAKE_WORD = 'daymark';
@@ -25,6 +26,9 @@ export const WAKE_WORD = 'daymark';
 /* Lower case, no punctuation, one space between words, and a few spelling fixes for speech. */
 export function normalise(text) {
   return String(text || '').toLowerCase()
+    .replace(/[’`]/g, "'")
+    .replace(/\bi'm\b/g, 'i am').replace(/\bi've\b/g, 'i have').replace(/\bi'll\b/g, 'i will').replace(/\bi'd\b/g, 'i would')
+    .replace(/\b(what|it|that|here|there)'s\b/g, '$1 is').replace(/\blet's\b/g, 'let us').replace(/\bdon't\b/g, 'do not').replace(/\bcan't\b/g, 'cannot')
     .replace(/day[\s-]?mark(?:s)?\b/g, WAKE_WORD)
     .replace(/free[\s-]?form/g, 'freeform')
     .replace(/to[\s-]do\b/g, 'todo')
@@ -37,6 +41,17 @@ export function stripWake(text, needWake) {
   const m = n.match(/^(?:hey |ok |okay )?daymark\b[\s,]*(.*)$/);
   if (m) return m[1].trim();
   return needWake ? null : n;
+}
+
+/* Polite padding in front of or behind a command: "could you please open career" -> "open career". */
+export function soften(t) {
+  let out = t;
+  for (let i = 0; i < 4; i += 1) {
+    const next = out.replace(/^(?:can you|could you|would you|will you|would you mind|please|kindly|i want you to|i would like you to|i d like you to|i want to|i would like to|i d like to|i need to|go ahead and|just|ok|okay|so|and)\s+/, '');
+    if (next === out) break;
+    out = next;
+  }
+  return out.replace(/\s+(?:please|thanks|thank you|for me|now)$/, '').trim();
 }
 
 const STOP = new Set(['a', 'an', 'the', 'my', 'me', 'please', 'card', 'cards', 'widget', 'tile', 'section', 'screen', 'page', 'tab']);
@@ -61,18 +76,25 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const MENU_WORDS = /^(?:the )?(?:menu|tab bar|tabs|sidebar|side bar|navigation|nav bar|navigation bar)$/;
 
 export function parseCommand(text, known = {}, { needWake = false } = {}) {
-  const t = stripWake(text, needWake);
-  if (t === null) return null;               // always-listening mode: ignore anything without the wake word
+  const stripped = stripWake(text, needWake);
+  if (stripped === null) return null;        // always-listening mode: ignore anything without the wake word
+  const t = soften(stripped);
   if (!t) return { type: 'unknown', heard: '' };
   const screens = known.screens || []; const cards = known.cards || []; const habits = known.habits || [];
 
   if (/^(stop|stop listening|cancel|never mind|nevermind|go to sleep)$/.test(t)) return { type: 'stop' };
 
+  if (/^(?:what s|what is|whats) (?:on|up)(?: for)? today$/.test(t) || /^what do i have (?:on |for )?today$/.test(t)
+    || /^(?:read|tell|give) me (?:my |the )?(?:plan|day|today|briefing|agenda|schedule)(?: for today)?$/.test(t)
+    || /^(?:brief me|daily briefing|today s plan|my plan|my day|what should i (?:do|work on)(?: today| next)?)$/.test(t)) return { type: 'today' };
+
   let m = t.match(/^(?:add|create|make|new)(?: a| an)? (?:new )?(?:task|todo)(?: to| for)?[\s:,]*(.+)$/)
-    || t.match(/^remind me to (.+)$/);
+    || t.match(/^remind me to (.+)$/)
+    || t.match(/^(?:note down|jot down|write down) (.+?)(?: (?:on|to|onto) (?:my )?(?:to ?do|todo|task|tasks)(?: list)?)?$/);
   if (m) {
     // keep the capital letters the speech service gave us (names, "CV"): read the title from the original text
-    const rm = String(text).match(/(?:task|to[\s-]?do)\b(?:\s+(?:to|for|that))?[\s:,.\-]*(.+)$/i) || String(text).match(/remind me to\s+(.+)$/i);
+    const rm = String(text).match(/(?:note|jot|write) down\s+(.+?)(?:\s+(?:on|to|onto)\s+(?:my\s+)?(?:to[\s-]?do|task|tasks)(?:\s+list)?)?[.!?]*$/i)
+      || String(text).match(/(?:task|to[\s-]?do)\b(?:\s+(?:to|for|that))?[\s:,.\-]*(.+)$/i) || String(text).match(/remind me to\s+(.+)$/i);
     const title = (rm ? rm[1] : m[1]).trim().replace(/[.!?]+$/, '');
     return title ? { type: 'task', title: cap(title) } : { type: 'unknown', heard: t };
   }

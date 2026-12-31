@@ -13,6 +13,7 @@
      this visit and status() explains why.
    ========================================================================== */
 
+import { validTaught } from './voice-teach.js';
 import * as db from './db.js';
 import { DEFAULT_SETTINGS } from './config.js';
 import { emit } from './events.js';
@@ -32,6 +33,10 @@ const RULES = {
   'finance.goals.y10':    intBetween(0, 10000000000),
   'voice.enabled':        (v) => typeof v === 'boolean',
   'voice.listen':         (v) => ['tap', 'always'].includes(v),
+  'voice.speak':          (v) => typeof v === 'boolean',
+  'voice.voice':          (v) => typeof v === 'string' && v.length <= 120,
+  'voice.rate':           (v) => [0.8, 0.9, 1, 1.1, 1.2].includes(v),
+  'voice.taught':         (v) => validTaught(v),
   'layout.dock':          (v) => ['hide', 'show'].includes(v),
   'layout.float':         (v) => !!v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length <= 20 && Object.values(v).every((r) => r && typeof r.on === 'boolean' && r.tiles && typeof r.tiles === 'object' && Object.keys(r.tiles).length <= 60 && Object.values(r.tiles).every((t) => t && ['x', 'y', 'w', 'h'].every((n) => Number.isFinite(t[n]) && t[n] >= -0.001 && t[n] <= 10) && (t.z === undefined || (Number.isInteger(t.z) && t.z >= 0 && t.z < 100000)) && (t.m === undefined || typeof t.m === 'boolean'))),
   'layout.orders':        (v) => v.length <= 300 && v.every((e) => e && typeof e.host === 'string' && Array.isArray(e.keys) && e.keys.every((k) => typeof k === 'string') && (e.tiles === undefined || (e.tiles && typeof e.tiles === 'object' && Object.values(e.tiles).every((t) => t && typeof t === 'object' && (t.s === undefined || (t.s >= 1 && t.s <= 12)) && (t.h === undefined || (t.h >= 40 && t.h <= 3000)) && (t.x === undefined || typeof t.x === 'boolean'))))),

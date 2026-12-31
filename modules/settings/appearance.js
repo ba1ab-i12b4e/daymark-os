@@ -57,15 +57,6 @@ export function appearanceTab(ctx) {
       ],
     }),
     liveCard(ctx, {
-      title: 'Voice commands', prefixes: ['voice.'],
-      intro: 'Say what you want: "hide the finance card", "open career", "add task: call the agent", "tick morning walk". Full list in docs/VOICE.md.',
-      build: () => [
-        choice(ctx, 'Microphone button', 'voice.enabled', [{ value: true, label: 'Show' }, { value: false, label: 'Hide' }], 'The button sits just above Edit layout.'),
-        choice(ctx, 'Listening', 'voice.listen', [{ value: 'tap', label: 'Tap for each command' }, { value: 'always', label: 'Keep listening' }], 'Keep listening: tap the mic once and it stays on, but only acts on sentences that start with "Daymark". Best on a PC; Safari on iPad may stop it now and then.'),
-        el('p', { class: 'faint', text: 'Privacy: your browser (Apple Safari, Google Chrome or Microsoft Edge) sends the audio to its own speech service to turn it into words. Daymark never records or stores your voice. It needs an internet connection.' }),
-      ],
-    }),
-    liveCard(ctx, {
       title: 'Clock and menu', prefixes: P,
       build: () => [
         choice(ctx, 'Clock', 'appearance.clock24', [{ value: true, label: '24-hour' }, { value: false, label: 'am / pm' }]),

@@ -9,7 +9,7 @@
 
 export const APP = {
   name: 'Daymark OS',
-  version: '0.19.0',
+  version: '0.20.0',
   defaultRoute: 'dashboard',   // the module shown first, and when a link is unknown
 };
 
@@ -67,6 +67,10 @@ export const DEFAULT_SETTINGS = {
   voice: {                   // microphone commands (see ui/voice.js)
     enabled: true,           // show the mic button
     listen: 'tap',           // 'tap' (one command per tap) | 'always' (keeps listening; only acts after the word "Daymark")
+    speak: true,             // Daymark answers out loud (ui/speak.js)
+    voice: '',               // name of the speaking voice ('' = automatic, English UK if there is one)
+    rate: 1,                 // speaking speed: 0.8 | 0.9 | 1 | 1.1 | 1.2
+    taught: [],              // phrases you taught Daymark: [{ id, phrase, steps }] (see core/voice-teach.js)
   },
   privacy: {                 // hide every rand amount (for when others can see your screen)
     hideAmounts: false,
