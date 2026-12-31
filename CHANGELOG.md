@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.20.0 - Daymark talks back, and you can teach it
+- **Spoken replies.** Daymark now answers out loud ("Task added: call the agent", "Opening Career") using your device's own voices: free, works offline, nothing is sent anywhere. Settings → Voice → Spoken replies: switch on or off, pick a voice, pick a speed, press "Hear a sample". In keep-listening mode Daymark ignores its own voice.
+- **"What's on today"** (also "read me my plan", "brief me"): Daymark reads out today's tasks and the habits you still have to do.
+- **More forgiving built-in commands.** Politeness is ignored ("could you please open finance for me"), as are "I'm" versus "I am". "Jot down buy milk on my to-do list" and "note down call the agent" add tasks.
+- **When Daymark does not understand you** it offers the closest command ("Did you mean open Finance? Say yes") or says "teach" to add what you said as your own phrase.
+- **Teach Daymark** (Settings → Voice): your own phrases, each doing one to three steps (hide or show cards, open a screen, add a task, tick a habit, hide the menu, free-form, read out today). Type or say the phrase, use {anything} for words that change, press Test it, Save. Phrases are saved on this device, are included in backups, and are checked before the built-in commands.
+- **New Voice tab in Settings.** The Voice commands card moved there from Appearance (same settings, nothing lost).
+- New files: `js/core/voice-teach.js`, `js/ui/speak.js`, `js/modules/settings/voice-tab.js`. New settings `voice.speak`, `voice.voice`, `voice.rate`, `voice.taught`. No database change. 119 files cached now.
+
 ## 0.19.0 - Sync between devices (smart merge)
 - **Settings, Backup and restore, new "Sync between devices" card.** On one device press **Save sync file**; on another press **Merge from a sync file** and pick it. Works in both directions between PC, iPad and iPhone. Put the file in OneDrive (or iCloud Drive) so every device can open it.
 - It is a **merge, not a restore**: new things are added, when both devices changed the same thing the newest copy wins, and a thing you deleted on one device is deleted on the other (unless it was edited afterwards). Before applying, a plain summary shows what will change per area. A safety copy is kept first, so **Undo last restore** also undoes a merge.

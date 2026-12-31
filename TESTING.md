@@ -43,7 +43,7 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 
 ## 6. Offline and installing
 - [ ] First online visit: "Daymark is ready to work offline" appears
-- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 116 of 116)
+- [ ] Settings → App and offline: Offline use "Ready", all files saved (for example 119 of 119)
 - [ ] Airplane mode on, app fully closed and reopened: it opens and everything works
 - [ ] "You are offline" bar shows while offline and disappears when back online
 - [ ] Data saved before going offline is still there offline
@@ -84,6 +84,20 @@ Tip: do the quick check (first section) after every upload. Do the full list bef
 - [ ] Delete a goal: its milestones go, its tasks stay in the Tasks tab
 - [ ] Close and reopen the browser, and use airplane mode: everything is still there
 - [ ] Backup then restore brings back goals, milestones and tasks
+
+## 7u. Spoken replies and Teach Daymark (added in 0.20.0)
+- [ ] Settings now has a **Voice** tab (between Appearance and Backup and restore) with three cards: Voice commands, Spoken replies, Teach Daymark. Appearance no longer has the voice card
+- [ ] Spoken replies: "Hear a sample" speaks. Pick a voice and a speed and hear the difference. Switch "Daymark speaks back" off: replies are silent
+- [ ] Tap the mic and say "open career": Daymark says "Opening Career" out loud. Say "what's on today": it reads your tasks and habits
+- [ ] Say "could you please open finance for me": it opens Finance
+- [ ] Say something it does not know ("banana split"): it says it did not understand and offers to teach. Say "open finnance" (a slip): it offers "open Finance", and "yes" runs it
+- [ ] Say "teach": Settings opens on the Voice tab with your words already in the phrase box
+- [ ] Choose "Hide all cards", press Save. The phrase appears in the list. Say it (also with "please"): all cards hide
+- [ ] Teach "remind me to {anything}" with "Add a task" and an empty title. Say "remind me to phone Joel": a task "Phone Joel" appears
+- [ ] Teach a two-step phrase (Show all cards, then Open Habits) and press Test it
+- [ ] Save with an empty phrase, a repeated phrase or an unfinished step: it explains what to fix. Delete removes a phrase
+- [ ] Keep listening mode: Daymark does not react to its own spoken reply
+- [ ] On iPad: spoken replies work after you have tapped the mic. If your iPad is on silent, turn the side switch / volume up
 
 ## 7t. Sync between devices (added in 0.19.0)
 Use two devices (for example PC and iPad). Make a Task on each first.

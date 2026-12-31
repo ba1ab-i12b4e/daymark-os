@@ -17,7 +17,7 @@
 
 'use strict';
 
-const VERSION = '0.19.0';
+const VERSION = '0.20.0';
 const CACHE = `daymark-shell-${VERSION}`;
 const CACHE_PREFIX = 'daymark-shell-';
 
@@ -75,6 +75,7 @@ const PRECACHE = [
   'js/core/career-insights.js',
   'js/core/day-insights.js',
   'js/core/voice-commands.js',
+  'js/core/voice-teach.js',
   'js/core/data-tools.js',
   'js/modules/settings/bits.js',
   'js/modules/settings/about-you.js',
@@ -85,6 +86,7 @@ const PRECACHE = [
   'js/ui/float-layout.js',
   'js/ui/nav-toggle.js',
   'js/ui/voice.js',
+  'js/ui/speak.js',
   'js/ui/motion.js',
   'js/core/money.js',
   'js/core/privacy.js',
@@ -145,6 +147,7 @@ const PRECACHE = [
   'js/modules/settings/index.js',
   'js/modules/settings/backup-card.js',
   'js/modules/settings/sync-card.js',
+  'js/modules/settings/voice-tab.js',
   'js/modules/settings/app-card.js',
 ];
 
