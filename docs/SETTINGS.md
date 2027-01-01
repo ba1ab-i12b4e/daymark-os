@@ -1,12 +1,13 @@
 # Settings (version 0.10.0)
 
-Settings has six sub-categories (tabs). Each one is built by its own file in `js/modules/settings/`, so a tab can be changed or added without touching the others (add an entry to `TABS` in `index.js`).
+Settings has seven sub-categories (tabs). Each one is built by its own file in `js/modules/settings/`, so a tab can be changed or added without touching the others (add an entry to `TABS` in `index.js`).
 
 | Tab | What is in it | File |
 |---|---|---|
 | About you | The basics, Work and study, Health and sleep, What matters to me, **My own details** (add anything), Sharing with AI | `about-you.js`, logic in `core/profile.js` |
 | Appearance | Look (style, theme, accent), Text and spacing (size, font, spacing, corners), Motion and effects, Clock and menu | `appearance.js` |
-| Backup and restore | Download and restore (unchanged), **Export part of your data**, spreadsheet (CSV) exports | `backup-card.js`, `data-cards.js` |
+| Voice | Voice commands (listening), **Spoken replies**, **Teach Daymark** (see `docs/VOICE.md`) | `voice-tab.js` |
+| Backup and restore | **Sync between devices** (`docs/SYNC.md`), download and restore (unchanged), **Export part of your data**, spreadsheet (CSV) exports | `sync-card.js`, `backup-card.js`, `data-cards.js` |
 | App and offline | Version and offline status (unchanged), **Keep it healthy** (refresh offline copy, copy diagnostics) | `app-card.js`, `data-cards.js` |
 | Storage | Storage status, **What is stored** (record counts), **Erase data** | `data-cards.js` |
 | Modules | Switch modules on or off, **Menu order and start screen** | `modules-cards.js` |
